@@ -67,12 +67,27 @@
 - **사건 트리 에디터**: 들여쓰기 트리 + 다이얼로그. 부모 변경 시 클라이언트·서버 모두 `wouldCreateCycle()` 검사, 노드/단서 삭제 시 상대 배열(`linked_node_ids`/`required_clue_ids`)에서 자동 제거. `layout_meta`(좌표)는 Phase 4 React Flow 캔버스에서 편집.
 - **shadcn 추가**: input, textarea, label, tabs, dialog, switch. 폼 select는 FormData 호환을 위해 `NativeSelect` 사용.
 
-### Phase 3 — 핵심 가이드북 (초안 5대 기능 + 기본 리텐션)
-- [ ] 홈 대시보드: 활성 리딤코드 원클릭 복사, 픽업 배너 카운트다운
-- [ ] 캐릭터 도감(7속성·4역할군·6신분·별칭 검색) 및 상세 5탭(스킬/시너지 타임라인·돌파표, 전무/대체무기 효율 비교, 장비/계시/촉매, 육성 재화표, 추천 파티)
-- [ ] 추천 파티 조합(고점/대체 파티 + 퀵스왑 로테이션 타임라인)
-- [ ] 고유 용어 인라인 툴팁, 오류 제보 모달, 동적 OG 메타데이터, 개인정보 처리방침 및 비공식 팬사이트 면책 푸터
-- [ ] **검증**: 모바일/PC 반응형 확인, ISR 캐시 및 Revalidation 동작 확인, `typecheck` / `build`
+### Phase 3 — 핵심 가이드북 (초안 5대 기능 + 기본 리텐션) ✅ 코드 완료 (2026-12-14, 브랜치 `feat/phase-3-guidebook`)
+- [x] 홈 대시보드: 활성 리딤코드 원클릭 복사 + `localStorage` "사용 완료" 숨김 + 만료 배지, 픽업 배너 카운트다운(`tabular-nums`), 허브 카드, 기준 패치 버전 표기
+- [x] 캐릭터 도감(7속성·4역할군·6신분·희귀도 다중 필터, 이름/영문명/별칭 통합 검색) 및 상세 5탭(개요·스킬·시너지·돌파표 / 동기 카드 효율 바·신분 불일치 경고 / 장비·계시·우선 스탯 / 육성 재화 구간별·총합 / 추천 파티 — 메인 편성 + `대체 가능` 배지)
+- [x] 추천 파티(고점·대체·가성비 + 속성 필터), 상세(4인 슬롯·대체 캐릭터, 촉매 14코스트 게이지, 퀵스왑 로테이션 타임라인, 장단점)
+- [x] 동기 카드 도감(`/motives`), 장비·계시·촉매·용어사전(`/guides`)
+- [x] 고유 용어 인라인 툴팁, 오류 제보 모달(`issue_reports` INSERT), `Cmd/Ctrl+K` 통합 검색, 동적 메타데이터 + OG 이미지
+- [x] 이미지 `null` 폴백 비주얼(`EntityArt`): 속성 파스텔 그라데이션 + 이니셜 + 역할/신분 심볼
+- [x] **검증**: `typecheck` / `lint` / `build` 통과 · 프로덕션 서버에서 공개 라우트 200, OG PNG(1200×630, 한글) 확인, `character:<slug>` 태그 무효화 시 재생성 확인
+- [x] 개인정보 처리방침·면책 푸터는 Phase 1에서 이미 제공
+- [ ] **실 환경 잔여 검증 (사용자)**: 제보 모달 실제 INSERT(비로그인/로그인) 1건, 모바일 실기기·다크 모드 육안 확인, Vercel 배포 후 OG 폰트 로딩 확인, `/admin` 저장 후 공개 페이지 즉시 반영
+
+#### Phase 3 구현 메모 (다음 에이전트 인계)
+- **데이터 계층**: `src/lib/data/queries.ts`의 모든 조회가 `"use cache"` + `cacheTag`(규약: `cache-tags.ts`) + `cacheLife`. 쿠키를 읽지 않는 `createPublicClient()`(anon)를 쓰므로 로그인 상태(`UserMenu`)만 `<Suspense>` 안에서 동적이다. 쿼리 오류는 throw해 빈 결과가 캐시되지 않게 했고, Supabase env가 없을 때만 빈 결과를 반환한다. 새 공개 쿼리를 추가하면 표시하는 연관 데이터의 컬렉션 태그를 모두 붙일 것.
+- **시간 의존 UI**: 홈 데이터는 5분 revalidate이며 만료/진행 판정은 클라이언트(`src/lib/use-now.ts`, 서버·첫 렌더는 `null`)에서 수행한다. 만료된 코드는 캐시가 갱신되기 전에도 클라이언트에서 숨겨진다.
+- **JSON 컬럼**: `src/lib/data/parse.ts`가 어드민 자유 편집 JSON을 방어적으로 파싱한다(누락/타입 오류는 기본값).
+- **EntityArt**: 이미지(`assetUrl`)가 있으면 폴백 위에 `<img>`를 덮고, 로드 실패 시 스스로 제거되어 폴백이 보인다. 신분 톤은 `symbols.ts`의 `IDENTITY_TONE`(기존 속성 토큰 재사용).
+- **속성 라벨**: `REACTOR_ELEMENTS`는 `연소 (Ignis)` 형식의 한글 병기(`label`)와 `short`(`연소`)를 가진다. 어드민 셀렉트에도 동일 적용.
+- **OG 이미지**: Satori는 woff2 미지원이므로 `pretendard/dist/public/static/alternative/*.ttf`를 읽는다(`src/lib/og/render.tsx`, `outputFileTracingIncludes`로 번들 포함). `generateStaticParams`로 상세 라우트를 사전 생성한다.
+- **알려진 동작**: 존재하지 않는 slug는 not-found UI + `noindex`로 렌더되지만, 스트리밍 특성상 HTTP 상태는 200이다(Cache Components).
+- **제보**: `submitIssueReport` Server Action — Zod, 허니팟, 60초 쿨다운 + 동일 내용 중복 차단(HttpOnly 쿠키), `.insert()` 후 `.select()` 없음. IP 기반 Rate Limit은 미구현(Phase 5 이후 고려).
+- **미구현/후속**: Service Worker·오프라인 캐시, 파티 "내 보유 캐릭터" 필터·촉매 시뮬레이터(Phase 4), 도감 필터 URL 동기화.
 
 ### Phase 4 — 《실버 팰리스》 특화 & 기기 간 동기화 유틸리티
 - [ ] **비주얼 추리 수첩 & 스토리 분기 트래커** (`/cases/[slug]`):

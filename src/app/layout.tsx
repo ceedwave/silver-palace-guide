@@ -4,6 +4,7 @@ import localFont from "next/font/local"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { getSiteUrl } from "@/lib/env"
 import "./globals.css"
 
 const pretendard = localFont({
@@ -14,6 +15,7 @@ const pretendard = localFont({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl() ?? "http://localhost:3000"),
   title: {
     default: "실버 팰리스 가이드북",
     template: "%s | 실버 팰리스 가이드북",

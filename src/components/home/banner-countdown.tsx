@@ -1,0 +1,90 @@
+"use client"
+
+import Link from "next/link"
+
+import { Badge } from "@/components/ui/badge"
+import { useNow } from "@/lib/use-now"
+import { EntityArt } from "@/components/visual/entity-art"
+import type { HomeBanner } from "@/lib/data/queries"
+
+const pad = (n: number) => String(n).padStart(2, "0")
+
+function remaining(ms: number) {
+  const s = Math.max(0, Math.floor(ms / 1000))
+  return { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 }
+}
+
+export function BannerCountdown({ banners }: { banners: HomeBanner[] }) {
+  const now = useNow(1000)
+
+  const live = banners.filter((b) => now === null || new Date(b.ends_at).getTime() > now)
+  const active = live.filter((b) => now !== null && new Date(b.starts_at).getTime() <= now)
+  const upcoming = live.filter((b) => now !== null && new Date(b.starts_at).getTime() > now)
+  // 첫 렌더(now=null)에는 서버 데이터 그대로 "진행 중"으로 간주 (시간 표시만 마운트 후)
+  const list = now === null ? live : [...active, ...upcoming]
+
+  if (list.length === 0) {
+    return <p className="text-muted-foreground text-sm">진행 중인 픽업 배너가 없습니다.</p>
+  }
+
+  return (
+    <ul className="grid gap-3 md:grid-cols-2">
+      {list.map((b) => {
+        const isUpcoming = now !== null && new Date(b.starts_at).getTime() > now
+        const target = new Date(isUpcoming ? b.starts_at : b.ends_at).getTime()
+        const r = now === null ? null : remaining(target - now)
+        const first = b.featured[0]
+        return (
+          <li key={b.id} className="bg-card flex gap-3 rounded-xl border p-3">
+            <div className="w-20 shrink-0">
+              {first ? (
+                <EntityArt
+                  name={first.name}
+                  src={first.image ?? undefined}
+                  element={first.element}
+                  identity={first.identity}
+                  role={first.role}
+                  rarity={first.rarity}
+                  kind={first.kind === "motive" ? "motive" : "character"}
+                />
+              ) : (
+                <EntityArt name={b.title} kind="banner" src={b.banner_image_url} />
+              )}
+            </div>
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Badge variant="secondary">{b.banner_type === "motive" ? "동기 카드" : "캐릭터"} 픽업</Badge>
+                <Badge variant="outline">{isUpcoming ? "예정" : "진행 중"}</Badge>
+              </div>
+              <p className="text-sm leading-snug font-semibold [text-wrap:balance]">{b.title}</p>
+              <p className="text-muted-foreground text-xs">
+                {b.featured.map((f, i) => (
+                  <span key={f.slug}>
+                    {i > 0 ? ", " : ""}
+                    <Link
+                      href={f.kind === "character" ? `/characters/${f.slug}` : `/motives#${f.slug}`}
+                      className="hover:text-primary underline-offset-2 hover:underline"
+                    >
+                      {f.name}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+              <p className="text-primary text-lg font-bold tabular-nums" aria-live="off">
+                {r ? (
+                  <>
+                    <span className="text-muted-foreground mr-1.5 text-xs font-medium">{isUpcoming ? "시작까지" : "종료까지"}</span>
+                    {r.d > 0 ? `${r.d}일 ` : ""}
+                    {pad(r.h)}:{pad(r.m)}:{pad(r.s)}
+                  </>
+                ) : (
+                  <span className="text-muted-foreground">--:--:--</span>
+                )}
+              </p>
+            </div>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}

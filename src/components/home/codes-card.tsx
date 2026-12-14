@@ -1,0 +1,154 @@
+"use client"
+
+import { CheckIcon, CopyIcon, EyeIcon, EyeOffIcon, GiftIcon } from "lucide-react"
+import { useCallback, useState, useSyncExternalStore } from "react"
+import { toast } from "sonner"
+
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import type { HomeCode } from "@/lib/data/queries"
+import { cn } from "@/lib/utils"
+import { useNow } from "@/lib/use-now"
+
+const STORE_KEY = "sp:codes:used"
+const listeners = new Set<() => void>()
+
+function readUsed(): string {
+  try {
+    return localStorage.getItem(STORE_KEY) ?? "[]"
+  } catch {
+    return "[]"
+  }
+}
+function subscribe(cb: () => void) {
+  listeners.add(cb)
+  window.addEventListener("storage", cb)
+  return () => {
+    listeners.delete(cb)
+    window.removeEventListener("storage", cb)
+  }
+}
+function writeUsed(codes: string[]) {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(codes))
+  } catch {
+    /* 저장 불가 환경(사생활 보호 모드 등)에서는 세션 내에서만 동작하지 않음 */
+  }
+  listeners.forEach((l) => l())
+}
+
+function useUsedCodes() {
+  const raw = useSyncExternalStore(subscribe, readUsed, () => "[]")
+  let list: string[] = []
+  try {
+    const parsed = JSON.parse(raw)
+    if (Array.isArray(parsed)) list = parsed.filter((x): x is string => typeof x === "string")
+  } catch {}
+  return list
+}
+
+function expiryBadge(expiresAt: string | null, now: number | null) {
+  if (!expiresAt) return { text: "무기한", tone: "muted" as const }
+  if (now === null) return { text: "", tone: "muted" as const }
+  const diff = new Date(expiresAt).getTime() - now
+  if (diff <= 0) return { text: "만료", tone: "danger" as const }
+  const hours = diff / 3_600_000
+  if (hours < 24) return { text: `${Math.max(1, Math.ceil(hours))}시간 남음`, tone: "danger" as const }
+  const days = Math.ceil(hours / 24)
+  return { text: `D-${days}`, tone: days <= 3 ? ("warn" as const) : ("ok" as const) }
+}
+
+const TONE = {
+  muted: "bg-muted text-muted-foreground",
+  ok: "bg-accent text-accent-foreground",
+  warn: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200",
+  danger: "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-200",
+}
+
+export function CodesCard({ codes }: { codes: HomeCode[] }) {
+  const used = useUsedCodes()
+  const now = useNow(60_000)
+  const [showUsed, setShowUsed] = useState(false)
+  const [copied, setCopied] = useState<string | null>(null)
+
+  const alive = codes.filter((c) => now === null || !c.expires_at || new Date(c.expires_at).getTime() > now)
+  const visible = alive.filter((c) => showUsed || !used.includes(c.code))
+  const hiddenCount = alive.filter((c) => used.includes(c.code)).length
+
+  const copy = useCallback(async (code: string) => {
+    try {
+      await navigator.clipboard.writeText(code)
+      setCopied(code)
+      toast.success(`${code} 복사 완료`)
+      setTimeout(() => setCopied((c) => (c === code ? null : c)), 1500)
+    } catch {
+      toast.error("복사에 실패했습니다. 코드를 길게 눌러 직접 복사해 주세요.")
+    }
+  }, [])
+
+  const toggleUsed = (code: string) =>
+    writeUsed(used.includes(code) ? used.filter((c) => c !== code) : [...used, code])
+
+  return (
+    <Card>
+      <CardHeader className="relative">
+        <CardTitle id="codes-heading" className="flex items-center gap-2">
+          <GiftIcon className="text-primary size-5" />
+          활성 리딤코드
+        </CardTitle>
+        <CardDescription>코드를 눌러 복사한 뒤 게임 내 쿠폰 입력창에 붙여 넣으세요.</CardDescription>
+        {hiddenCount > 0 ? (
+          <Button variant="ghost" size="sm" className="absolute top-3 right-3" onClick={() => setShowUsed((v) => !v)}>
+            {showUsed ? <EyeOffIcon className="size-4" /> : <EyeIcon className="size-4" />}
+            사용 완료 {hiddenCount}
+          </Button>
+        ) : null}
+      </CardHeader>
+      <CardContent>
+        {visible.length === 0 ? (
+          <p className="text-muted-foreground py-4 text-center text-sm">
+            {alive.length === 0 ? "현재 사용할 수 있는 리딤코드가 없습니다." : "모든 코드를 사용 완료 처리했어요. 🎉"}
+          </p>
+        ) : (
+          <ul className="grid gap-2 md:grid-cols-2">
+            {visible.map((c) => {
+              const isUsed = used.includes(c.code)
+              const badge = expiryBadge(c.expires_at, now)
+              return (
+                <li key={c.id} className={cn("bg-background flex flex-col gap-2 rounded-xl border p-3", isUsed && "opacity-60")}>
+                  <div className="flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => copy(c.code)}
+                      className="hover:text-primary flex items-center gap-2 font-mono text-sm font-bold break-all"
+                      aria-label={`${c.code} 복사`}
+                    >
+                      {copied === c.code ? <CheckIcon className="text-primary size-4 shrink-0" /> : <CopyIcon className="size-4 shrink-0" />}
+                      {c.code}
+                    </button>
+                    {badge.text ? (
+                      <Badge className={cn("tabular-nums", TONE[badge.tone])} variant="secondary">
+                        {badge.text}
+                      </Badge>
+                    ) : null}
+                  </div>
+                  <p className="text-muted-foreground text-xs leading-relaxed">{c.rewards}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-muted-foreground text-[11px] tabular-nums">
+                      {c.expires_at ? `~ ${new Date(c.expires_at).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric" })}` : ""}
+                    </span>
+                    <label className="flex cursor-pointer items-center gap-1.5 text-xs">
+                      <input type="checkbox" checked={isUsed} onChange={() => toggleUsed(c.code)} className="accent-[var(--primary)]" />
+                      사용 완료
+                    </label>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
+  )
+}

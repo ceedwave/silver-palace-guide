@@ -1,19 +1,24 @@
+import { GlossaryProvider } from "@/components/glossary/glossary-provider"
 import { BottomTabBar } from "@/components/layout/bottom-tab-bar"
 import { Sidebar } from "@/components/layout/sidebar"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { TopBar } from "@/components/layout/top-bar"
+import { getGlossary, getSearchIndex } from "@/lib/data/queries"
 
-/** 유저 가이드북 영역: PC 좌측 사이드바 / 모바일 하단 5탭 */
-export default function PublicLayout({ children }: LayoutProps<"/">) {
+/** 유저 가이드북 영역: PC 좌측 사이드바 / 모바일 하단 5탭. 용어사전·검색 인덱스는 캐시된 공개 데이터 */
+export default async function PublicLayout({ children }: LayoutProps<"/">) {
+  const [glossary, searchIndex] = await Promise.all([getGlossary(), getSearchIndex()])
   return (
-    <div className="min-h-dvh md:pl-64">
-      <Sidebar />
-      <div className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
-        <TopBar />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8">{children}</main>
-        <SiteFooter />
+    <GlossaryProvider terms={glossary}>
+      <div className="min-h-dvh md:pl-64">
+        <Sidebar />
+        <div className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+          <TopBar searchIndex={searchIndex} />
+          <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8">{children}</main>
+          <SiteFooter />
+        </div>
+        <BottomTabBar />
       </div>
-      <BottomTabBar />
-    </div>
+    </GlossaryProvider>
   )
 }

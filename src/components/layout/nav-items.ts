@@ -1,4 +1,4 @@
-import { HomeIcon, SearchCheckIcon, SwordsIcon, UserRoundIcon, UsersRoundIcon, type LucideIcon } from "lucide-react"
+import { BookOpenIcon, GemIcon, HomeIcon, SearchCheckIcon, SwordsIcon, UserRoundIcon, UsersRoundIcon, type LucideIcon } from "lucide-react"
 
 export type NavItem = { href: string; label: string; icon: LucideIcon }
 
@@ -14,3 +14,9 @@ export const MAIN_NAV: NavItem[] = [
 export function isNavActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`)
 }
+
+/** 사이드바 보조 메뉴 (모바일은 홈 허브에서 진입) */
+export const SUB_NAV: NavItem[] = [
+  { href: "/motives", label: "동기 카드", icon: BookOpenIcon },
+  { href: "/guides", label: "장비·계시·촉매", icon: GemIcon },
+]
