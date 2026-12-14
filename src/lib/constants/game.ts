@@ -54,3 +54,16 @@ export const MOTIVE_REC_TIERS = {
   best_alt: "우수 대체",
   budget: "가성비",
 } as const
+
+/** 일일/주간 숙제 항목 (PRD F10). 리셋 시각은 src/lib/time/reset.ts의 가정을 따른다. */
+export const CHECKLIST_ITEMS = {
+  daily: [
+    { key: "daily:missions", label: "일일 임무" },
+    { key: "daily:vitality", label: "활력 소모" },
+    { key: "daily:estate", label: "부동산 수금" },
+  ],
+  weekly: [
+    { key: "weekly:boss", label: "주간 보스" },
+    { key: "weekly:missions", label: "주간 임무" },
+  ],
+} as const

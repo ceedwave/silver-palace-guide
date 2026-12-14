@@ -21,11 +21,14 @@ export function PartyCard({
   party,
   characters,
   extra,
+  slotMatch,
 }: {
   party: PartyPresetRow
   characters: Map<string, CharLite>
   /** 예: "대체 가능" 배지 */
   extra?: React.ReactNode
+  /** 내 박스 필터 사용 시 슬롯별 매칭 결과 */
+  slotMatch?: { slot: number; status: "owned" | "alt" | "missing"; usedId: string | null }[]
 }) {
   const members = parseMembers(party.members)
   return (
@@ -47,6 +50,9 @@ export function PartyCard({
                 <EntityArt name="?" className="rounded-lg" />
               )}
               <p className="mt-1 truncate text-[11px]">{c?.name_ko ?? "미상"}</p>
+              {slotMatch?.find((x) => x.slot === m.slot)?.status === "alt" ? (
+                <span className="text-[10px] font-semibold text-sky-700 dark:text-sky-300">대체 가능</span>
+              ) : null}
             </div>
           )
         })}

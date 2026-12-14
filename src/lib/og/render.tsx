@@ -94,3 +94,87 @@ export async function renderOgCard(opts: {
     },
   )
 }
+
+export type PartyCardMember = { name: string; element: ReactorElement | null; catalysts: string[]; cost: number }
+
+/** 촉매 빌더 요약 카드(공유용 PNG, 1200×630) */
+export async function renderPartyCard(opts: {
+  title: string
+  members: PartyCardMember[]
+  totalCost: number
+  maxCost: number
+  synergy: { tag: string; count: number; active: boolean }[]
+  ok: boolean
+}) {
+  const [regular, bold] = await Promise.all([loadFont("Pretendard-Medium.ttf"), loadFont("Pretendard-Bold.ttf")])
+  const pct = Math.min(100, Math.round((opts.totalCost / opts.maxCost) * 100))
+  const barColor = opts.ok ? "#6366f1" : "#e11d48"
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%", height: "100%", display: "flex", flexDirection: "column", padding: 48, gap: 24,
+          backgroundImage: "linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%)", color: "#0f172a", fontFamily: "Pretendard",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 48, height: 48, borderRadius: 14, backgroundImage: "linear-gradient(135deg, #8b5cf6, #6366f1)", color: "#fff", fontSize: 22, fontWeight: 700 }}>SP</div>
+            <div style={{ fontSize: 26, fontWeight: 700, color: "#4338ca" }}>실버 팰리스 · 촉매 빌더</div>
+          </div>
+          <div style={{ display: "flex", fontSize: 28, fontWeight: 700, color: opts.ok ? "#4338ca" : "#be123c" }}>
+            {`촉매 ${opts.totalCost}/${opts.maxCost} 코스트`}
+          </div>
+        </div>
+
+        <div style={{ display: "flex", fontSize: opts.title.length > 20 ? 44 : 56, fontWeight: 700, letterSpacing: -1.5 }}>{opts.title}</div>
+
+        <div style={{ display: "flex", gap: 16, flex: 1 }}>
+          {opts.members.map((m, i) => {
+            const tone = TONE[m.element ?? "default"]
+            return (
+              <div
+                key={i}
+                style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, flex: 1, padding: 18, borderRadius: 28, backgroundColor: "rgba(255,255,255,0.8)" }}
+              >
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 120, height: 120, borderRadius: 32, backgroundImage: `linear-gradient(135deg, ${tone.from}, ${tone.to})`, color: tone.fg, fontSize: 70, fontWeight: 700 }}>
+                  {Array.from(m.name)[0] ?? "?"}
+                </div>
+                <div style={{ display: "flex", fontSize: 28, fontWeight: 700 }}>{m.name}</div>
+                <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+                  {m.catalysts.length === 0 ? (
+                    <div style={{ display: "flex", fontSize: 20, color: "#94a3b8" }}>촉매 없음</div>
+                  ) : (
+                    m.catalysts.map((c, j) => (
+                      <div key={j} style={{ display: "flex", fontSize: 20, color: "#475569" }}>{c}</div>
+                    ))
+                  )}
+                </div>
+                <div style={{ display: "flex", marginTop: "auto", fontSize: 22, fontWeight: 700, color: "#6366f1" }}>{`${m.cost}코스트`}</div>
+              </div>
+            )
+          })}
+        </div>
+
+        <div style={{ display: "flex", height: 16, borderRadius: 999, backgroundColor: "rgba(99,102,241,0.15)" }}>
+          <div style={{ display: "flex", width: `${pct}%`, height: 16, borderRadius: 999, backgroundColor: barColor }} />
+        </div>
+        <div style={{ display: "flex", gap: 10 }}>
+          {opts.synergy.filter((s) => s.active).slice(0, 5).map((s) => (
+            <div key={s.tag} style={{ display: "flex", padding: "8px 18px", borderRadius: 999, backgroundColor: "#ede9fe", color: "#5b21b6", fontSize: 22, fontWeight: 700 }}>
+              {`${s.tag} ×${s.count}`}
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+    {
+      ...OG_SIZE,
+      fonts: [
+        { name: "Pretendard", data: regular, weight: 500, style: "normal" },
+        { name: "Pretendard", data: bold, weight: 700, style: "normal" },
+      ],
+    },
+  )
+}

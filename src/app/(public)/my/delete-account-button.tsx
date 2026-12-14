@@ -15,6 +15,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { resetAfterAccountDeletion } from "@/lib/sync/engine"
 import { Button } from "@/components/ui/button"
 
 export function DeleteAccountButton() {
@@ -29,6 +30,7 @@ export function DeleteAccountButton() {
         const body = (await res.json().catch(() => null)) as { error?: string } | null
         throw new Error(body?.error ?? "탈퇴 처리에 실패했습니다.")
       }
+      resetAfterAccountDeletion()
       toast.success("회원 탈퇴가 완료되었습니다.")
       router.replace("/")
       router.refresh()

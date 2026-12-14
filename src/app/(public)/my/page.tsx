@@ -4,6 +4,11 @@ import { Suspense } from "react"
 
 import { DeleteAccountButton } from "@/app/(public)/my/delete-account-button"
 import { signOut } from "@/app/auth/actions"
+import { ChecklistPanel } from "@/components/my/checklist-panel"
+import { MaterialsEditor } from "@/components/my/materials-editor"
+import { RosterEditor } from "@/components/my/roster-editor"
+import { SyncIndicator } from "@/components/sync/sync-indicator"
+import { getCalcData } from "@/lib/data/queries"
 import { PageHeader } from "@/components/layout/page-header"
 import { Skeleton } from "@/components/layout/skeleton"
 import { Button } from "@/components/ui/button"
@@ -14,8 +19,9 @@ export const metadata: Metadata = { title: "내 정보" }
 
 const PROVIDER_LABEL: Record<string, string> = { google: "Google", discord: "Discord", naver: "Naver" }
 
-/** 비로그인 상태에서도 열람 가능 (localStorage 기반 개인화는 Phase 4에서 연결) */
-export default function MyPage() {
+/** 비로그인 상태에서도 열람 가능: 숙제·내 박스·보유 재화는 localStorage로 즉시 동작하고, 로그인하면 기기 간 동기화된다 */
+export default async function MyPage() {
+  const { characters, materials } = await getCalcData()
   return (
     <div className="space-y-6">
       <PageHeader title="내 정보" description="보유 캐릭터 · 육성 재화 · 숙제 · 동기화 설정" />
@@ -24,13 +30,27 @@ export default function MyPage() {
       </Suspense>
       <Card>
         <CardHeader>
-          <CardTitle>내 박스 & 숙제</CardTitle>
-          <CardDescription>
-            로그인 없이도 이 기기(localStorage)에 저장해 사용할 수 있습니다. 보유 캐릭터·재화·숙제 화면은 Phase 4에서
-            연결됩니다.
-          </CardDescription>
+          <CardTitle>숙제 체크리스트</CardTitle>
+          <CardDescription>KST 04:00 일일 리셋 · 월요일 04:00 주간 리셋 기준입니다.</CardDescription>
         </CardHeader>
+        <CardContent>
+          <ChecklistPanel />
+        </CardContent>
       </Card>
+      <section className="space-y-3" aria-labelledby="box-heading">
+        <div className="flex items-center justify-between gap-2">
+          <h2 id="box-heading" className="text-lg font-semibold">내 박스</h2>
+          <SyncIndicator />
+        </div>
+        <RosterEditor characters={characters} />
+      </section>
+      <section className="space-y-3" aria-labelledby="mat-heading">
+        <h2 id="mat-heading" className="text-lg font-semibold">보유 재화</h2>
+        <MaterialsEditor materials={materials} />
+        <p className="text-muted-foreground text-xs">
+          부족 재화와 필요 활력은 <Link href="/calculator" className="text-primary underline">육성 계산기</Link>에서 확인하세요.
+        </p>
+      </section>
     </div>
   )
 }

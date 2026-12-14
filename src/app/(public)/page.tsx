@@ -1,6 +1,7 @@
-import { BookOpenIcon, GemIcon, SearchCheckIcon, SwordsIcon, TimerIcon, UsersRoundIcon } from "lucide-react"
+import { BookOpenIcon, CalculatorIcon, GemIcon, PuzzleIcon, SearchCheckIcon, SwordsIcon, TimerIcon, UsersRoundIcon } from "lucide-react"
 import Link from "next/link"
 
+import { ChecklistPanel } from "@/components/my/checklist-panel"
 import { BannerCountdown } from "@/components/home/banner-countdown"
 import { CodesCard } from "@/components/home/codes-card"
 import { ElementBadge } from "@/components/element-badge"
@@ -13,6 +14,8 @@ const HUBS = [
   { href: "/parties", title: "추천 파티", desc: "고점/대체 & 로테이션", icon: SwordsIcon },
   { href: "/motives", title: "동기 카드", desc: "전무·대체 효율 비교", icon: BookOpenIcon },
   { href: "/cases", title: "추리 수첩", desc: "사건 분기·단서 트래커", icon: SearchCheckIcon },
+  { href: "/parties/builder", title: "촉매 빌더", desc: "14코스트 시뮬레이터", icon: PuzzleIcon },
+  { href: "/calculator", title: "육성 계산기", desc: "부족 재화·활력", icon: CalculatorIcon },
   { href: "/guides", title: "장비·계시·촉매", desc: "4세트·코어·용어사전", icon: GemIcon },
 ]
 
@@ -53,7 +56,19 @@ export default async function HomePage() {
         </Card>
       </section>
 
-      <section aria-label="바로가기" className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+      <section aria-labelledby="todo-heading">
+        <Card>
+          <CardHeader>
+            <CardTitle id="todo-heading">오늘의 숙제</CardTitle>
+            <CardDescription>이 기기에 저장되며 로그인하면 기기 간 동기화됩니다.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ChecklistPanel />
+          </CardContent>
+        </Card>
+      </section>
+
+      <section aria-label="바로가기" className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
         {HUBS.map(({ href, title, desc, icon: Icon }) => (
           <Link key={href} href={href} className="group">
             <Card className="group-hover:border-primary/40 h-full transition-colors">

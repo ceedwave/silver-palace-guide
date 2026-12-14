@@ -1,7 +1,7 @@
 "use client"
 
 import { CheckIcon, CopyIcon, EyeIcon, EyeOffIcon, GiftIcon } from "lucide-react"
-import { useCallback, useState, useSyncExternalStore } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 
 import { Badge } from "@/components/ui/badge"
@@ -9,43 +9,39 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import type { HomeCode } from "@/lib/data/queries"
 import { cn } from "@/lib/utils"
+import { useCollection } from "@/lib/sync/hooks"
+import { setItems } from "@/lib/sync/store"
 import { useNow } from "@/lib/use-now"
 
-const STORE_KEY = "sp:codes:used"
-const listeners = new Set<() => void>()
+const LEGACY_KEY = "sp:codes:used"
 
-function readUsed(): string {
-  try {
-    return localStorage.getItem(STORE_KEY) ?? "[]"
-  } catch {
-    return "[]"
-  }
-}
-function subscribe(cb: () => void) {
-  listeners.add(cb)
-  window.addEventListener("storage", cb)
-  return () => {
-    listeners.delete(cb)
-    window.removeEventListener("storage", cb)
-  }
-}
-function writeUsed(codes: string[]) {
-  try {
-    localStorage.setItem(STORE_KEY, JSON.stringify(codes))
-  } catch {
-    /* 저장 불가 환경(사생활 보호 모드 등)에서는 세션 내에서만 동작하지 않음 */
-  }
-  listeners.forEach((l) => l())
-}
-
+/** 사용 완료 코드: 동기화 컬렉션(checklists)의 `code:<CODE>` 항목 (로그인 시 user_checklists와 연동) */
 function useUsedCodes() {
-  const raw = useSyncExternalStore(subscribe, readUsed, () => "[]")
-  let list: string[] = []
-  try {
-    const parsed = JSON.parse(raw)
-    if (Array.isArray(parsed)) list = parsed.filter((x): x is string => typeof x === "string")
-  } catch {}
-  return list
+  const { values, set } = useCollection("checklists")
+  const used = Object.entries(values)
+    .filter(([k, v]) => k.startsWith("code:") && v.completed)
+    .map(([k]) => k.slice(5))
+
+  // 기존 localStorage(sp:codes:used) 값을 최초 1회 이전
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(LEGACY_KEY)
+      if (!raw) return
+      const list = JSON.parse(raw)
+      if (Array.isArray(list)) {
+        setItems(
+          "checklists",
+          list.filter((x): x is string => typeof x === "string").map((c) => ({ key: `code:${c}`, v: { completed: true, reset_bucket: "once" } })),
+        )
+      }
+      localStorage.removeItem(LEGACY_KEY)
+    } catch {
+      /* noop */
+    }
+  }, [])
+
+  const toggle = (code: string) => set(`code:${code}`, { completed: !used.includes(code), reset_bucket: "once" })
+  return { used, toggle }
 }
 
 function expiryBadge(expiresAt: string | null, now: number | null) {
@@ -67,7 +63,7 @@ const TONE = {
 }
 
 export function CodesCard({ codes }: { codes: HomeCode[] }) {
-  const used = useUsedCodes()
+  const { used, toggle: toggleUsed } = useUsedCodes()
   const now = useNow(60_000)
   const [showUsed, setShowUsed] = useState(false)
   const [copied, setCopied] = useState<string | null>(null)
@@ -86,9 +82,6 @@ export function CodesCard({ codes }: { codes: HomeCode[] }) {
       toast.error("복사에 실패했습니다. 코드를 길게 눌러 직접 복사해 주세요.")
     }
   }, [])
-
-  const toggleUsed = (code: string) =>
-    writeUsed(used.includes(code) ? used.filter((c) => c !== code) : [...used, code])
 
   return (
     <Card>

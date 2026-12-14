@@ -1,4 +1,4 @@
-import { BookOpenIcon, GemIcon, HomeIcon, SearchCheckIcon, SwordsIcon, UserRoundIcon, UsersRoundIcon, type LucideIcon } from "lucide-react"
+import { BookOpenIcon, CalculatorIcon, GemIcon, NotebookPenIcon, PuzzleIcon, HomeIcon, SearchCheckIcon, SwordsIcon, UserRoundIcon, UsersRoundIcon, type LucideIcon } from "lucide-react"
 
 export type NavItem = { href: string; label: string; icon: LucideIcon }
 
@@ -19,4 +19,7 @@ export function isNavActive(pathname: string, href: string) {
 export const SUB_NAV: NavItem[] = [
   { href: "/motives", label: "동기 카드", icon: BookOpenIcon },
   { href: "/guides", label: "장비·계시·촉매", icon: GemIcon },
+  { href: "/parties/builder", label: "촉매 빌더", icon: PuzzleIcon },
+  { href: "/calculator", label: "육성 계산기", icon: CalculatorIcon },
+  { href: "/cases/notebook", label: "자유 사건 수첩", icon: NotebookPenIcon },
 ]

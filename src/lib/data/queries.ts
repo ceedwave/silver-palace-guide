@@ -3,7 +3,7 @@ import "server-only"
 import { cacheLife, cacheTag } from "next/cache"
 
 import { createPublicClient } from "@/lib/data/public-client"
-import { characterTag, partyTag } from "@/lib/cache-tags"
+import { caseTag, characterTag, partyTag } from "@/lib/cache-tags"
 import type {
   BannerRow,
   CatalystRow,
@@ -18,6 +18,9 @@ import type {
   MotiveRow,
   PartyPresetRow,
   RedeemCodeRow,
+  StoryCaseRow,
+  StoryClueRow,
+  StoryNodeRow,
 } from "@/types/database"
 
 /**
@@ -308,4 +311,120 @@ export async function getSearchIndex(): Promise<SearchEntry[]> {
       keys: [x.term_ko, x.term_en ?? ""],
     })),
   ]
+}
+
+// ── Phase 4: 추리 수첩 · 계산기 ────────────────────────────────────
+export type CaseListItem = Pick<
+  StoryCaseRow,
+  "id" | "slug" | "chapter_code" | "title" | "case_type" | "summary" | "cover_image_url" | "default_spoiler" | "sort_order" | "patch_version"
+> & { node_count: number; ending_count: number; clue_count: number }
+
+export async function getCases(): Promise<CaseListItem[]> {
+  "use cache"
+  cacheTag("cases")
+  cacheLife("days")
+  const db = createPublicClient()
+  if (!db) return []
+  const [c, n, k] = await Promise.all([
+    db
+      .from("story_cases")
+      .select("id, slug, chapter_code, title, case_type, summary, cover_image_url, default_spoiler, sort_order, patch_version")
+      .order("sort_order")
+      .order("chapter_code"),
+    db.from("story_nodes").select("case_id, node_type"),
+    db.from("story_clues").select("case_id"),
+  ])
+  if (c.error) fail("story_cases", c.error)
+  if (n.error) fail("story_nodes", n.error)
+  if (k.error) fail("story_clues", k.error)
+  return c.data.map((x) => ({
+    ...(x as Omit<CaseListItem, "node_count" | "ending_count" | "clue_count">),
+    node_count: n.data.filter((y) => y.case_id === x.id).length,
+    ending_count: n.data.filter((y) => y.case_id === x.id && y.node_type === "ending").length,
+    clue_count: k.data.filter((y) => y.case_id === x.id).length,
+  }))
+}
+
+export async function getCaseDetail(slug: string): Promise<{
+  case: StoryCaseRow
+  nodes: StoryNodeRow[]
+  clues: StoryClueRow[]
+} | null> {
+  "use cache"
+  cacheTag("cases", caseTag(slug))
+  cacheLife("days")
+  const db = createPublicClient()
+  if (!db) return null
+  const { data: c, error } = await db.from("story_cases").select("*").eq("slug", slug).maybeSingle()
+  if (error) fail("story_cases", error)
+  if (!c) return null
+  const [n, k] = await Promise.all([
+    db.from("story_nodes").select("*").eq("case_id", c.id).order("sort_order"),
+    db.from("story_clues").select("*").eq("case_id", c.id).order("sort_order"),
+  ])
+  if (n.error) fail("story_nodes", n.error)
+  if (k.error) fail("story_clues", k.error)
+  return { case: c, nodes: n.data, clues: k.data }
+}
+
+/** 내 박스·계산기: 캐릭터 목록 + 재화 + 캐릭터별 육성 소모량 */
+export async function getCalcData(): Promise<{
+  characters: CharacterListItem[]
+  materials: MaterialRow[]
+  costs: Pick<CharacterMaterialRow, "character_id" | "material_id" | "usage_type" | "stage_level" | "quantity">[]
+}> {
+  "use cache"
+  cacheTag("characters", "materials")
+  cacheLife("days")
+  const db = createPublicClient()
+  if (!db) return { characters: [], materials: [], costs: [] }
+  const [c, m, cm] = await Promise.all([
+    db.from("characters").select(CHARACTER_LIST_COLS).order("rarity", { ascending: false }).order("name_ko"),
+    db.from("materials").select("*").order("category").order("name_ko"),
+    db.from("character_materials").select("character_id, material_id, usage_type, stage_level, quantity"),
+  ])
+  if (c.error) fail("characters", c.error)
+  if (m.error) fail("materials", m.error)
+  if (cm.error) fail("character_materials", cm.error)
+  return { characters: c.data as CharacterListItem[], materials: m.data, costs: cm.data }
+}
+
+// ── Phase 4: 촉매 빌더 공유 ───────────────────────────────────────
+export type SharedBuild = {
+  title: string
+  members: PartyMemberJson
+  catalyst_plan: PartyMemberJson
+  updated_at: string
+}
+type PartyMemberJson = import("@/types/database").Json
+
+/**
+ * 공개 공유 빌드(user_party_builds.is_public=true). 사용자 생성 데이터이므로 짧게만 캐시한다.
+ * 비공개/없음은 RLS 때문에 null이며, 공개 전환 후 최대 약 30초 안에 반영된다.
+ */
+export async function getSharedBuild(shareCode: string): Promise<{
+  build: SharedBuild
+  characters: Pick<CharacterRow, "id" | "slug" | "name_ko" | "element" | "role" | "identity" | "rarity" | "avatar_url">[]
+  catalysts: CatalystRow[]
+} | null> {
+  "use cache"
+  cacheTag("characters", "gear")
+  cacheLife({ stale: 15, revalidate: 30, expire: 300 })
+  const db = createPublicClient()
+  if (!db) return null
+  const { data: b, error } = await db
+    .from("user_party_builds")
+    .select("title, members, catalyst_plan, updated_at")
+    .eq("share_code", shareCode)
+    .eq("is_public", true)
+    .maybeSingle()
+  if (error) fail("user_party_builds", error)
+  if (!b) return null
+  const [c, k] = await Promise.all([
+    db.from("characters").select("id, slug, name_ko, element, role, identity, rarity, avatar_url"),
+    db.from("catalysts").select("*"),
+  ])
+  if (c.error) fail("characters", c.error)
+  if (k.error) fail("catalysts", k.error)
+  return { build: b as SharedBuild, characters: c.data, catalysts: k.data }
 }

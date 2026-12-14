@@ -1,6 +1,9 @@
+import { Suspense } from "react"
+
 import { GlossaryProvider } from "@/components/glossary/glossary-provider"
 import { BottomTabBar } from "@/components/layout/bottom-tab-bar"
 import { Sidebar } from "@/components/layout/sidebar"
+import { SyncProvider } from "@/components/sync/sync-provider"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { TopBar } from "@/components/layout/top-bar"
 import { getGlossary, getSearchIndex } from "@/lib/data/queries"
@@ -10,15 +13,21 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
   const [glossary, searchIndex] = await Promise.all([getGlossary(), getSearchIndex()])
   return (
     <GlossaryProvider terms={glossary}>
+      <SyncProvider>
       <div className="min-h-dvh md:pl-64">
-        <Sidebar />
+        <Suspense fallback={null}>
+          <Sidebar />
+        </Suspense>
         <div className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
           <TopBar searchIndex={searchIndex} />
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8">{children}</main>
           <SiteFooter />
         </div>
-        <BottomTabBar />
+        <Suspense fallback={null}>
+          <BottomTabBar />
+        </Suspense>
       </div>
+      </SyncProvider>
     </GlossaryProvider>
   )
 }

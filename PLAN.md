@@ -87,17 +87,32 @@
 - **OG 이미지**: Satori는 woff2 미지원이므로 `pretendard/dist/public/static/alternative/*.ttf`를 읽는다(`src/lib/og/render.tsx`, `outputFileTracingIncludes`로 번들 포함). `generateStaticParams`로 상세 라우트를 사전 생성한다.
 - **알려진 동작**: 존재하지 않는 slug는 not-found UI + `noindex`로 렌더되지만, 스트리밍 특성상 HTTP 상태는 200이다(Cache Components).
 - **제보**: `submitIssueReport` Server Action — Zod, 허니팟, 60초 쿨다운 + 동일 내용 중복 차단(HttpOnly 쿠키), `.insert()` 후 `.select()` 없음. IP 기반 Rate Limit은 미구현(Phase 5 이후 고려).
-- **미구현/후속**: Service Worker·오프라인 캐시, 파티 "내 보유 캐릭터" 필터·촉매 시뮬레이터(Phase 4), 도감 필터 URL 동기화.
+- **미구현/후속**: Service Worker·오프라인 캐시, 도감 필터 URL 동기화.
 
-### Phase 4 — 《실버 팰리스》 특화 & 기기 간 동기화 유틸리티
-- [ ] **비주얼 추리 수첩 & 스토리 분기 트래커** (`/cases/[slug]`):
-  - 비주얼 노드(장면/분기/퍼즐/엔딩) + 선택 경로 바이올렛-인디고 애니메이션 흐름
-  - 단서 퍼즐 슬롯 결합 인터랙션 + 스포일러 방어 쉴드 + 단서/가설 메모 실시간 동기화
-- [ ] **자유 사건 수첩** (`/cases/notebook`): 유저가 직접 비주얼 노드·퍼즐·분기를 구성하고 저장/동기화
-- [ ] **촉매 14코스트 시뮬레이터** + 공유 URL & PNG 요약 카드 다운로드
-- [ ] **육성 재화 & 활력 계산기**, **내 보유 캐릭터 기반 파티 필터**, **일일/주간 숙제 체크리스트**
-- [ ] 비로그인 `localStorage` ↔ Cloud SSO 최초 로그인 병합 모달 + `visibilitychange` 재동기화
-- [ ] **검증**: PC↔모바일 동시 수정 충돌 없음 검증, 퍼즐/촉매 검증 단위 테스트, `typecheck` / `build`
+### Phase 4 — 《실버 팰리스》 특화 & 기기 간 동기화 유틸리티 ✅ 코드 완료 (2026-12-14, 브랜치 `feat/phase-4-sync-and-caseboard`)
+- [x] **비주얼 추리 수첩 & 스토리 분기 트래커** (`/cases`, `/cases/[slug]`):
+  - 비주얼 노드(장면/분기/퍼즐/엔딩) + 선택 경로 바이올렛→인디고 흐르는 엣지(미탐색은 연한 점선), 이전에 탐색한 분기는 `탐색함`으로 유지
+  - 단서 퍼즐 슬롯 결합 인터랙션 + 스포일러 방어 쉴드(도달 노드 자동 해제 · 전체 보기 토글) + 단서/가설 메모 동기화
+- [x] **자유 사건 수첩** (`/cases/notebook`): 노드·연결선·단서 칩·가설 메모 편집, `user_custom_cases` 동기화
+- [x] **촉매 14코스트 시뮬레이터** (`/parties/builder`) + 공유 URL(`/parties/share/[shareCode]`) & PNG 요약 카드(`/api/party-card`)
+- [x] **육성 재화 & 활력 계산기**(`/calculator`), **내 보유 캐릭터 기반 파티 필터**(`/parties`), **일일/주간 숙제**(`/my`, 홈)
+- [x] 비로그인 `localStorage` ↔ Cloud SSO 병합 모달 + `visibilitychange` 재동기화 (삭제 반영 · 계정 격리 포함)
+- [x] **검증**: `typecheck` / `lint` / `build` 통과 · `npm test`(node:test) 단위 24건(동기화 병합·삭제 반영·탈퇴 초기화, KST 리셋 버킷, 재화·활력 계산, 분기 강등/퍼즐 해금/스포일러, 촉매 14코스트, 내 박스 매칭) · 프로덕션 서버에서 라우트 200 · PNG 카드(1200×630, 한글) · PC/모바일 보드 헤드리스 캡처
+- [ ] **실 환경 잔여 검증 (사용자)**: 로그인 후 병합 모달 3택 동작, PC↔모바일 동시 수정·삭제 반영(두 기기), 공유 URL(공개 토글 → 비로그인 브라우저로 열기), 회원 탈퇴 후 localStorage 초기화, 라이트/다크 육안 확인, Vercel에서 `/api/party-card` 폰트 로딩
+
+#### Phase 4 구현 메모 (다음 에이전트 인계)
+- **동기화 구조** (`src/lib/sync/`): `merge.ts`(순수 병합: 최초 연결 `mergeItems` 3정책 / 재동기화 `pullMerge`), `collections.ts`(8개 컬렉션 ↔ 테이블 매핑, 항목 키 = PK), `store.ts`(localStorage `sp:sync:v1:<collection>` = `{v,t,d?,s?}` + 메타 `sp:sync:v1:meta.linkedUserId`), `engine.ts`(연결·업로드·재동기화), `status.ts`/`hooks.ts`. UI는 `src/components/sync/`(Provider·병합 모달·인디케이터)이며 `(public)/layout.tsx`에 마운트.
+- **낙관적 쓰기**: `setItem`은 즉시 로컬 반영 후 컬렉션별 디바운스(메모류 500ms)로 항목 단위 upsert. `s !== true`인 항목이 곧 업로드 대기 큐(별도 큐 저장 없음). 실패 시 롤백 대신 로컬 보관 + 토스트 + 8초 재시도, 제약 위반(SQLSTATE 22/23/42)만 항목별로 격리해 되돌린다.
+- **삭제 반영**: `nodeStates`·`clueStates`·`customCases`·`partyBuilds`는 `deletable`. 동기화된 적 있는 항목을 지우면 tombstone(`d`)을 남겨 클라우드에서도 삭제하고, 재동기화(`visibilitychange`/online)는 **전체 조회 후 ID 대조**로 다른 기기에서 삭제된 항목을 로컬에서도 제거한다. 나머지 컬렉션은 삭제하지 않는다(플래그 갱신).
+- **계정 격리**: 최초 연결 시 `linkedUserId` 저장. 다른 계정이 로그인하면 이전 계정의 로컬 캐시를 비우고 시작(로그아웃 시에는 캐시 유지). 회원 탈퇴 성공 시 `resetAfterAccountDeletion()`이 `sp:sync:v1:*`와 레거시 `sp:codes:used`를 삭제한다.
+- **LWW 한계**: DB 트리거가 `updated_at`을 서버 시각으로 덮어쓰므로 항목 단위 "마지막 저장 우선". 자유 수첩은 케이스 단위(nodes/edges/clues 통째).
+- **분기 상태 모델** (`src/lib/caseboard/logic.ts`): `selected`=현재 활성 경로, `visited`=이전에 탐색했으나 비활성, `completed`=엔딩 수집(영구). 다른 형제를 고르면 형제 가지의 `selected`만 `visited`로 강등하며 기록은 지우지 않는다. 활성 경로는 `selected` 우선, 없으면 가장 최근 `completed`로 계산. 접근 규칙: 부모가 한 번이라도 도달 → 선택 가능, 퍼즐 노드는 `required_clue_ids`를 모두 획득해야 선택 가능. 스포일러: 도달/전체 보기 전에는 제목 블러, 결과·보상은 도달 후에만 표시. 모든 카드 겹침은 `resolveOverlaps`로 보정.
+- **React Flow**: `@xyflow/react` **v13**은 다크 모드 prop이 `forceColorMode`(`colorMode`가 아님)이고 `onNodesChange`는 `NodeChangeset`(`.toArray()`)를 받는다. 엣지 그라데이션은 `gradientUnits="userSpaceOnUse"` + 실제 좌표(수직선 bounding box 폭 0 → 투명 방지). `/cases*`에서만 `next/dynamic`(ssr:false)로 로드. 모바일은 `matchMedia` 단일 마운트(세로 플로우 + 하단 단서 트레이).
+- **리셋 가정(확정 필요)**: 일일 04:00 KST, 주간 월요일 04:00 KST — `src/lib/time/reset.ts`의 `RESET_HOUR_KST`와 `constants/game.ts`의 `CHECKLIST_ITEMS`만 수정하면 된다. 숙제 완료는 `reset_bucket`이 현재 버킷과 같을 때만 유효(서버 쓰기 없이 자동 리셋).
+- **계산기 가정(확정 필요)**: DB에 레벨 경험치 테이블이 없어 경험치 재화는 제외. 레벨→돌파 단계 임계값은 `calc/materials.ts`의 `ASCENSION_LEVEL_CAPS`(가정), 스킬은 `character_materials.stage_level` 구간 `(현재, 목표]`. 활력 = `ceil(부족/avg_drop_per_run) × stamina_cost`(드랍 정보 없는 재화는 합계 제외).
+- **빌더/공유**: 초안은 `sp:builder:draft`(동기화 안 함), 저장하면 `partyBuilds` 컬렉션에 기록. 공유는 로그인 + 서버 반영(`s===true`) 후 URL 복사. 공유 조회는 `getSharedBuild`(anon, RLS `is_public`, 캐시 30초). PNG는 무상태 `/api/party-card?t=&c=slug×4&k=슬롯별 촉매 slug(,)를 '.'로 구분`이며 서버가 DB 기준으로 재검증(4인·슬롯당 3개·14코스트)한다.
+- **테스트**: `npm test` = `node --test`(+`scripts/test-loader.mjs`로 `@/` 별칭 해석). 순수 모듈은 `@/` 없이도, 있어도 동작하며 러너 의존성을 추가하지 않았다.
+- **빌드 주의**: `app/(public)/layout.tsx`의 `Sidebar`/`BottomTabBar`(`usePathname`)는 동적 파라미터 라우트(`/parties/share/[shareCode]`) 프리렌더 때문에 `<Suspense>`로 감쌌다.
 
 ### Phase 5 — 자동화 파이프라인
 - [ ] GitHub Actions 크론 워크플로우(`.github/workflows/sync-game-data.yml`) 구축

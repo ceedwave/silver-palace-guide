@@ -180,3 +180,63 @@
 @utility pb-safe {
   padding-bottom: env(safe-area-inset-bottom);
 }
+
+/* ── 추리 수첩: 흐르는 경로 · 퍼즐 해금 · 오답 흔들림 ───────────────── */
+@keyframes sp-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+@keyframes sp-flow-y {
+  from {
+    background-position-y: 0;
+  }
+  to {
+    background-position-y: 32px;
+  }
+}
+@keyframes sp-unlock {
+  0% {
+    transform: scale(0.94);
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand-violet) 55%, transparent);
+  }
+  60% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 14px color-mix(in oklab, var(--brand-violet) 0%, transparent);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+@keyframes sp-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.sp-edge-flow {
+  animation: sp-flow 1.2s linear infinite;
+}
+.sp-edge-idle {
+  animation: sp-flow 4s linear infinite;
+}
+.sp-flow-line-active {
+  background-image: repeating-linear-gradient(to bottom, #8b5cf6 0 8px, #6366f1 8px 16px, transparent 16px 24px);
+  background-size: 100% 32px;
+  animation: sp-flow-y 1.2s linear infinite;
+}
+.sp-unlock {
+  animation: sp-unlock 0.9s ease-out 1;
+}
+.sp-shake {
+  animation: sp-shake 0.3s ease-in-out 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-edge-flow,
+  .sp-edge-idle,
+  .sp-flow-line-active,
+  .sp-unlock,
+  .sp-shake {
+    animation: none;
+  }
+}
