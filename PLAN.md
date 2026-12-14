@@ -36,7 +36,8 @@
 - [x] `supabase/migrations/` 작성 (`docs/db_schema.md` 기준 Enum, 마스터/유저/운영 테이블, 인덱스, `is_admin()` 및 전체 RLS 정책, `auth.users` → `profiles` 자동 생성 및 `role` 변경 차단 트리거)
 - [x] Supabase 클라이언트/서버/미들웨어 구성 + **Google · Discord · Naver(Custom OAuth)** SSO 로그인 & 회원 탈퇴(`CASCADE`) 연동
 - [x] **검증**: `npm run typecheck`, `npm run lint`, `npm run build` 통과 · `/admin` 비인가 차단(env 미설정/비로그인) 확인 · SQL 40개 시나리오 PGlite 통과
-- [ ] **실 환경 검증 (Supabase 프로젝트 연결 후)**: 마이그레이션 적용, 3종 SSO 실제 로그인/로그아웃, 관리자 지정 후 `/admin` 접근, 회원 탈퇴 CASCADE
+- [x] **실 환경 검증 (부분)**: 원격 마이그레이션 0001~0007 적용, Google SSO 실제 로그인, 관리자 지정 후 `/admin` 진입 확인 (사용자 확인 2026-12-14)
+- [ ] **실 환경 잔여**: Discord · Naver 실제 로그인/로그아웃, 회원 탈퇴 CASCADE
 
 #### Phase 1 구현 메모 (다음 에이전트 인계)
 - **Next.js 16.5 / Cache Components 기본 활성화**: `middleware.ts` 대신 `src/proxy.ts`. 쿠키·세션을 읽는 컴포넌트(`getCurrentUser()` 호출부)는 반드시 `<Suspense>` 안에 둘 것. env 체크로 조기 반환하는 GET Route Handler는 `await connection()`으로 정적 프리렌더를 막을 것.
@@ -47,12 +48,24 @@
 - **DB 타입**: `src/types/database.ts`는 수동 작성본이므로 프로젝트 연결 후 `supabase gen types`로 교체할 것.
 - **Phase 3 참고**: 비로그인 `issue_reports` INSERT는 SELECT 권한이 없으므로 `.insert()` 후 `.select()`를 붙이지 말 것.
 
-### Phase 2 — 1인 관리자 페이지 (`/admin`)
-- [ ] 관리자 대시보드(검수 대기 큐, 오류 제보 목록, 예약 공개 현황)
-- [ ] 마스터 데이터 CRUD: 캐릭터 / 동기 카드(신분 6종 매칭 경고 포함) / 육성 재화 / 장비·계시·촉매 / 파티 프리셋(촉매 14코스트 검증) / 사건·단서·스토리 분기 트리 / 리딤코드 / 배너
-- [ ] JSON 일괄 임포트/익스포트 + 클라이언트 WebP 압축 이미지 업로더
-- [ ] 저장·공개 시 `/api/revalidate` 기반 On-demand ISR 캐시 무효화 연동
-- [ ] **검증**: 어드민 CRUD 및 비관리자 쓰기 차단(RLS) 테스트, `typecheck` / `build`
+### Phase 2 — 1인 관리자 페이지 (`/admin`) ✅ 코드 완료 (2026-12-14, 브랜치 `feat/phase-2-admin`)
+- [x] 관리자 대시보드(검수 대기 큐 7개 테이블 + `automation_runs`, 미처리 오류 제보, 예약 공개 현황)
+- [x] 마스터 데이터 CRUD: 캐릭터(+동기 카드 추천·신분 불일치 경고 배지 / 장비·계시 추천 / 육성 재화 매핑) / 동기 카드 / 육성 재화 / 장비·계시·촉매 / 파티 프리셋(4인 슬롯 · 촉매 14코스트 실시간 게이지 · 퀵스왑 타임라인) / 사건·단서·스토리 분기 트리 / 리딤코드 / 배너 / **용어사전** / 오류 제보 처리함
+- [x] JSON 일괄 임포트(Dry-run 검증 → FK 순서 Upsert, `story_nodes` 2-pass)/익스포트 + 클라이언트 WebP 압축 이미지 업로더
+- [x] `assets` Storage 버킷 + RLS 마이그레이션(`20261215000001_storage_assets.sql`) — **원격 적용 완료**
+- [x] 저장·공개 시 `updateTag` 자동 호출 + `/api/revalidate`(외부 웹훅, SHA-256 상수 시간 비교) On-demand 캐시 무효화
+- [x] **검증**: `typecheck` / `lint` / `build` 통과 · 로직 단위 테스트 24건(촉매 경계값, 트리 사이클, slug 정규화, Zod) · `/api/revalidate` 401/400/405/200 · 비로그인 `/admin/*`·익스포트 307 차단
+- [ ] **실 환경 잔여 검증 (사용자)**: 관리자 브라우저 CRUD 일주(캐릭터→카드 추천 경고→파티 게이지→사건 트리→공개), 이미지 업로드, 비관리자 계정의 Storage/마스터 쓰기 거부, Vercel에 `REVALIDATE_SECRET` 설정
+
+#### Phase 2 구현 메모 (다음 에이전트 인계)
+- **쓰기 파이프라인**: 모든 어드민 Server Action은 `runAdminMutation()`(`src/lib/admin/mutation.ts`)을 거친다 → `requireAdmin()`(세션 role + DB `is_admin()` RPC) → Zod → RLS 클라이언트로 쓰기(Service Role 미사용) → `invalidateTags()`(`updateTag`). Postgres 에러는 `pgErrorMessage()`로 한국어 매핑.
+- **캐시 태그 규약** (`src/lib/cache-tags.ts`): 컬렉션 `home·characters·motives·materials·gear·parties·cases·codes·banners·glossary` + 엔티티 `character:/party:/case:<slug>`. **Phase 3 공개 페이지는 `"use cache"` + `cacheTag`로 자신의 엔티티 태그와 표시하는 연관 데이터의 컬렉션 태그를 모두 부착할 것** (예: 캐릭터 상세 = `character:<slug>`, `motives`, `materials`, `gear`). slug 변경·삭제 시 이전 slug 태그도 무효화된다.
+- **예약 공개**: RLS가 `publish_at <= now()`에 공개 조회를 허용하지만, 이미 캐시된 페이지 갱신은 Phase 5 크론이 `/api/revalidate`를 호출해야 한다.
+- **이미지**: DB에는 `assets` 버킷 상대 경로(`{folder}/{ascii-slug}-{ts}.webp`) 저장 → `assetUrl()`로 `NEXT_PUBLIC_ASSET_BASE_URL`과 결합. 업로드는 브라우저 클라이언트(관리자 세션) → Storage RLS. 교체 시 이전 파일은 삭제하지 않음(고아 파일 정리는 후속 과제).
+- **임포트**: 포맷 `{ format: "silver-palace-backup", version: 1, tables: {...} }`(익스포트와 동일). id 있으면 id, 없으면 자연키(slug/code/term_ko/복합 UNIQUE) Upsert. **트랜잭션 아님** — 테이블 단위 순차 반영이므로 실패 시 앞선 테이블은 반영됨(필요 시 Postgres RPC로 원자화). Server Action body 한도 10MB(`next.config.ts`).
+- **JSON 컬럼 편집**: 캐릭터 `skills/constellations/synergy_guide/base_stats` 등은 템플릿 + JSON 텍스트 편집(느슨한 Zod 스키마). 구조화 에디터는 Phase 3 공개 UI 확정 후 고도화.
+- **사건 트리 에디터**: 들여쓰기 트리 + 다이얼로그. 부모 변경 시 클라이언트·서버 모두 `wouldCreateCycle()` 검사, 노드/단서 삭제 시 상대 배열(`linked_node_ids`/`required_clue_ids`)에서 자동 제거. `layout_meta`(좌표)는 Phase 4 React Flow 캔버스에서 편집.
+- **shadcn 추가**: input, textarea, label, tabs, dialog, switch. 폼 select는 FormData 호환을 위해 `NativeSelect` 사용.
 
 ### Phase 3 — 핵심 가이드북 (초안 5대 기능 + 기본 리텐션)
 - [ ] 홈 대시보드: 활성 리딤코드 원클릭 복사, 픽업 배너 카운트다운
