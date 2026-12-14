@@ -1,9 +1,8 @@
-import { createHash, timingSafeEqual } from "node:crypto"
-
 import { revalidateTag } from "next/cache"
 import { NextResponse, type NextRequest } from "next/server"
 import { z } from "zod"
 
+import { checkSecret, extractSecret } from "@/lib/automation/secret"
 import { isAllowedTag } from "@/lib/cache-tags"
 
 /**
@@ -20,27 +19,12 @@ const bodySchema = z.object({
   tags: z.array(z.string().min(1).max(256)).min(1).max(50),
 })
 
-/** 길이와 무관하게 상수 시간 비교 — SHA-256 다이제스트(32바이트 고정)끼리 비교해 RangeError(500)를 원천 차단 */
-function secretMatches(provided: string, expected: string): boolean {
-  const a = createHash("sha256").update(provided, "utf8").digest()
-  const b = createHash("sha256").update(expected, "utf8").digest()
-  return timingSafeEqual(a, b)
-}
-
-function extractSecret(request: NextRequest): string {
-  const auth = request.headers.get("authorization")
-  if (auth?.toLowerCase().startsWith("bearer ")) return auth.slice(7).trim()
-  return request.headers.get("x-revalidate-secret")?.trim() ?? ""
-}
-
 export async function POST(request: NextRequest) {
-  const expected = process.env.REVALIDATE_SECRET
-  if (!expected) {
+  const check = checkSecret(process.env.REVALIDATE_SECRET, extractSecret(request.headers, "x-revalidate-secret"))
+  if (check === "unconfigured") {
     return NextResponse.json({ error: "REVALIDATE_SECRET이 설정되지 않았습니다." }, { status: 503 })
   }
-
-  const provided = extractSecret(request)
-  if (!provided || !secretMatches(provided, expected)) {
+  if (check === "unauthorized") {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
 

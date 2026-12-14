@@ -1,0 +1,70 @@
+name: sync-game-data
+
+# 자동화 파이프라인 크론 (docs/architecture.md §4)
+#  - 매시 정각: 트랙 A(만료 코드 정리 · 예약 공개 캐시 갱신) = mode "scheduled"
+#  - 6시간마다: 트랙 B(소스 변경 감지 → AI 적재 → Discord 알림) = mode "watch"
+#  - 수동 실행: workflow_dispatch (mode / dry-run 선택)
+#
+# 필요한 Repository secrets: SITE_URL (예: https://example.com), AUTOMATION_SECRET (서버의 AUTOMATION_SECRET과 동일)
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "실행 모드"
+        type: choice
+        options: [scheduled, watch, all]
+        default: scheduled
+      dry_run:
+        description: "dry-run (DB·캐시·Discord에 쓰지 않고 결과만 확인)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: sync-game-data
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Resolve mode
+        id: cfg
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_DRY: ${{ inputs.dry_run }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            mode="$INPUT_MODE"; dry="$INPUT_DRY"
+          elif [ "$SCHEDULE" = "0 * * * *" ]; then
+            mode="scheduled"; dry="false"
+          else
+            mode="watch"; dry="false"
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "dry=$dry" >> "$GITHUB_OUTPUT"
+
+      - name: Call /api/automation/run
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          AUTOMATION_SECRET: ${{ secrets.AUTOMATION_SECRET }}
+          MODE: ${{ steps.cfg.outputs.mode }}
+          DRY: ${{ steps.cfg.outputs.dry }}
+        run: |
+          if [ -z "$SITE_URL" ] || [ -z "$AUTOMATION_SECRET" ]; then
+            echo "::error::SITE_URL 또는 AUTOMATION_SECRET secret이 설정되지 않았습니다."
+            exit 1
+          fi
+          curl --fail-with-body -sS --retry 2 --retry-delay 5 --max-time 300 \
+            -X POST "${SITE_URL%/}/api/automation/run" \
+            -H "Authorization: Bearer $AUTOMATION_SECRET" \
+            -H "Content-Type: application/json" \
+            -d "{\"mode\":\"$MODE\",\"dryRun\":$DRY}"

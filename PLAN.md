@@ -114,12 +114,24 @@
 - **테스트**: `npm test` = `node --test`(+`scripts/test-loader.mjs`로 `@/` 별칭 해석). 순수 모듈은 `@/` 없이도, 있어도 동작하며 러너 의존성을 추가하지 않았다.
 - **빌드 주의**: `app/(public)/layout.tsx`의 `Sidebar`/`BottomTabBar`(`usePathname`)는 동적 파라미터 라우트(`/parties/share/[shareCode]`) 프리렌더 때문에 `<Suspense>`로 감쌌다.
 
-### Phase 5 — 자동화 파이프라인
-- [ ] GitHub Actions 크론 워크플로우(`.github/workflows/sync-game-data.yml`) 구축
-- [ ] 트랙 A: 예약 공개(`publish_at`) 자동 활성화 + 만료 리딤코드/배너 정리 + 확정 리딤코드 자동 등록
-- [ ] 트랙 B: 소스 해시(`source_hash`) 변경 감지 → LLM Structured Output JSON 파서 → Zod 규칙 검증(신분 6종, 촉매 ≤ 14) → `pending_review` 적재 → Discord Webhook 알림
-- [ ] `/admin/review/[id]` Diff 뷰어 및 1클릭 승인 → 즉시 공개 + `revalidateTag`
-- [ ] **검증**: Dry-run 파이프라인 테스트, 잘못된 JSON/코스트 초과 입력 차단 테스트
+### Phase 5 — 자동화 파이프라인 ✅ 코드 완료 (2026-12-14, 브랜치 `feat/phase-5-automation`)
+- [x] GitHub Actions 크론 워크플로우(`.github/workflows/sync-game-data.yml`): 매시 정각 트랙 A, 6시간마다 트랙 B, `workflow_dispatch`(mode · dry-run 선택). `SITE_URL` / `AUTOMATION_SECRET` secrets로 `/api/automation/run` 호출
+- [x] `POST /api/automation/run`: `AUTOMATION_SECRET`(Bearer 또는 `x-automation-secret`) SHA-256 + `timingSafeEqual` 검증(미설정 503 · 불일치 401 · 잘못된 mode/JSON 400), `mode` = `scheduled` | `watch` | `all`, 선택 `dryRun`. 모든 실행을 Service Role로 `automation_runs`에 기록
+- [x] 트랙 A(`track-a.ts`): 만료 리딤코드 `is_active=false` + `codes`/`home` 무효화, 예약 공개 도래분(`characters`·`motives`·`party_presets`·`story_cases`) 관련 태그 `revalidateTag(tag, { expire: 0 })`
+- [x] 트랙 B(`track-b.ts`): 본문 정규화 → SHA-256 해시 비교(같으면 `noop`, LLM 0회) → Gemini REST(`responseMimeType: application/json` + `responseSchema`) → 기존 `ROW_SCHEMAS`(+촉매 슬롯 3개·합계 14, 분기 트리 순환 금지) 검증 → 필드별 Diff와 함께 `pending_review` 적재 → Discord Embed 알림(Webhook 미설정 시 스킵)
+- [x] `/admin/review`(대기 목록 · 실행 이력) · `/admin/review/[id]`(필드별 Diff 뷰어 · 거부 항목/경고) + 1클릭 Server Action(`승인 & 즉시 공개` / `예약 공개로 승인` / `반려`), 대시보드 "자동화 검수 대기" 카드
+- [x] `.env.example`(`AUTOMATION_SECRET` · `GEMINI_API_KEY` · `GEMINI_MODEL` · `AUTOMATION_DRY_RUN`) · README 배포/자동화 가이드
+- [x] **검증**: `typecheck` / `lint` / `build` 통과 · `npm test` 46건(기존 24 + 자동화 22: 해시 변경 감지·noop, Diff, Zod 거부(촉매 15코스트·슬롯 4개·신분·순환), 시크릿 상수시간 검증, Discord Embed 한도, Gemini 요청/응답/재시도, 승인 payload 재검증, 트랙 A/B 파이프라인) · 프로덕션 서버에서 503/401/400/405, dry-run 200(DB 읽기 전용), 비로그인 `/admin/review` 307
+- [ ] **실 환경 잔여 (사용자)**: ① `sources.ts`에 실제 소스 URL을 채우고 `enabled: true` ② Vercel에 `AUTOMATION_SECRET`/`GEMINI_API_KEY`/`DISCORD_WEBHOOK_URL`, GitHub Secrets에 `SITE_URL`/`AUTOMATION_SECRET` 등록 ③ dry-run → 실제 실행으로 `pending_review` 적재와 Discord 알림 확인 ④ 관리자 브라우저에서 `/admin/review/[id]` 승인·예약 승인·반려 일주 및 공개 페이지 반영 확인(실 DB 쓰기라 미실행)
+
+#### Phase 5 구현 메모 (다음 에이전트 인계)
+- **구조** (`src/lib/automation/`): `secret.ts` · `hash.ts` · `diff.ts` · `tags.ts` · `sources.ts`(소스 목록, 기본 전부 `enabled:false`) · `schema.ts`(LLM 스키마) · `gemini.ts`(REST, SDK 없음) · `resolve.ts`(slug/key → UUID, Zod 검증, Diff) · `track-a.ts` / `track-b.ts`(의존성 주입으로 테스트) · `store.ts`(Supabase 구현 + 인메모리 대체) · `discord.ts` · `apply.ts`(승인 반영) · `run.ts`(모드 분기, 트랙별 예외 격리).
+- **해시 보관**: 별도 컬럼 없이 `automation_runs.extracted_payload.source_hash`에 저장하고 소스 URL별 "가장 최근 비-failed 실행"의 해시와 비교한다. `failed`(키 미설정·검증 전부 실패·fetch 오류)는 해시를 확정하지 않아 다음 실행에서 재시도된다. 반려도 해시는 확정되어(상태 `success`) 같은 본문은 다시 알림되지 않는다.
+- **LLM 추출 범위**: UUID 없이 표현되는 테이블(캐릭터·동기 카드·재화·장비·계시·촉매·용어·리딤코드) + slug 참조 `party_presets` + **신규** `story_cases`(노드·단서는 임시 key로 받아 UUID 부여, 기존 slug는 거부). 배너·추천 매핑 테이블(`character_*`)은 미지원. 기존 행은 `{...기존, ...추출}`로 병합하므로 LLM이 생략한 필드는 유지되고 Diff에는 바뀐 필드만 나온다.
+- **승인 흐름**: Server Action이 `requireAdmin()` → 실행 기록(대기 상태 확인) → 저장된 payload를 `ROW_SCHEMAS`로 **재검증** → RLS 클라이언트(관리자 세션)로 FK 순서 Upsert(`story_nodes` 2-pass) → `updateTag` → 실행 상태 `success` + `payload.decision`. 즉시 공개는 `status='published', publish_at=null`, 예약은 지정 시각(미래만 허용). 트랙 A 크론이 예약 시각 도래 후 최대 1시간 안에 캐시를 갱신한다.
+- **트랙 A 점검 시각**: `scheduled_publish` 실행의 `payload.checked_until`을 다음 실행의 시작점으로 쓴다(없으면 24시간 전). 매 실행이 `noop`으로도 기록되므로 `automation_runs`는 시간당 1행씩 늘어난다(필요 시 정리 크론 추가). 배너는 `is_active`가 없어 서버 정리 대상이 아니며 홈에서 클라이언트가 만료를 숨긴다.
+- **dry-run**: 요청 `dryRun:true` 또는 env `AUTOMATION_DRY_RUN=true`. DB 쓰기·캐시 무효화·Discord 전송을 모두 건너뛰고(소스 fetch와 LLM 호출은 수행) 결과만 반환한다.
+- **미구현/후속**: 소스별 파서 튜닝(실제 사이트 구조 확정 후), 확정 리딤코드 "무검수 자동 등록"(현재는 안전하게 검수 큐를 거침 — 소스를 신뢰하면 `redeem_codes`만 자동 승인하도록 확장 가능), `automation_runs` 보관 기간 정리, Service Worker·오프라인 캐시, 도감 필터 URL 동기화.
 
 ---
 

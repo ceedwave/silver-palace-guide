@@ -23,6 +23,7 @@ Supabase 키 없이도 공개 페이지는 열람할 수 있습니다. 이 상�
 | `npm run typecheck` | 라우트 타입 생성(`next typegen`) + `tsc --noEmit` |
 | `npm run lint` | ESLint |
 | `npm run build` | 프로덕션 빌드 |
+| `npm test` | 순수 로직 단위 테스트 (`node:test`) |
 
 ## Supabase 셋업
 
@@ -60,3 +61,26 @@ supabase/
 ├── migrations/               # Enum · 테이블 · 인덱스 · 트리거 · RLS
 └── seed.sql
 ```
+
+## 배포 & 자동화 설정 (Phase 5)
+
+자동화는 GitHub Actions 크론이 `POST /api/automation/run`을 호출하는 구조입니다.
+
+| 트랙 | 모드 | 주기 | 동작 |
+| :--- | :--- | :--- | :--- |
+| A (무인) | `scheduled` | 매시 정각 | 만료된 리딤코드 `is_active=false` + `codes` 캐시 무효화, 예약 공개(`publish_at`) 도래 항목의 캐시 태그 무효화 |
+| B (AI + 1클릭 승인) | `watch` | 6시간마다 | 소스 본문 해시 비교 → 변경 시에만 Gemini로 구조화 추출 → Zod 검증 → `automation_runs(pending_review)` 적재 → Discord 알림 |
+
+1. **Vercel 환경변수**: `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SITE_URL`, `REVALIDATE_SECRET`, `AUTOMATION_SECRET`(`openssl rand -hex 32`), 트랙 B용 `GEMINI_API_KEY`(+ 선택 `GEMINI_MODEL`), `DISCORD_WEBHOOK_URL`(선택).
+2. **GitHub Secrets**: `SITE_URL`(배포 도메인), `AUTOMATION_SECRET`(Vercel과 동일 값). 워크플로우는 `.github/workflows/sync-game-data.yml`입니다.
+3. **감시 소스 설정**: `src/lib/automation/sources.ts`의 배열에 `url`을 채우고 `enabled: true`로 켭니다(기본은 전부 꺼짐). `tables`로 추출 가능한 테이블을 제한합니다.
+4. **수동 점검(dry-run)**: Actions → *sync-game-data* → *Run workflow*에서 mode와 dry-run을 선택하거나 직접 호출합니다.
+   ```bash
+   curl -X POST "$SITE_URL/api/automation/run" \
+     -H "Authorization: Bearer $AUTOMATION_SECRET" -H "Content-Type: application/json" \
+     -d '{"mode":"all","dryRun":true}'
+   ```
+   `AUTOMATION_SECRET` 미설정 503 · 불일치 401 · 잘못된 `mode` 400.
+5. **검수**: Discord 알림의 링크 또는 `/admin/review`에서 필드별 Diff를 확인한 뒤 `승인 & 즉시 공개` / `예약 공개로 승인` / `반려`를 누릅니다. 승인 전에는 공개 페이지에 반영되지 않습니다.
+
+> 자동 적재 대상은 DB UUID 없이 표현 가능한 항목(캐릭터·동기 카드·재화·장비·계시·촉매·용어·리딤코드)과, slug로 참조하는 파티·신규 사건입니다. 모든 추출은 어드민 폼과 같은 Zod 규칙(신분 6종, 촉매 슬롯당 3개·합계 14코스트, 분기 트리 순환 금지)을 통과해야 합니다.

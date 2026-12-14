@@ -3,6 +3,7 @@
 import {
   BookOpenText,
   FileJson,
+  Bot,
   Flag,
   Gem,
   LayoutDashboard,
@@ -27,6 +28,7 @@ export const ADMIN_NAV = [
   { href: "/admin/parties", label: "파티 프리셋", icon: UsersRound },
   { href: "/admin/cases", label: "사건·분기", icon: Search },
   { href: "/admin/codes", label: "코드·배너·용어", icon: Ticket },
+  { href: "/admin/review", label: "자동화 검수", icon: Bot },
   { href: "/admin/reports", label: "오류 제보", icon: Flag },
   { href: "/admin/import-export", label: "임포트/백업", icon: FileJson },
 ] as const

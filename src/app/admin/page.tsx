@@ -1,4 +1,4 @@
-import { AlertTriangle, CalendarClock, ClipboardCheck, Flag } from "lucide-react"
+import { AlertTriangle, Bot, CalendarClock, ClipboardCheck, Flag } from "lucide-react"
 import Link from "next/link"
 
 import { ReportStatusBadge } from "@/components/admin/status-badge"
@@ -62,8 +62,9 @@ export default async function AdminDashboardPage() {
     <>
       <AdminPageHeader title="관리자 대시보드" description="검수 대기 큐 · 오류 제보 · 예약 공개 현황" />
 
-      <div className="mb-6 grid gap-3 sm:grid-cols-3">
-        <StatCard icon={ClipboardCheck} label="검수 대기" value={totalPending} hint={`자동화 실행 대기 ${automationPending.count ?? 0}건`} />
+      <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard icon={ClipboardCheck} label="검수 대기" value={totalPending} hint="수동 작성 초안 (pending_review)" />
+        <StatCard icon={Bot} label="자동화 검수 대기" value={automationPending.count ?? 0} hint="AI 적재 · 1클릭 승인" href="/admin/review" />
         <StatCard icon={Flag} label="미처리 오류 제보" value={openReportCount.count ?? 0} href="/admin/reports" />
         <StatCard icon={CalendarClock} label="예약 공개" value={scheduled.length} />
       </div>
@@ -120,7 +121,7 @@ export default async function AdminDashboardPage() {
           )}
           <p className="text-muted-foreground mt-3 flex items-center gap-1 text-xs">
             <AlertTriangle className="size-3" />
-            예약 시각 도래 시 RLS가 즉시 공개 조회를 허용합니다. 정각 캐시 갱신 크론은 Phase 5에서 연결됩니다.
+            예약 시각 도래 시 RLS가 즉시 공개 조회를 허용합니다. 정각 캐시 갱신은 자동화 크론(트랙 A, 매시)이 처리합니다.
           </p>
         </Panel>
       </div>
