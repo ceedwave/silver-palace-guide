@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-pretendard), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: var(--font-pretendard), ui-sans-serif, system-ui, sans-serif;
+  --color-brand-violet: var(--brand-violet);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Soft Violet & Indigo 라이트 테마 (PRD §4) */
+  --background: #f8fafc; /* Canvas */
+  --foreground: #0f172a;
+  --card: #ffffff; /* Surface */
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #6366f1; /* Indigo-500 */
+  --primary-foreground: #ffffff;
+  --secondary: #f5f3ff; /* Violet Soft Tint */
+  --secondary-foreground: #5b21b6;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #eef2ff; /* Indigo Soft Tint */
+  --accent-foreground: #4338ca;
+  --brand-violet: #8b5cf6; /* Violet-500 */
+  --destructive: #e11d48;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #a5b4fc;
+  --chart-1: #6366f1;
+  --chart-2: #8b5cf6;
+  --chart-3: #0ea5e9;
+  --chart-4: #f59e0b;
+  --chart-5: #10b981;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #6366f1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef2ff;
+  --sidebar-accent-foreground: #4338ca;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #a5b4fc;
+
+  /* 7개 리액터 속성 배지 (파스텔 배경 / 고대비 텍스트) */
+  --element-fulmen-bg: #fef9c3;
+  --element-fulmen-fg: #854d0e;
+  --element-ignis-bg: #ffe4e6;
+  --element-ignis-fg: #9f1239;
+  --element-glacies-bg: #e0f2fe;
+  --element-glacies-fg: #075985;
+  --element-gravitas-bg: #ede9fe;
+  --element-gravitas-fg: #5b21b6;
+  --element-radiatio-bg: #dcfce7;
+  --element-radiatio-fg: #166534;
+  --element-alba-bg: #f1f5f9;
+  --element-alba-fg: #334155;
+  --element-ferrugo-bg: #ffedd5;
+  --element-ferrugo-fg: #9a3412;
+}
+
+.dark {
+  /* 모던 슬레이트 다크 테마 */
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --card: #1e293b;
+  --card-foreground: #f1f5f9;
+  --popover: #1e293b;
+  --popover-foreground: #f1f5f9;
+  --primary: #818cf8; /* Soft Indigo */
+  --primary-foreground: #0f172a;
+  --secondary: #2e1065;
+  --secondary-foreground: #ddd6fe;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #312e81;
+  --accent-foreground: #e0e7ff;
+  --brand-violet: #a78bfa;
+  --destructive: #fb7185;
+  --border: #334155;
+  --input: #334155;
+  --ring: #6366f1;
+  --chart-1: #818cf8;
+  --chart-2: #a78bfa;
+  --chart-3: #38bdf8;
+  --chart-4: #fbbf24;
+  --chart-5: #34d399;
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #818cf8;
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #e0e7ff;
+  --sidebar-border: #334155;
+  --sidebar-ring: #6366f1;
+
+  --element-fulmen-bg: #422006;
+  --element-fulmen-fg: #fde68a;
+  --element-ignis-bg: #4c0519;
+  --element-ignis-fg: #fecdd3;
+  --element-glacies-bg: #082f49;
+  --element-glacies-fg: #bae6fd;
+  --element-gravitas-bg: #2e1065;
+  --element-gravitas-fg: #ddd6fe;
+  --element-radiatio-bg: #052e16;
+  --element-radiatio-fg: #bbf7d0;
+  --element-alba-bg: #1e293b;
+  --element-alba-fg: #e2e8f0;
+  --element-ferrugo-bg: #431407;
+  --element-ferrugo-fg: #fed7aa;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* 스탯·효율%·재화·코스트 정렬용 고정폭 숫자 */
+  body {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, var(--brand-violet), var(--primary));
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
