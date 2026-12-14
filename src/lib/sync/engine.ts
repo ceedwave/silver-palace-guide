@@ -74,7 +74,7 @@ async function upsertKeys(name: CollectionName, keys: string[]) {
 
   if (live.length) {
     const rows = live.map((k) => ({ user_id: userId, [d.keyCol]: k, ...d.toRow(local[k].v as never) }))
-    const opts = { onConflict: `user_id,${d.keyCol}` }
+    const opts = { onConflict: d.onConflict }
     const { error } = await supabase.from(d.table).upsert(rows, opts)
     if (!error) markSynced(name, live.map((k) => ({ key: k, t: local[k].t })))
     else {

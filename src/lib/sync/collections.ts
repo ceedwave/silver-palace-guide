@@ -14,8 +14,10 @@ type Row = Record<string, unknown>
 
 export type CollectionDef = {
   table: string
-  /** user_id 외 PK 컬럼 (onConflict 및 키) */
+  /** user_id 외 PK 컬럼 (조회·삭제 키) */
   keyCol: string
+  /** PostgREST upsert onConflict 대상 (단일 UUID PK 테이블은 'id', 복합 PK 테이블은 'user_id,<keyCol>') */
+  onConflict: string
   /** 다른 기기의 삭제까지 반영하는 컬렉션 (재동기화 때 전체 조회로 ID 대조) */
   deletable: boolean
   /** 변경 후 업로드까지 대기(ms) — 메모성 데이터는 500ms 디바운스 */
@@ -26,8 +28,17 @@ export type CollectionDef = {
   fromRow: (row: Row) => unknown
 }
 
-const def = <V>(d: Omit<CollectionDef, "toRow" | "fromRow"> & { toRow: (v: V) => Row; fromRow: (row: Row) => V }): CollectionDef =>
-  d as unknown as CollectionDef
+const def = <V>(
+  d: Omit<CollectionDef, "toRow" | "fromRow" | "onConflict"> & {
+    onConflict?: string
+    toRow: (v: V) => Row
+    fromRow: (row: Row) => V
+  },
+): CollectionDef =>
+  ({
+    ...d,
+    onConflict: d.onConflict ?? (d.keyCol === "id" ? "id" : `user_id,${d.keyCol}`),
+  }) as unknown as CollectionDef
 
 export type RosterValue = {
   owned: boolean
