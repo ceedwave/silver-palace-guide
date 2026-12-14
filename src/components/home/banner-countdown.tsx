@@ -40,7 +40,7 @@ export function BannerCountdown({ banners }: { banners: HomeBanner[] }) {
               {first ? (
                 <EntityArt
                   name={first.name}
-                  src={first.image ?? undefined}
+                  src={first.image ?? b.banner_image_url ?? undefined}
                   element={first.element}
                   identity={first.identity}
                   role={first.role}
