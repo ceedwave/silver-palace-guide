@@ -62,7 +62,7 @@ const TONE = {
   danger: "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-200",
 }
 
-export function CodesCard({ codes }: { codes: HomeCode[] }) {
+export function CodesCard({ codes, compact = false, className }: { codes: HomeCode[]; compact?: boolean; className?: string }) {
   const { used, toggle: toggleUsed } = useUsedCodes()
   const now = useNow(60_000)
   const [showUsed, setShowUsed] = useState(false)
@@ -84,13 +84,13 @@ export function CodesCard({ codes }: { codes: HomeCode[] }) {
   }, [])
 
   return (
-    <Card>
+    <Card className={cn("surface ring-0", className)}>
       <CardHeader className="relative">
         <CardTitle id="codes-heading" className="flex items-center gap-2">
           <GiftIcon className="text-primary size-5" />
           활성 리딤코드
         </CardTitle>
-        <CardDescription>코드를 눌러 복사한 뒤 게임 내 쿠폰 입력창에 붙여 넣으세요.</CardDescription>
+        <CardDescription>{compact ? "원클릭 복사 후 게임 쿠폰 입력창에 붙여 넣기" : "코드를 눌러 복사한 뒤 게임 내 쿠폰 입력창에 붙여 넣으세요."}</CardDescription>
         {hiddenCount > 0 ? (
           <Button variant="ghost" size="sm" className="absolute top-3 right-3" onClick={() => setShowUsed((v) => !v)}>
             {showUsed ? <EyeOffIcon className="size-4" /> : <EyeIcon className="size-4" />}
@@ -104,20 +104,22 @@ export function CodesCard({ codes }: { codes: HomeCode[] }) {
             {alive.length === 0 ? "현재 사용할 수 있는 리딤코드가 없습니다." : "모든 코드를 사용 완료 처리했어요. 🎉"}
           </p>
         ) : (
-          <ul className="grid gap-2 md:grid-cols-2">
+          <ul className={cn("grid gap-2", !compact && "md:grid-cols-2")}>
             {visible.map((c) => {
               const isUsed = used.includes(c.code)
               const badge = expiryBadge(c.expires_at, now)
               return (
-                <li key={c.id} className={cn("bg-background flex flex-col gap-2 rounded-xl border p-3", isUsed && "opacity-60")}>
+                <li key={c.id} className={cn("bg-background/60 flex flex-col gap-2 rounded-xl border p-3 shadow-[inset_0_1px_0_var(--surface-highlight)]", isUsed && "opacity-60")}>
                   <div className="flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => copy(c.code)}
-                      className="hover:text-primary flex items-center gap-2 font-mono text-sm font-bold break-all"
+                      className="group/copy hover:text-primary flex min-w-0 items-center gap-2 text-left font-mono text-sm font-bold break-all"
                       aria-label={`${c.code} 복사`}
                     >
-                      {copied === c.code ? <CheckIcon className="text-primary size-4 shrink-0" /> : <CopyIcon className="size-4 shrink-0" />}
+                      <span className="bg-primary/10 text-primary group-hover/copy:bg-primary group-hover/copy:text-primary-foreground grid size-7 shrink-0 place-items-center rounded-lg transition-colors">
+                        {copied === c.code ? <CheckIcon className="size-4" /> : <CopyIcon className="size-3.5" />}
+                      </span>
                       {c.code}
                     </button>
                     {badge.text ? (

@@ -9,7 +9,7 @@ import type { SearchEntry } from "@/lib/data/queries"
 
 export function TopBar({ searchIndex }: { searchIndex: SearchEntry[] }) {
   return (
-    <header className="bg-background/80 sticky top-0 z-20 flex h-16 items-center gap-3 border-b px-4 backdrop-blur md:px-8">
+    <header className="glass sticky top-0 z-20 flex h-16 items-center gap-3 border-b px-4 shadow-[inset_0_-1px_0_var(--surface-highlight)] md:px-8">
       <BrandLogo className="md:hidden" />
       <CommandSearch index={searchIndex} />
       <div className="ml-auto flex items-center gap-1">

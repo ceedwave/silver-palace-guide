@@ -95,3 +95,10 @@ export function parseCatalystPlan(json: Json): { totalCost: number | null; slots
       .sort((a, b) => a.slot - b.slot),
   }
 }
+
+/** base_stats.tier (SS / S / A+ …) — 목록 카드·상세 히어로의 메탈릭 티어 배지용 */
+export function parseTier(json: Json | undefined): string | null {
+  if (!isObj(json)) return null
+  const t = str(json.tier)
+  return t ? t.trim().toUpperCase() : null
+}

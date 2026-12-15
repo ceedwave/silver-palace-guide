@@ -37,10 +37,10 @@ function fail(what: string, error: { message: string }): never {
 export type CharacterListItem = Pick<
   CharacterRow,
   | "id" | "slug" | "name_ko" | "name_en" | "aliases" | "rarity" | "element" | "role" | "identity"
-  | "avatar_url" | "summary" | "combat_style" | "patch_version"
+  | "avatar_url" | "summary" | "combat_style" | "patch_version" | "base_stats"
 >
 const CHARACTER_LIST_COLS =
-  "id, slug, name_ko, name_en, aliases, rarity, element, role, identity, avatar_url, summary, combat_style, patch_version"
+  "id, slug, name_ko, name_en, aliases, rarity, element, role, identity, avatar_url, summary, combat_style, patch_version, base_stats"
 
 export type MotiveListItem = Omit<MotiveRow, "status" | "publish_at" | "external_key" | "source_hash" | "created_at">
 export type PartyListItem = PartyPresetRow

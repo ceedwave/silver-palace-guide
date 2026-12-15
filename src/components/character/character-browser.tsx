@@ -1,13 +1,14 @@
 "use client"
 
 import { SearchIcon, XIcon } from "lucide-react"
+import { useSearchParams } from "next/navigation"
 import { useMemo, useState } from "react"
 
 import { CharacterCard } from "@/components/character/character-card"
+import { FilterBar, FilterChip, FilterRow } from "@/components/filter-bar"
 import { ROLE_ICON } from "@/components/visual/symbols"
 import { COMBAT_ROLES, IDENTITIES, REACTOR_ELEMENTS } from "@/lib/constants/game"
 import type { CharacterListItem } from "@/lib/data/queries"
-import { cn } from "@/lib/utils"
 import type { CombatRole } from "@/types/database"
 
 const norm = (s: string) => s.normalize("NFC").toLowerCase().replace(/\s+/g, "")
@@ -21,34 +22,30 @@ function Chips<T extends string | number>({
   onToggle: (k: T) => void
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      <span className="text-muted-foreground w-14 shrink-0 text-xs font-semibold">{label}</span>
-      {options.map((o) => {
-        const on = selected.includes(o.key)
-        return (
-          <button
-            key={o.key}
-            type="button"
-            aria-pressed={on}
-            onClick={() => onToggle(o.key)}
-            className={cn(
-              "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
-              on ? "border-primary bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:border-primary/40",
-            )}
-          >
-            {o.label}
-          </button>
-        )
-      })}
-    </div>
+    <FilterRow label={label}>
+      {options.map((o) => (
+        <FilterChip key={o.key} on={selected.includes(o.key)} onClick={() => onToggle(o.key)}>
+          {o.label}
+        </FilterChip>
+      ))}
+    </FilterRow>
   )
 }
 
 const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
+const ELEMENT_KEYS = new Set<string>(REACTOR_ELEMENTS.map((e) => e.key))
 
-export function CharacterBrowser({ characters }: { characters: CharacterListItem[] }) {
+/** `/characters?element=ignis,glacies` → 초기 속성 필터 (홈 리액터 속성 바에서 진입) */
+export function CharacterBrowserFromUrl({ characters }: { characters: CharacterListItem[] }) {
+  const params = useSearchParams()
+  const raw = params.get("element") ?? ""
+  const initialElements = raw.split(",").filter((k) => ELEMENT_KEYS.has(k))
+  return <CharacterBrowser key={initialElements.join(",")} characters={characters} initialElements={initialElements} />
+}
+
+export function CharacterBrowser({ characters, initialElements = [] }: { characters: CharacterListItem[]; initialElements?: string[] }) {
   const [q, setQ] = useState("")
-  const [elements, setElements] = useState<string[]>([])
+  const [elements, setElements] = useState<string[]>(initialElements)
   const [roles, setRoles] = useState<string[]>([])
   const [identities, setIdentities] = useState<string[]>([])
   const [rarities, setRarities] = useState<number[]>([])
@@ -65,7 +62,8 @@ export function CharacterBrowser({ characters }: { characters: CharacterListItem
     })
   }, [characters, q, elements, roles, identities, rarities])
 
-  const hasFilter = q || elements.length || roles.length || identities.length || rarities.length
+  const activeCount = elements.length + roles.length + identities.length + rarities.length
+  const hasFilter = q || activeCount
   const reset = () => {
     setQ("")
     setElements([])
@@ -76,52 +74,47 @@ export function CharacterBrowser({ characters }: { characters: CharacterListItem
 
   return (
     <div className="space-y-5">
-      <div className="bg-card space-y-3 rounded-xl border p-4">
-        <div className="relative">
-          <SearchIcon className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="이름 · 영문명 · 별칭 검색 (예: 신데, Ashley)"
-            aria-label="캐릭터 검색"
-            className="bg-background focus-visible:ring-ring h-10 w-full rounded-lg border pr-3 pl-9 text-sm outline-none focus-visible:ring-2"
-          />
-        </div>
+      <FilterBar
+        activeCount={activeCount}
+        onReset={reset}
+        search={
+          <div className="relative">
+            <SearchIcon className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="이름 · 영문명 · 별칭 검색 (예: 신데, Ashley)"
+              aria-label="캐릭터 검색"
+              className="bg-background/70 focus-visible:ring-ring h-10 w-full rounded-lg border pr-3 pl-9 text-sm outline-none focus-visible:ring-2"
+            />
+          </div>
+        }
+      >
         <Chips label="속성" options={REACTOR_ELEMENTS.map((e) => ({ key: e.key, label: e.short }))} selected={elements} onToggle={(k) => setElements((l) => toggle(l, k))} />
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-muted-foreground w-14 shrink-0 text-xs font-semibold">포지션</span>
+        <FilterRow label="포지션">
           {COMBAT_ROLES.map((r) => {
-            const on = roles.includes(r.key)
             const Icon = ROLE_ICON[r.key as CombatRole]
             return (
-              <button
+              <FilterChip
                 key={r.key}
-                type="button"
-                aria-pressed={on}
+                on={roles.includes(r.key)}
                 onClick={() => setRoles((l) => toggle(l, r.key))}
-                className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
-                  on ? "border-primary bg-primary text-primary-foreground" : "hover:opacity-90",
-                )}
-                style={
-                  on
-                    ? undefined
-                    : {
-                        backgroundColor: `var(--role-${r.key}-bg)`,
-                        color: `var(--role-${r.key}-fg)`,
-                        borderColor: `var(--role-${r.key}-border)`,
-                      }
-                }
+                className="hover:opacity-90"
+                style={{
+                  backgroundColor: `var(--role-${r.key}-bg)`,
+                  color: `var(--role-${r.key}-fg)`,
+                  borderColor: `var(--role-${r.key}-border)`,
+                }}
               >
                 <Icon className="size-3" />
                 {r.label}
-              </button>
+              </FilterChip>
             )
           })}
-        </div>
+        </FilterRow>
         <Chips label="신분" options={IDENTITIES} selected={identities} onToggle={(k) => setIdentities((l) => toggle(l, k))} />
         <Chips label="희귀도" options={[5, 4].map((r) => ({ key: r, label: `${r}성` }))} selected={rarities} onToggle={(k) => setRarities((l) => toggle(l, k))} />
-      </div>
+      </FilterBar>
 
       <div className="flex items-center justify-between text-sm">
         <p className="text-muted-foreground tabular-nums">

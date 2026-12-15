@@ -133,10 +133,8 @@ export function EntityArt({
         <span
           aria-hidden
           className={cn(
-            "absolute bottom-[6%] left-[6%] z-10 flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold shadow-xs backdrop-blur-md",
-            rarity === 5
-              ? "bg-amber-500/90 text-white"
-              : "bg-indigo-500/85 text-white",
+            "absolute bottom-[6%] left-[6%] z-10 flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold",
+            rarity === 5 ? "metal-rarity-5" : "metal-rarity-4",
           )}
         >
           {rarity}

@@ -48,7 +48,7 @@ export function PartyCard({
   return (
     <Link
       href={`/parties/${party.slug}`}
-      className="group bg-card hover:border-primary/40 flex h-full flex-col justify-between gap-3.5 rounded-2xl border p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+      className="group surface-interactive flex h-full flex-col justify-between gap-3.5 rounded-2xl p-4"
     >
       <div className="space-y-3">
         {/* 상단 메타: 티어 · 속성 · 촉매 코스트 · 이동 아이콘 */}
