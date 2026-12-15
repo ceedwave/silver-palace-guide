@@ -50,107 +50,113 @@
 }
 
 :root {
-  /* Soft Violet & Indigo 라이트 테마 (PRD §4) */
-  --background: #f8fafc; /* Canvas */
-  --foreground: #0f172a;
-  --card: #ffffff; /* Surface */
-  --card-foreground: #0f172a;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #6366f1; /* Indigo-500 */
-  --primary-foreground: #ffffff;
-  --secondary: #f5f3ff; /* Violet Soft Tint */
-  --secondary-foreground: #5b21b6;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --accent: #eef2ff; /* Indigo Soft Tint */
-  --accent-foreground: #4338ca;
-  --brand-violet: #8b5cf6; /* Violet-500 */
-  --destructive: #e11d48;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #a5b4fc;
-  --chart-1: #6366f1;
-  --chart-2: #8b5cf6;
-  --chart-3: #0ea5e9;
-  --chart-4: #f59e0b;
-  --chart-5: #10b981;
+  /* 쿨 실버 & 슬레이트 라이트 테마 (눈부심 완화 톤 다운) */
+  --background: #e8ecf2; /* Cool Silver Canvas */
+  --foreground: #171c26;
+  --card: #f4f6fa; /* Soft Silver Surface */
+  --card-foreground: #171c26;
+  --popover: #f4f6fa;
+  --popover-foreground: #171c26;
+  --primary: #465874; /* Steel Slate */
+  --primary-foreground: #f8fafc;
+  --secondary: #dfe5ef; /* Cool Silver Tint */
+  --secondary-foreground: #2e3b50;
+  --muted: #dce2ec;
+  --muted-foreground: #505b6f;
+  --accent: #d9e1ee; /* Soft Silver Accent */
+  --accent-foreground: #28374e;
+  --brand-violet: #9e7c3e; /* Subtle Champagne Gold Accent */
+  --brand-grad-start: #374256;
+  --brand-grad-mid: #4c5870;
+  --brand-grad-end: #75613d;
+  --destructive: #d6304c;
+  --border: #cdd5e2;
+  --input: #cdd5e2;
+  --ring: #7c8ea8;
+  --chart-1: #465874;
+  --chart-2: #9e7c3e;
+  --chart-3: #3b82f6;
+  --chart-4: #d97706;
+  --chart-5: #0d9488;
   --radius: 0.75rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #6366f1;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eef2ff;
-  --sidebar-accent-foreground: #4338ca;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #a5b4fc;
+  --sidebar: #eef1f6;
+  --sidebar-foreground: #171c26;
+  --sidebar-primary: #465874;
+  --sidebar-primary-foreground: #f8fafc;
+  --sidebar-accent: #dfe5ef;
+  --sidebar-accent-foreground: #28374e;
+  --sidebar-border: #d0d8e5;
+  --sidebar-ring: #7c8ea8;
 
-  /* 7개 리액터 속성 배지 (파스텔 배경 / 고대비 텍스트) */
-  --element-fulmen-bg: #fef9c3;
-  --element-fulmen-fg: #854d0e;
-  --element-ignis-bg: #ffe4e6;
-  --element-ignis-fg: #9f1239;
-  --element-glacies-bg: #e0f2fe;
-  --element-glacies-fg: #075985;
-  --element-gravitas-bg: #ede9fe;
-  --element-gravitas-fg: #5b21b6;
-  --element-radiatio-bg: #dcfce7;
-  --element-radiatio-fg: #166534;
-  --element-alba-bg: #f1f5f9;
-  --element-alba-fg: #334155;
-  --element-ferrugo-bg: #ffedd5;
-  --element-ferrugo-fg: #9a3412;
+  /* 7개 리액터 속성 배지 (차분한 파스텔 배경 / 고대비 텍스트) */
+  --element-fulmen-bg: #f6ecc4;
+  --element-fulmen-fg: #75460c;
+  --element-ignis-bg: #f8dce0;
+  --element-ignis-fg: #8f1636;
+  --element-glacies-bg: #d6eaf8;
+  --element-glacies-fg: #0c4f78;
+  --element-gravitas-bg: #e4def7;
+  --element-gravitas-fg: #51219e;
+  --element-radiatio-bg: #d3f0df;
+  --element-radiatio-fg: #155c31;
+  --element-alba-bg: #e1e6ee;
+  --element-alba-fg: #2f3c4e;
+  --element-ferrugo-bg: #f7e2cc;
+  --element-ferrugo-fg: #8c3112;
 }
 
 .dark {
-  /* 모던 슬레이트 다크 테마 */
-  --background: #0f172a;
-  --foreground: #f1f5f9;
-  --card: #1e293b;
-  --card-foreground: #f1f5f9;
-  --popover: #1e293b;
-  --popover-foreground: #f1f5f9;
-  --primary: #818cf8; /* Soft Indigo */
-  --primary-foreground: #0f172a;
-  --secondary: #2e1065;
-  --secondary-foreground: #ddd6fe;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #312e81;
-  --accent-foreground: #e0e7ff;
-  --brand-violet: #a78bfa;
+  /* 다크 실버 & 샴페인 골드 테마 (기본값) */
+  --background: #11141a; /* Deep Charcoal Silver */
+  --foreground: #edf0f5; /* Crisp Silver White */
+  --card: #191e27; /* Elevated Silver Slate */
+  --card-foreground: #edf0f5;
+  --popover: #1c222d;
+  --popover-foreground: #edf0f5;
+  --primary: #d6b46c; /* Champagne Gold */
+  --primary-foreground: #12151c;
+  --secondary: #242a37; /* Brushed Silver Tint */
+  --secondary-foreground: #d8dee9;
+  --muted: #202633;
+  --muted-foreground: #98a2b5; /* Steel Silver */
+  --accent: #2a261f; /* Soft Champagne Tint */
+  --accent-foreground: #ebd097;
+  --brand-violet: #c4a055; /* Warm Gold Accent */
+  --brand-grad-start: #202634;
+  --brand-grad-mid: #2b3142;
+  --brand-grad-end: #5c4926;
   --destructive: #fb7185;
-  --border: #334155;
-  --input: #334155;
-  --ring: #6366f1;
-  --chart-1: #818cf8;
-  --chart-2: #a78bfa;
-  --chart-3: #38bdf8;
-  --chart-4: #fbbf24;
+  --border: #2a3140; /* Hairline Silver Border */
+  --input: #2c3343;
+  --ring: #d6b46c;
+  --chart-1: #d6b46c;
+  --chart-2: #94a3b8;
+  --chart-3: #60a5fa;
+  --chart-4: #f59e0b;
   --chart-5: #34d399;
-  --sidebar: #0f172a;
-  --sidebar-foreground: #f1f5f9;
-  --sidebar-primary: #818cf8;
-  --sidebar-primary-foreground: #0f172a;
-  --sidebar-accent: #1e293b;
-  --sidebar-accent-foreground: #e0e7ff;
-  --sidebar-border: #334155;
-  --sidebar-ring: #6366f1;
+  --sidebar: #141820;
+  --sidebar-foreground: #edf0f5;
+  --sidebar-primary: #d6b46c;
+  --sidebar-primary-foreground: #12151c;
+  --sidebar-accent: #232835;
+  --sidebar-accent-foreground: #ebd097;
+  --sidebar-border: #252c3a;
+  --sidebar-ring: #d6b46c;
 
-  --element-fulmen-bg: #422006;
-  --element-fulmen-fg: #fde68a;
-  --element-ignis-bg: #4c0519;
-  --element-ignis-fg: #fecdd3;
-  --element-glacies-bg: #082f49;
-  --element-glacies-fg: #bae6fd;
-  --element-gravitas-bg: #2e1065;
-  --element-gravitas-fg: #ddd6fe;
-  --element-radiatio-bg: #052e16;
-  --element-radiatio-fg: #bbf7d0;
-  --element-alba-bg: #1e293b;
+  --element-fulmen-bg: #3b260b;
+  --element-fulmen-fg: #f8dfa0;
+  --element-ignis-bg: #451020;
+  --element-ignis-fg: #fcc7d0;
+  --element-glacies-bg: #0f2c42;
+  --element-glacies-fg: #b8e2fc;
+  --element-gravitas-bg: #29184d;
+  --element-gravitas-fg: #dad0fc;
+  --element-radiatio-bg: #0c2e1c;
+  --element-radiatio-fg: #b5f2ca;
+  --element-alba-bg: #242b38;
   --element-alba-fg: #e2e8f0;
-  --element-ferrugo-bg: #431407;
-  --element-ferrugo-fg: #fed7aa;
+  --element-ferrugo-bg: #3e190b;
+  --element-ferrugo-fg: #f9d1a7;
 }
 
 @layer base {
@@ -174,7 +180,7 @@
 }
 
 @utility bg-brand-gradient {
-  background-image: linear-gradient(135deg, var(--brand-violet), var(--primary));
+  background-image: linear-gradient(135deg, var(--brand-grad-start) 0%, var(--brand-grad-mid) 52%, var(--brand-grad-end) 100%);
 }
 
 @utility pb-safe {

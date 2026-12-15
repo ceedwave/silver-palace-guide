@@ -12,7 +12,8 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
-      aria-label="라이트/다크 모드 전환"
+      aria-label="다크 실버 / 쿨 실버 테마 전환"
+      title="다크 실버 / 쿨 실버 테마 전환"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
       {/* 하이드레이션 불일치 없이 CSS로 아이콘 전환 */}
