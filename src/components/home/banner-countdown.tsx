@@ -1,5 +1,6 @@
 "use client"
 
+import { ChevronRightIcon } from "lucide-react"
 import Link from "next/link"
 
 import { Badge } from "@/components/ui/badge"
@@ -34,9 +35,19 @@ export function BannerCountdown({ banners }: { banners: HomeBanner[] }) {
         const target = new Date(isUpcoming ? b.starts_at : b.ends_at).getTime()
         const r = now === null ? null : remaining(target - now)
         const first = b.featured[0]
+        const primaryHref = first
+          ? first.kind === "character"
+            ? `/characters/${first.slug}`
+            : `/motives#${first.slug}`
+          : b.banner_type === "motive"
+            ? "/motives"
+            : "/characters"
         return (
-          <li key={b.id} className="bg-card flex gap-3 rounded-xl border p-3">
-            <div className="w-20 shrink-0">
+          <li
+            key={b.id}
+            className="group bg-card hover:border-primary/50 relative flex gap-3 rounded-xl border p-3 transition-all hover:shadow-md"
+          >
+            <div className="w-20 shrink-0 overflow-hidden rounded-xl">
               {first ? (
                 <EntityArt
                   name={first.name}
@@ -46,19 +57,30 @@ export function BannerCountdown({ banners }: { banners: HomeBanner[] }) {
                   role={first.role}
                   rarity={first.rarity}
                   kind={first.kind === "motive" ? "motive" : "character"}
+                  imgClassName="group-hover:scale-[1.06]"
                   hideOverlayBadges
                 />
               ) : (
-                <EntityArt name={b.title} kind="banner" src={b.banner_image_url} />
+                <EntityArt name={b.title} kind="banner" src={b.banner_image_url} imgClassName="group-hover:scale-[1.06]" />
               )}
             </div>
             <div className="min-w-0 flex-1 space-y-1.5">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <Badge variant="secondary">{b.banner_type === "motive" ? "동기 카드" : "캐릭터"} 픽업</Badge>
-                <Badge variant="outline">{isUpcoming ? "예정" : "진행 중"}</Badge>
+              <div className="flex items-center justify-between gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <Badge variant="secondary">{b.banner_type === "motive" ? "동기 카드" : "캐릭터"} 픽업</Badge>
+                  <Badge variant="outline">{isUpcoming ? "예정" : "진행 중"}</Badge>
+                </div>
+                <ChevronRightIcon className="text-muted-foreground group-hover:text-primary size-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
               </div>
-              <p className="text-sm leading-snug font-semibold [text-wrap:balance]">{b.title}</p>
-              <p className="text-muted-foreground text-xs">
+              <p className="text-sm leading-snug font-semibold [text-wrap:balance]">
+                <Link
+                  href={primaryHref}
+                  className="group-hover:text-primary transition-colors after:absolute after:inset-0 focus-visible:outline-none"
+                >
+                  {b.title}
+                </Link>
+              </p>
+              <p className="text-muted-foreground relative z-10 text-xs">
                 {b.featured.map((f, i) => (
                   <span key={f.slug}>
                     {i > 0 ? ", " : ""}
