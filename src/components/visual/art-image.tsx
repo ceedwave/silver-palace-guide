@@ -33,7 +33,7 @@ export function ArtImage({ src, alt, fit = "cover", imgClassName, fallback }: Pr
         "relative z-[1] size-full transition-transform duration-300 ease-out",
         fit === "contain"
           ? "object-contain object-bottom drop-shadow-[0_10px_22px_rgba(15,23,42,0.18)]"
-          : "object-cover object-top",
+          : "object-cover object-[50%_14%] drop-shadow-[0_4px_12px_rgba(15,23,42,0.14)]",
         imgClassName,
       )}
     />

@@ -27,8 +27,8 @@ export function CharacterCard({
           role={c.role}
           rarity={c.rarity}
           hideOverlayBadges
-          imgClassName="group-hover:scale-[1.04]"
-          className="rounded-none"
+          imgClassName="scale-[1.06] group-hover:scale-[1.11]"
+          className="aspect-[4/5] rounded-none"
         />
         {/* 깔끔한 플로팅 등급·속성 필 */}
         <span
