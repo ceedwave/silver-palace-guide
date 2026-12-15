@@ -1,5 +1,5 @@
 import { GlossaryText } from "@/components/glossary/glossary-text"
-import { ROLE_ICON } from "@/components/visual/symbols"
+import { RoleBadge } from "@/components/role-badge"
 import type { RotationStep } from "@/lib/data/parse"
 import type { CharacterRow } from "@/types/database"
 
@@ -38,7 +38,6 @@ export function RotationTimeline({ steps, characters }: { steps: RotationStep[];
         <span aria-hidden className="from-brand-violet to-primary absolute top-3 bottom-3 left-[15px] w-0.5 bg-gradient-to-b opacity-30" />
         {steps.map((s) => {
           const c = s.characterId ? characters.get(s.characterId) : undefined
-          const Icon = c ? ROLE_ICON[c.role] : null
           return (
             <li key={s.step} className="relative flex gap-3">
               <span
@@ -48,9 +47,9 @@ export function RotationTimeline({ steps, characters }: { steps: RotationStep[];
                 {s.step}
               </span>
               <div className="bg-card min-w-0 flex-1 space-y-1.5 rounded-xl border p-3">
-                <div className="flex items-center gap-2 text-sm font-semibold">
-                  {Icon ? <Icon className="text-muted-foreground size-4" /> : null}
-                  {c?.name_ko ?? "미상"}
+                <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                  <span>{c?.name_ko ?? "미상"}</span>
+                  {c ? <RoleBadge role={c.role} className="px-1.5 py-0 text-[11px]" /> : null}
                   {s.durationSec ? <span className="text-muted-foreground ml-auto text-xs font-normal tabular-nums">{s.durationSec}초</span> : null}
                 </div>
                 <p className="text-sm leading-relaxed"><GlossaryText>{s.action}</GlossaryText></p>

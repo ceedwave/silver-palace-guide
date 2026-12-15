@@ -274,9 +274,9 @@ export function CharacterTabs({ d }: { d: Detail }) {
       {/* ⑤ 추천 파티 (메인 + 대체 가능) */}
       <TabsContent value="parties">
         {partyRows.length === 0 ? <Empty>이 캐릭터가 포함된 추천 파티가 아직 없습니다.</Empty> : (
-          <ul className="grid gap-3 md:grid-cols-2">
+          <ul className="grid gap-4 md:grid-cols-2">
             {partyRows.map(({ p, alt }) => (
-              <li key={p.id}>
+              <li key={p.id} className="h-full">
                 <PartyCard
                   party={p}
                   characters={rosterMap}

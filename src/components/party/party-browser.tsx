@@ -62,9 +62,16 @@ export function PartyBrowser({ parties, characters }: Data) {
       {list.length === 0 ? (
         <p className="text-muted-foreground bg-card rounded-xl border border-dashed py-12 text-center text-sm">조건에 맞는 파티가 없습니다.</p>
       ) : (
-        <ul className="grid gap-3 md:grid-cols-2">
+        <ul className="grid gap-4 md:grid-cols-2">
           {list.map((p) => (
-            <li key={p.id}><PartyCard party={p} characters={map} extra={mine && matches.get(p.id)?.usesAlt ? <Badge className="bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200" variant="secondary">대체 캐릭터 포함</Badge> : null} slotMatch={mine ? matches.get(p.id)?.slots : undefined} /></li>
+            <li key={p.id} className="h-full">
+              <PartyCard
+                party={p}
+                characters={map}
+                extra={mine && matches.get(p.id)?.usesAlt ? <Badge className="bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200" variant="secondary">대체 캐릭터 포함</Badge> : null}
+                slotMatch={mine ? matches.get(p.id)?.slots : undefined}
+              />
+            </li>
           ))}
         </ul>
       )}

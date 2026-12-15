@@ -1,3 +1,4 @@
+import { StarIcon } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -7,9 +8,10 @@ import { GlossaryText } from "@/components/glossary/glossary-text"
 import { TierBadge } from "@/components/party/party-card"
 import { RotationTimeline } from "@/components/party/rotation-timeline"
 import { ReportDialog } from "@/components/report/report-dialog"
+import { RoleBadge } from "@/components/role-badge"
 import { Badge } from "@/components/ui/badge"
 import { EntityArt } from "@/components/visual/entity-art"
-import { CATALYST_MAX_PER_SLOT, CATALYST_MAX_TOTAL_COST, roleLabel } from "@/lib/constants/game"
+import { CATALYST_MAX_PER_SLOT, CATALYST_MAX_TOTAL_COST } from "@/lib/constants/game"
 import { parseCatalystPlan, parseMembers, parseRotation } from "@/lib/data/parse"
 import { getParties, getPartyDetail } from "@/lib/data/queries"
 
@@ -62,29 +64,62 @@ export default async function PartyDetailPage({ params }: PageProps<"/parties/[s
             const c = chars.get(m.characterId)
             const alts = m.altIds.map((id) => chars.get(id)).filter((x): x is NonNullable<typeof x> => !!x)
             return (
-              <li key={m.slot} className="bg-card flex flex-col gap-2 rounded-xl border p-3">
-                <div className="text-muted-foreground flex items-center justify-between text-xs">
-                  <span className="tabular-nums">슬롯 {m.slot}</span>
-                  {c ? <span>{roleLabel(c.role)}</span> : null}
-                </div>
+              <li key={m.slot} className="bg-card flex flex-col overflow-hidden rounded-2xl border shadow-xs">
                 {c ? (
                   <Link href={`/characters/${c.slug}`} className="group block">
-                    <EntityArt name={c.name_ko} src={c.avatar_url} element={c.element} identity={c.identity} role={c.role} rarity={c.rarity} />
-                    <p className="group-hover:text-primary mt-2 truncate text-sm font-semibold">{c.name_ko}</p>
+                    <div className="relative overflow-hidden">
+                      <EntityArt
+                        name={c.name_ko}
+                        src={c.avatar_url}
+                        element={c.element}
+                        identity={c.identity}
+                        role={c.role}
+                        rarity={c.rarity}
+                        hideOverlayBadges
+                        imgClassName="scale-[1.06] group-hover:scale-[1.11]"
+                        className="aspect-[4/5] rounded-none"
+                      />
+                      <span className="bg-background/85 text-foreground absolute top-2 left-2 z-10 rounded-full px-2 py-0.5 text-[10px] font-semibold tabular-nums shadow-xs backdrop-blur-md">
+                        슬롯 {m.slot}
+                      </span>
+                      <span
+                        className={
+                          c.rarity === 5
+                            ? "absolute top-2 right-2 z-10 inline-flex items-center gap-0.5 rounded-full bg-amber-500/90 px-2 py-0.5 text-[11px] leading-none font-bold text-white shadow-xs backdrop-blur-md"
+                            : "absolute top-2 right-2 z-10 inline-flex items-center gap-0.5 rounded-full bg-indigo-500/85 px-2 py-0.5 text-[11px] leading-none font-bold text-white shadow-xs backdrop-blur-md"
+                        }
+                      >
+                        {c.rarity}
+                        <StarIcon className="size-2.5 fill-current" />
+                      </span>
+                      <ElementBadge element={c.element} short className="absolute bottom-2 left-2 z-10 px-2 py-0.5 text-[11px] shadow-xs backdrop-blur-md" />
+                    </div>
+                    <div className="space-y-1.5 p-3 pb-2">
+                      <p className="group-hover:text-primary truncate text-sm font-bold transition-colors">{c.name_ko}</p>
+                      <div className="flex flex-wrap gap-1">
+                        <RoleBadge role={c.role} className="px-2 py-0 text-[11px]" />
+                        {m.roleLabel ? <Badge variant="secondary" className="px-1.5 py-0 text-[11px]">{m.roleLabel}</Badge> : null}
+                      </div>
+                    </div>
                   </Link>
-                ) : <p className="text-muted-foreground text-sm">삭제된 캐릭터</p>}
-                {m.roleLabel ? <Badge variant="secondary" className="self-start">{m.roleLabel}</Badge> : null}
-                {alts.length ? (
-                  <div className="border-t pt-2">
-                    <p className="text-muted-foreground mb-1 text-[11px] font-semibold">대체 가능</p>
-                    <ul className="flex flex-wrap gap-1">
-                      {alts.map((a) => (
-                        <li key={a.id}><Link href={`/characters/${a.slug}`} className="bg-muted hover:bg-accent rounded-full px-2 py-0.5 text-xs">{a.name_ko}</Link></li>
-                      ))}
-                    </ul>
+                ) : (
+                  <p className="text-muted-foreground p-3 text-sm">삭제된 캐릭터</p>
+                )}
+                {alts.length || m.altNote ? (
+                  <div className="mt-auto space-y-1.5 border-t px-3 py-2.5">
+                    {alts.length ? (
+                      <div>
+                        <p className="text-muted-foreground mb-1 text-[11px] font-semibold">대체 가능</p>
+                        <ul className="flex flex-wrap gap-1">
+                          {alts.map((a) => (
+                            <li key={a.id}><Link href={`/characters/${a.slug}`} className="bg-muted hover:bg-accent rounded-full px-2 py-0.5 text-xs">{a.name_ko}</Link></li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
+                    {m.altNote ? <p className="text-muted-foreground text-xs leading-relaxed"><GlossaryText>{m.altNote}</GlossaryText></p> : null}
                   </div>
                 ) : null}
-                {m.altNote ? <p className="text-muted-foreground text-xs leading-relaxed"><GlossaryText>{m.altNote}</GlossaryText></p> : null}
               </li>
             )
           })}
