@@ -46,6 +46,7 @@ export function BannerCountdown({ banners }: { banners: HomeBanner[] }) {
                   role={first.role}
                   rarity={first.rarity}
                   kind={first.kind === "motive" ? "motive" : "character"}
+                  hideOverlayBadges
                 />
               ) : (
                 <EntityArt name={b.title} kind="banner" src={b.banner_image_url} />

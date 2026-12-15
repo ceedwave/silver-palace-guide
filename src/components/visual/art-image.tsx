@@ -1,11 +1,26 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 
-/** 에셋 이미지 오버레이 — 로드 실패 시 스스로 제거되어 아래 폴백 카드가 보인다 */
-export function ArtImage({ src, alt }: { src: string; alt: string }) {
+import { cn } from "@/lib/utils"
+
+type Props = {
+  src: string
+  alt: string
+  /** contain: 전신 스플래시 등 잘림 없이 표시 / cover: 1:1 초상화·배너 꽉 채움 */
+  fit?: "cover" | "contain"
+  imgClassName?: string
+  /** 이미지 로드 실패 시에만 노출할 폴백 콘텐츠 */
+  fallback: ReactNode
+}
+
+/**
+ * 투명 PNG 컷아웃도 자연스럽게 어우러지도록, 이미지가 정상 표시될 때는
+ * 뒤에 거대한 이니셜 폴백이 비치지 않게 숨기고 로드 실패 시에만 폴백을 렌더한다.
+ */
+export function ArtImage({ src, alt, fit = "cover", imgClassName, fallback }: Props) {
   const [failed, setFailed] = useState(false)
-  if (failed) return null
+  if (failed) return <>{fallback}</>
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -14,7 +29,13 @@ export function ArtImage({ src, alt }: { src: string; alt: string }) {
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}
-      className="absolute inset-0 size-full object-cover"
+      className={cn(
+        "relative z-[1] size-full transition-transform duration-300 ease-out",
+        fit === "contain"
+          ? "object-contain object-bottom drop-shadow-[0_10px_22px_rgba(15,23,42,0.18)]"
+          : "object-cover object-top",
+        imgClassName,
+      )}
     />
   )
 }

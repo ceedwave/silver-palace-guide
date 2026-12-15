@@ -32,21 +32,49 @@ export default async function CharacterDetailPage({ params }: PageProps<"/charac
 
   return (
     <article className="space-y-6">
-      <header className="bg-card flex gap-4 rounded-2xl border p-4 md:gap-6 md:p-6">
-        <div className="w-28 shrink-0 md:w-40">
-          <EntityArt name={c.name_ko} src={c.splash_url ?? c.avatar_url} element={c.element} identity={c.identity} role={c.role} rarity={c.rarity} />
-        </div>
-        <div className="min-w-0 flex-1 space-y-2">
-          <div className="flex flex-wrap gap-1.5">
-            <ElementBadge element={c.element} />
-            <Badge variant="outline">{roleLabel(c.role)}</Badge>
-            <Badge variant="secondary">{identityLabel(c.identity)}</Badge>
-            <Badge variant="outline" className="tabular-nums">★{c.rarity}</Badge>
+      <header
+        className="bg-card relative overflow-hidden rounded-2xl border shadow-xs"
+        style={{
+          backgroundImage: `radial-gradient(65% 110% at 92% 100%, color-mix(in oklab, var(--element-${c.element}-bg) 75%, transparent), transparent 72%)`,
+        }}
+      >
+        <div className="flex flex-col-reverse md:flex-row md:items-stretch">
+          <div className="min-w-0 flex-1 space-y-3 p-5 md:p-7">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <ElementBadge element={c.element} />
+              <Badge variant="outline">{roleLabel(c.role)}</Badge>
+              <Badge variant="secondary">{identityLabel(c.identity)}</Badge>
+              <Badge
+                className={
+                  c.rarity === 5
+                    ? "border-transparent bg-amber-500 text-white tabular-nums"
+                    : "border-transparent bg-indigo-500 text-white tabular-nums"
+                }
+              >
+                ★{c.rarity}
+              </Badge>
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{c.name_ko}</h1>
+              {c.name_en ? <p className="text-muted-foreground mt-0.5 text-sm">{c.name_en}</p> : null}
+            </div>
+            {c.summary ? <p className="max-w-2xl text-sm leading-relaxed">{c.summary}</p> : null}
+            {c.aliases.length ? <p className="text-muted-foreground text-xs">별칭: {c.aliases.join(", ")}</p> : null}
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">{c.name_ko}</h1>
-          {c.name_en ? <p className="text-muted-foreground text-sm">{c.name_en}</p> : null}
-          {c.summary ? <p className="text-sm leading-relaxed">{c.summary}</p> : null}
-          {c.aliases.length ? <p className="text-muted-foreground text-xs">별칭: {c.aliases.join(", ")}</p> : null}
+
+          <div className="relative h-56 w-full shrink-0 md:h-auto md:w-72 lg:w-80">
+            <EntityArt
+              name={c.name_ko}
+              src={c.splash_url ?? c.avatar_url}
+              element={c.element}
+              identity={c.identity}
+              role={c.role}
+              rarity={c.rarity}
+              fit={c.splash_url ? "contain" : "cover"}
+              hideOverlayBadges
+              className="aspect-auto h-full w-full rounded-none bg-transparent"
+            />
+          </div>
         </div>
       </header>
 
