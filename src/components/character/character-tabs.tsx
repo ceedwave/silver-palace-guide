@@ -1,7 +1,8 @@
 import Link from "next/link"
-import { TriangleAlertIcon } from "lucide-react"
+import { ChevronRightIcon, SparklesIcon, TriangleAlertIcon } from "lucide-react"
 
 import { GlossaryText } from "@/components/glossary/glossary-text"
+import { SectionTitle } from "@/components/section-title"
 import { PartyCard } from "@/components/party/party-card"
 import { Badge } from "@/components/ui/badge"
 import { Bar } from "@/components/ui/progress-bar"
@@ -10,6 +11,7 @@ import { EntityArt } from "@/components/visual/entity-art"
 import { MOTIVE_REC_TIERS, identityLabel } from "@/lib/constants/game"
 import { parseBaseStats, parseConstellations, parseMembers, parseSkills, parseSynergy } from "@/lib/data/parse"
 import type { getCharacterDetail } from "@/lib/data/queries"
+import { cn } from "@/lib/utils"
 
 type Detail = NonNullable<Awaited<ReturnType<typeof getCharacterDetail>>>
 
@@ -21,23 +23,26 @@ const USAGE_LABEL: Record<string, string> = {
   skill_passive: "패시브",
 }
 const USAGE_ORDER = Object.keys(USAGE_LABEL)
-const RATING_TONE: Record<string, string> = {
-  최상: "bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-200",
-  높음: "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200",
-}
+/** 돌파 추천도 → 메탈 톤 (최상=골드 · 높음/우수=실버 · 그 외=스틸) */
+const ratingTone = (rating: string | null) => (rating === "최상" ? "ss" : rating === "높음" || rating === "우수" ? "s" : "b")
+const metalStyle = (tone: string): React.CSSProperties => ({
+  backgroundImage: `linear-gradient(135deg, var(--tier-${tone}-from), var(--tier-${tone}-to))`,
+  color: `var(--tier-${tone}-fg)`,
+  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.5), 0 2px 6px rgba(0,0,0,0.25)",
+})
 const fmt = (n: number) => n.toLocaleString("ko-KR")
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="bg-card space-y-3 rounded-xl border p-4">
-      <h3 className="text-sm font-semibold">{title}</h3>
+    <section className="surface space-y-3 rounded-xl p-4 md:p-5">
+      <SectionTitle>{title}</SectionTitle>
       {children}
     </section>
   )
 }
 
 const Empty = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-muted-foreground bg-card rounded-xl border border-dashed py-10 text-center text-sm">{children}</p>
+  <p className="text-muted-foreground bg-card/60 rounded-xl border border-dashed py-10 text-center text-sm">{children}</p>
 )
 
 export function CharacterTabs({ d }: { d: Detail }) {
@@ -45,7 +50,9 @@ export function CharacterTabs({ d }: { d: Detail }) {
   const skills = parseSkills(c.skills)
   const synergy = parseSynergy(c.synergy_guide)
   const constellations = parseConstellations(c.constellations)
-  const stats = parseBaseStats(c.base_stats)
+  // tier는 히어로 메탈 배지로 이동
+  const stats = parseBaseStats(c.base_stats).filter(([k]) => k.toLowerCase() !== "tier")
+  const skillFlow = skills.filter((s) => s.priority !== null).sort((a, b) => (a.priority ?? 0) - (b.priority ?? 0))
 
   // ⑤ 파티: 메인 포함 + 대체 가능
   const rosterMap = new Map(d.roster.map((r) => [r.id, r]))
@@ -91,7 +98,7 @@ export function CharacterTabs({ d }: { d: Detail }) {
             <p className="mt-1 leading-relaxed"><GlossaryText>{c.pull_priority_tip}</GlossaryText></p>
           </div>
         ) : null}
-        {stats.length ? (
+        {stats.length || c.combat_style ? (
           <Section title="기본 정보">
             <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {stats.map(([k, v]) => (
@@ -102,6 +109,29 @@ export function CharacterTabs({ d }: { d: Detail }) {
           </Section>
         ) : null}
         <Section title="스킬">
+          {skillFlow.length >= 2 ? (
+            <div className="bg-background/50 rounded-lg border p-3">
+              <p className="text-muted-foreground mb-2 text-[11px] font-semibold">스킬 육성 우선순위</p>
+              <ol className="flex flex-wrap items-center gap-1.5">
+                {skillFlow.map((s, i) => (
+                  <li key={s.key} className="flex items-center gap-1.5">
+                    {i > 0 ? <ChevronRightIcon aria-hidden className="text-muted-foreground size-4" /> : null}
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-full border py-0.5 pr-2.5 pl-0.5 text-xs font-semibold",
+                        i === 0 && "border-primary/50 shadow-[0_0_0_3px_color-mix(in_oklab,var(--primary)_14%,transparent)]",
+                      )}
+                    >
+                      <span className="grid size-5 place-items-center rounded-full text-[10px] font-black tabular-nums" style={metalStyle(i === 0 ? "ss" : i === 1 ? "s" : "b")}>
+                        {i + 1}
+                      </span>
+                      {s.type ?? s.name}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
           {skills.length === 0 ? <p className="text-muted-foreground text-sm">등록된 스킬 정보가 없습니다.</p> : (
             <ul className="divide-y">
               {skills.map((s) => (
@@ -128,22 +158,46 @@ export function CharacterTabs({ d }: { d: Detail }) {
             </dl>
           ) : <p className="text-muted-foreground text-sm">등록된 시너지 정보가 없습니다.</p>}
         </Section>
-        <Section title="돌파 효율표">
+        <Section title="돌파 효율">
           {constellations.length === 0 ? <p className="text-muted-foreground text-sm">등록된 돌파 정보가 없습니다.</p> : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead><tr className="text-muted-foreground border-b text-left text-xs"><th className="py-2 pr-3 font-medium">단계</th><th className="py-2 pr-3 font-medium">가치</th><th className="py-2 font-medium">설명</th></tr></thead>
-                <tbody className="divide-y">
-                  {constellations.map((k) => (
-                    <tr key={k.rank} className="align-top">
-                      <td className="py-2 pr-3 font-medium whitespace-nowrap">{k.name}</td>
-                      <td className="py-2 pr-3">{k.rating ? <Badge variant="secondary" className={RATING_TONE[k.rating]}>{k.rating}</Badge> : "-"}</td>
-                      <td className="text-muted-foreground py-2 leading-relaxed"><GlossaryText>{k.effect ?? k.comment}</GlossaryText></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ol className="relative space-y-3">
+              {/* 타임라인 연결선 */}
+              <span aria-hidden className="bg-border absolute top-5 bottom-5 left-5 w-px" />
+              {constellations.map((k) => {
+                const tone = ratingTone(k.rating)
+                const best = k.rating === "최상"
+                return (
+                  <li key={k.rank} className="relative flex gap-3">
+                    <span
+                      className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full text-[11px] font-black tabular-nums ring-4 ring-[var(--card)]"
+                      style={metalStyle(tone)}
+                    >
+                      {k.rank >= 1 && k.rank <= 6 ? `${k.rank}돌` : k.rank}
+                    </span>
+                    <div
+                      className={cn(
+                        "bg-background/50 min-w-0 flex-1 rounded-lg border p-3",
+                        best && "border-primary/50 shadow-[0_0_0_1px_color-mix(in_oklab,var(--primary)_20%,transparent),0_8px_24px_-12px_color-mix(in_oklab,var(--primary)_45%,transparent)]",
+                      )}
+                    >
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-semibold">{k.name}</span>
+                        {k.rating ? (
+                          <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold" style={metalStyle(tone)}>
+                            {best ? <SparklesIcon className="size-3" /> : null}
+                            {k.rating}
+                          </span>
+                        ) : null}
+                        {best ? <span className="text-primary text-[11px] font-semibold">추천 돌파</span> : null}
+                      </div>
+                      {k.effect || k.comment ? (
+                        <p className="text-muted-foreground mt-1 text-sm leading-relaxed"><GlossaryText>{k.effect ?? k.comment}</GlossaryText></p>
+                      ) : null}
+                    </div>
+                  </li>
+                )
+              })}
+            </ol>
           )}
         </Section>
       </TabsContent>
@@ -162,7 +216,7 @@ export function CharacterTabs({ d }: { d: Detail }) {
               const m = r.motive
               const mismatch = m && m.identity !== c.identity
               return (
-                <li key={r.id} className="bg-card flex gap-3 rounded-xl border p-3">
+                <li key={r.id} className="surface flex gap-3 rounded-xl p-3">
                   <div className="w-20 shrink-0 sm:w-28">
                     <EntityArt name={m?.name_ko ?? "?"} src={m?.icon_url} identity={m?.identity} rarity={m?.rarity} kind="motive" hideOverlayBadges className="aspect-[16/10]" />
                   </div>

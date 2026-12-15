@@ -4,6 +4,7 @@ import { SparklesIcon, StarIcon } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
 
+import { FilterBar, FilterChip, FilterRow } from "@/components/filter-bar"
 import { GlossaryText } from "@/components/glossary/glossary-text"
 import { Badge } from "@/components/ui/badge"
 import { EntityArt } from "@/components/visual/entity-art"
@@ -17,32 +18,25 @@ export function MotiveBrowser({ motives }: { motives: Motive[] }) {
   const [identity, setIdentity] = useState<string | null>(null)
   const [rarity, setRarity] = useState<number | null>(null)
   const list = motives.filter((m) => (!identity || m.identity === identity) && (!rarity || m.rarity === rarity))
-  const chip = (on: boolean) =>
-    cn(
-      "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
-      on ? "border-primary bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:border-primary/40",
-    )
 
   return (
     <div className="space-y-5">
-      <div className="bg-card space-y-3 rounded-xl border p-4">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-muted-foreground w-14 shrink-0 text-xs font-semibold">신분</span>
+      <FilterBar activeCount={Number(!!identity) + Number(!!rarity)} onReset={() => { setIdentity(null); setRarity(null) }}>
+        <FilterRow label="신분">
           {IDENTITIES.map((i) => (
-            <button key={i.key} type="button" aria-pressed={identity === i.key} className={chip(identity === i.key)} onClick={() => setIdentity(identity === i.key ? null : i.key)}>
+            <FilterChip key={i.key} on={identity === i.key} onClick={() => setIdentity(identity === i.key ? null : i.key)}>
               {i.label}
-            </button>
+            </FilterChip>
           ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-muted-foreground w-14 shrink-0 text-xs font-semibold">희귀도</span>
+        </FilterRow>
+        <FilterRow label="희귀도">
           {[5, 4, 3].map((r) => (
-            <button key={r} type="button" aria-pressed={rarity === r} className={chip(rarity === r)} onClick={() => setRarity(rarity === r ? null : r)}>
+            <FilterChip key={r} on={rarity === r} onClick={() => setRarity(rarity === r ? null : r)}>
               {r}성
-            </button>
+            </FilterChip>
           ))}
-        </div>
-      </div>
+        </FilterRow>
+      </FilterBar>
 
       <p className="text-muted-foreground text-sm tabular-nums">
         <span className="text-foreground font-semibold">{list.length}</span> / {motives.length}장
@@ -53,7 +47,7 @@ export function MotiveBrowser({ motives }: { motives: Motive[] }) {
           <li
             key={m.id}
             id={m.slug}
-            className="group bg-card hover:border-primary/40 flex scroll-mt-20 flex-col overflow-hidden rounded-2xl border shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md target:ring-2 target:ring-primary"
+            className="group surface-interactive flex scroll-mt-20 flex-col overflow-hidden rounded-2xl target:ring-2 target:ring-primary"
           >
             {/* 캐릭터 도감과 통일된 풀블리드 상단 배너 프레임 */}
             <div className="relative overflow-hidden">
@@ -75,8 +69,8 @@ export function MotiveBrowser({ motives }: { motives: Motive[] }) {
               ) : null}
               <span
                 className={cn(
-                  "absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[11px] leading-none font-bold shadow-xs backdrop-blur-md",
-                  m.rarity === 5 ? "bg-amber-500/90 text-white" : m.rarity === 4 ? "bg-indigo-500/85 text-white" : "bg-slate-500/85 text-white",
+                  "absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[11px] leading-none font-bold",
+                  m.rarity === 5 ? "metal-rarity-5" : m.rarity === 4 ? "metal-rarity-4" : "bg-slate-500/85 text-white shadow-xs backdrop-blur-md",
                 )}
               >
                 {m.rarity}

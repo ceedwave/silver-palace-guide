@@ -18,7 +18,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <Sidebar />
         </Suspense>
-        <div className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+        <div className="bg-ambient flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
           <TopBar searchIndex={searchIndex} />
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8">{children}</main>
           <SiteFooter />

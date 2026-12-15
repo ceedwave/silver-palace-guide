@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
+import { Suspense } from "react"
 
-import { CharacterBrowser } from "@/components/character/character-browser"
+import { CharacterBrowser, CharacterBrowserFromUrl } from "@/components/character/character-browser"
 import { PageHeader } from "@/components/layout/page-header"
 import { getCharacters } from "@/lib/data/queries"
 
@@ -14,7 +15,10 @@ export default async function CharactersPage() {
   return (
     <>
       <PageHeader title="캐릭터 도감" description="7개 리액터 속성 · 4대 역할군 · 6대 신분 · 별칭 통합 검색" />
-      <CharacterBrowser characters={characters} />
+      {/* 프리렌더 셸에는 필터 없는 전체 그리드, 클라이언트에서 ?element= 필터 적용 */}
+      <Suspense fallback={<CharacterBrowser characters={characters} />}>
+        <CharacterBrowserFromUrl characters={characters} />
+      </Suspense>
     </>
   )
 }
