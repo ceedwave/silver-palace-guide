@@ -4,9 +4,11 @@ import { SearchIcon, XIcon } from "lucide-react"
 import { useMemo, useState } from "react"
 
 import { CharacterCard } from "@/components/character/character-card"
+import { ROLE_ICON } from "@/components/visual/symbols"
 import { COMBAT_ROLES, IDENTITIES, REACTOR_ELEMENTS } from "@/lib/constants/game"
 import type { CharacterListItem } from "@/lib/data/queries"
 import { cn } from "@/lib/utils"
+import type { CombatRole } from "@/types/database"
 
 const norm = (s: string) => s.normalize("NFC").toLowerCase().replace(/\s+/g, "")
 
@@ -86,7 +88,37 @@ export function CharacterBrowser({ characters }: { characters: CharacterListItem
           />
         </div>
         <Chips label="속성" options={REACTOR_ELEMENTS.map((e) => ({ key: e.key, label: e.short }))} selected={elements} onToggle={(k) => setElements((l) => toggle(l, k))} />
-        <Chips label="역할군" options={COMBAT_ROLES} selected={roles} onToggle={(k) => setRoles((l) => toggle(l, k))} />
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-muted-foreground w-14 shrink-0 text-xs font-semibold">포지션</span>
+          {COMBAT_ROLES.map((r) => {
+            const on = roles.includes(r.key)
+            const Icon = ROLE_ICON[r.key as CombatRole]
+            return (
+              <button
+                key={r.key}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setRoles((l) => toggle(l, r.key))}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                  on ? "border-primary bg-primary text-primary-foreground" : "hover:opacity-90",
+                )}
+                style={
+                  on
+                    ? undefined
+                    : {
+                        backgroundColor: `var(--role-${r.key}-bg)`,
+                        color: `var(--role-${r.key}-fg)`,
+                        borderColor: `var(--role-${r.key}-border)`,
+                      }
+                }
+              >
+                <Icon className="size-3" />
+                {r.label}
+              </button>
+            )
+          })}
+        </div>
         <Chips label="신분" options={IDENTITIES} selected={identities} onToggle={(k) => setIdentities((l) => toggle(l, k))} />
         <Chips label="희귀도" options={[5, 4].map((r) => ({ key: r, label: `${r}성` }))} selected={rarities} onToggle={(k) => setRarities((l) => toggle(l, k))} />
       </div>

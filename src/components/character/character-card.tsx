@@ -2,9 +2,10 @@ import { StarIcon } from "lucide-react"
 import Link from "next/link"
 
 import { ElementBadge } from "@/components/element-badge"
+import { RoleBadge } from "@/components/role-badge"
 import { Badge } from "@/components/ui/badge"
 import { EntityArt } from "@/components/visual/entity-art"
-import { identityLabel, roleLabel } from "@/lib/constants/game"
+import { identityLabel } from "@/lib/constants/game"
 import type { CharacterListItem } from "@/lib/data/queries"
 import { cn } from "@/lib/utils"
 
@@ -53,9 +54,7 @@ export function CharacterCard({
           {c.name_en ? <p className="text-muted-foreground truncate text-[11px]">{c.name_en}</p> : null}
         </div>
         <div className="flex flex-wrap gap-1">
-          <Badge variant="outline" className="px-1.5 py-0 text-[11px] font-medium">
-            {roleLabel(c.role)}
-          </Badge>
+          <RoleBadge role={c.role} className="px-2 py-0 text-[11px]" />
           <Badge variant="secondary" className="px-1.5 py-0 text-[11px] font-medium">
             {identityLabel(c.identity)}
           </Badge>

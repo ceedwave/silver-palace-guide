@@ -4,9 +4,10 @@ import { notFound } from "next/navigation"
 import { CharacterTabs } from "@/components/character/character-tabs"
 import { ElementBadge } from "@/components/element-badge"
 import { ReportDialog } from "@/components/report/report-dialog"
+import { RoleBadge } from "@/components/role-badge"
 import { Badge } from "@/components/ui/badge"
 import { EntityArt } from "@/components/visual/entity-art"
-import { identityLabel, roleLabel } from "@/lib/constants/game"
+import { identityLabel } from "@/lib/constants/game"
 import { getCharacterDetail, getCharacters } from "@/lib/data/queries"
 
 export async function generateStaticParams() {
@@ -42,7 +43,7 @@ export default async function CharacterDetailPage({ params }: PageProps<"/charac
           <div className="min-w-0 flex-1 space-y-3 p-5 md:p-7">
             <div className="flex flex-wrap items-center gap-1.5">
               <ElementBadge element={c.element} />
-              <Badge variant="outline">{roleLabel(c.role)}</Badge>
+              <RoleBadge role={c.role} />
               <Badge variant="secondary">{identityLabel(c.identity)}</Badge>
               <Badge
                 className={

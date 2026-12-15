@@ -163,8 +163,8 @@ export function CharacterTabs({ d }: { d: Detail }) {
               const mismatch = m && m.identity !== c.identity
               return (
                 <li key={r.id} className="bg-card flex gap-3 rounded-xl border p-3">
-                  <div className="w-16 shrink-0 sm:w-20">
-                    <EntityArt name={m?.name_ko ?? "?"} src={m?.icon_url} identity={m?.identity} rarity={m?.rarity} kind="motive" />
+                  <div className="w-20 shrink-0 sm:w-28">
+                    <EntityArt name={m?.name_ko ?? "?"} src={m?.icon_url} identity={m?.identity} rarity={m?.rarity} kind="motive" hideOverlayBadges className="aspect-[16/10]" />
                   </div>
                   <div className="min-w-0 flex-1 space-y-2">
                     <div className="flex flex-wrap items-center gap-1.5">

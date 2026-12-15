@@ -103,6 +103,26 @@
   --element-alba-fg: #2f3c4e;
   --element-ferrugo-bg: #f7e2cc;
   --element-ferrugo-fg: #8c3112;
+
+  /* 진행 중 라이브 태그 (에메랄드/네온 그린) */
+  --live-bg: #dcfce7;
+  --live-fg: #047857;
+  --live-border: #86efac;
+  --live-dot: #10b981;
+
+  /* 4대 포지션(역할군) 틴트 아웃라인 배지 (속성 Fill과 계층 분리) */
+  --role-dps-bg: rgba(225, 29, 72, 0.08);
+  --role-dps-fg: #be123c;
+  --role-dps-border: rgba(225, 29, 72, 0.28);
+  --role-suppressor-bg: rgba(217, 119, 6, 0.09);
+  --role-suppressor-fg: #b45309;
+  --role-suppressor-border: rgba(217, 119, 6, 0.3);
+  --role-support-bg: rgba(2, 132, 199, 0.09);
+  --role-support-fg: #0369a1;
+  --role-support-border: rgba(2, 132, 199, 0.28);
+  --role-healer-bg: rgba(5, 150, 105, 0.09);
+  --role-healer-fg: #047857;
+  --role-healer-border: rgba(5, 150, 105, 0.28);
 }
 
 .dark {
@@ -157,6 +177,26 @@
   --element-alba-fg: #e2e8f0;
   --element-ferrugo-bg: #3e190b;
   --element-ferrugo-fg: #f9d1a7;
+
+  /* 진행 중 라이브 태그 (다크 배경 위 네온 에메랄드 그린) */
+  --live-bg: rgba(16, 185, 129, 0.14);
+  --live-fg: #4ade80;
+  --live-border: rgba(74, 222, 128, 0.42);
+  --live-dot: #4ade80;
+
+  /* 4대 포지션(역할군) 틴트 아웃라인 배지 */
+  --role-dps-bg: rgba(251, 113, 133, 0.12);
+  --role-dps-fg: #fda4af;
+  --role-dps-border: rgba(251, 113, 133, 0.34);
+  --role-suppressor-bg: rgba(251, 191, 36, 0.12);
+  --role-suppressor-fg: #fcd34d;
+  --role-suppressor-border: rgba(251, 191, 36, 0.34);
+  --role-support-bg: rgba(56, 189, 248, 0.12);
+  --role-support-fg: #7dd3fc;
+  --role-support-border: rgba(56, 189, 248, 0.34);
+  --role-healer-bg: rgba(52, 211, 153, 0.12);
+  --role-healer-fg: #6ee7b7;
+  --role-healer-border: rgba(52, 211, 153, 0.34);
 }
 
 @layer base {

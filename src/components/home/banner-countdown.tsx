@@ -68,7 +68,28 @@ export function BannerCountdown({ banners }: { banners: HomeBanner[] }) {
               <div className="flex items-center justify-between gap-1.5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <Badge variant="secondary">{b.banner_type === "motive" ? "동기 카드" : "캐릭터"} 픽업</Badge>
-                  <Badge variant="outline">{isUpcoming ? "예정" : "진행 중"}</Badge>
+                  {isUpcoming ? (
+                    <Badge variant="outline">예정</Badge>
+                  ) : (
+                    <span
+                      className="inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-semibold"
+                      style={{
+                        backgroundColor: "var(--live-bg)",
+                        color: "var(--live-fg)",
+                        borderColor: "var(--live-border)",
+                      }}
+                    >
+                      <span
+                        aria-hidden
+                        className="size-1.5 animate-pulse rounded-full"
+                        style={{
+                          backgroundColor: "var(--live-dot)",
+                          boxShadow: "0 0 6px var(--live-dot)",
+                        }}
+                      />
+                      진행 중
+                    </span>
+                  )}
                 </div>
                 <ChevronRightIcon className="text-muted-foreground group-hover:text-primary size-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
               </div>
