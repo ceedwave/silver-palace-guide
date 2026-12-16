@@ -23,7 +23,7 @@ export const AUTOMATION_SOURCES: AutomationSource[] = [
   {
     id: "official-notice",
     name: "공식 공지 (패치 노트)",
-    url: "",
+    url: "https://silverpalace.elementagames.com/ko-kr/news",
     enabled: false,
     kind: "notice",
     tables: ["characters", "motives", "materials", "catalysts", "equipment_sets", "epiphanies", "glossary_terms"],
