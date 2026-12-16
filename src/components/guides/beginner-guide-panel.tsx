@@ -1,11 +1,12 @@
-import { ChevronDownIcon, DicesIcon, MonitorSmartphoneIcon, SwordsIcon, TriangleAlertIcon } from "lucide-react"
+import { ChevronDownIcon, ChevronRightIcon, DicesIcon, MonitorSmartphoneIcon, RefreshCwIcon, SwordsIcon, TriangleAlertIcon } from "lucide-react"
+import Link from "next/link"
 
 import { GlossaryText } from "@/components/glossary/glossary-text"
 import { SourceBadge } from "@/components/guides/source-badge"
 import { SectionTitle } from "@/components/section-title"
-import { COMBAT_GUIDES, GACHA_CAUTION, GACHA_RULES, PLATFORM_FAQ } from "@/lib/content/beginner-guide"
+import { COMBAT_GUIDES, GACHA_CAUTION, GACHA_RULES, PLATFORM_FAQ, ROTATION_COST_NOTE, ROTATION_RULES } from "@/lib/content/beginner-guide"
 
-/** `/guides` 입문 · FAQ 탭 — 전투 핵심, 가챠 규칙, 플랫폼·최적화 FAQ */
+/** `/guides` 입문 · FAQ 탭 — 전투 핵심, 파티 로테이션 공통 규칙, 가챠 규칙, 플랫폼·최적화 FAQ */
 export function BeginnerGuidePanel() {
   return (
     <div className="space-y-6">
@@ -33,6 +34,31 @@ export function BeginnerGuidePanel() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="rotation-heading" className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <SectionTitle as="h2" id="rotation-heading" className="flex items-center gap-2 text-base">
+            <RefreshCwIcon className="text-primary size-4" />
+            파티 로테이션 공통 규칙
+          </SectionTitle>
+          <Link href="/parties" className="hover:bg-accent inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors">
+            추천 파티 보기
+            <ChevronRightIcon className="size-3.5" />
+          </Link>
+        </div>
+        <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {ROTATION_RULES.map((r) => (
+            <li key={r.id} className="surface flex flex-col gap-2 rounded-xl p-4">
+              <div className="flex items-start justify-between gap-2">
+                <p className="font-semibold">{r.title}</p>
+                <SourceBadge source={r.source} url={r.url} />
+              </div>
+              <p className="text-sm leading-relaxed"><GlossaryText>{r.summary}</GlossaryText></p>
+            </li>
+          ))}
+        </ul>
+        <p className="text-muted-foreground text-xs leading-relaxed">{ROTATION_COST_NOTE}</p>
       </section>
 
       <section aria-labelledby="gacha-heading" className="space-y-3">

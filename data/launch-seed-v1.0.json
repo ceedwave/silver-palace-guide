@@ -1,7 +1,7 @@
 {
   "format": "silver-palace-backup",
   "version": 1,
-  "exported_at": "2026-12-16T15:00:00+09:00",
+  "exported_at": "2026-12-16T22:49:18+09:00",
   "tables": {
     "materials": [
       {
@@ -1273,6 +1273,216 @@
         "effect_desc": "부식(Ferrugo) 속성 촉매. 모르간의 공명 버프 및 부식 리액터 시너지를 보조.",
         "status": "published",
         "external_key": "cat:heavy-black-lead"
+      },
+      {
+        "id": "ca08354f-49ac-4180-85aa-ee29988ebcf5",
+        "slug": "titanite",
+        "name_ko": "티타나이트 (Titanite)",
+        "aliases": [
+          "Titanite",
+          "중력 촉매",
+          "Jovian"
+        ],
+        "icon_url": null,
+        "cost": 2,
+        "element": "gravitas",
+        "synergy_tags": [
+          "중력",
+          "Jovian",
+          "스킬 딜러"
+        ],
+        "effect_desc": "그라비타스 Jovian 세팅 딜러 슬롯 촉매. 황금 토파즈·석회암과 함께 장착하면 약 6초 만에 Stardust 12중첩에 도달해 중력(Gravitas) 피해 +12% 및 스킬 피해가 증가한다(세팅 기준, 단독 효과 세부는 미확인).",
+        "status": "published",
+        "external_key": "cat:titanite"
+      },
+      {
+        "id": "c8c4a1b4-264f-4b87-8433-8ae1517881af",
+        "slug": "limestone",
+        "name_ko": "석회암 (Limestone)",
+        "aliases": [
+          "Limestone",
+          "중력 촉매",
+          "Jovian"
+        ],
+        "icon_url": null,
+        "cost": 2,
+        "element": "gravitas",
+        "synergy_tags": [
+          "중력",
+          "Jovian",
+          "출혈",
+          "스킬 딜러"
+        ],
+        "effect_desc": "그라비타스 Jovian 세팅 딜러 슬롯 촉매(황금 토파즈·티타나이트와 세트). 속성 무관 퀵스왑 Bleed 세팅에서도 호안석·중흑연과 함께 딜러 슬롯에 사용한다(단독 효과 세부는 미확인).",
+        "status": "published",
+        "external_key": "cat:limestone"
+      },
+      {
+        "id": "bda9bac5-3638-482b-90a7-3d226b36020b",
+        "slug": "asphaltnium",
+        "name_ko": "아스팔트늄 (Asphaltnium)",
+        "aliases": [
+          "Asphaltnium",
+          "공용 촉매",
+          "Trauma"
+        ],
+        "icon_url": null,
+        "cost": 1,
+        "element": null,
+        "synergy_tags": [
+          "트라우마",
+          "전술 습격",
+          "공용"
+        ],
+        "effect_desc": "전술 습격 시 적에게 50초간 Trauma(받는 피해 +3%)를 부여하는 공용 촉매. 형광 우라늄과 함께 격파·서포터 슬롯에 주로 장착한다.",
+        "status": "published",
+        "external_key": "cat:asphaltnium"
+      },
+      {
+        "id": "5344a1de-7e61-4fd4-9a26-f06b2a07ca6b",
+        "slug": "starbrite",
+        "name_ko": "스타브라이트 (Starbrite)",
+        "aliases": [
+          "Starbrite",
+          "중력 촉매",
+          "Jovian"
+        ],
+        "icon_url": null,
+        "cost": 1,
+        "element": "gravitas",
+        "synergy_tags": [
+          "중력",
+          "Jovian",
+          "팀 버프"
+        ],
+        "effect_desc": "그라비타스 Jovian 세팅 서포터 슬롯 촉매. Comet Impact 발동 시 팀 피해 +3%. 중흑연과 함께 장착한다.",
+        "status": "published",
+        "external_key": "cat:starbrite"
+      },
+      {
+        "id": "6db00bb9-4af2-470f-a0df-4c632d401b0c",
+        "slug": "wolframite",
+        "name_ko": "철망간중석 (Wolframite)",
+        "aliases": [
+          "Wolframite",
+          "공용 촉매",
+          "Bleed"
+        ],
+        "icon_url": null,
+        "cost": 1,
+        "element": null,
+        "synergy_tags": [
+          "출혈",
+          "교체 버프",
+          "공용"
+        ],
+        "effect_desc": "출혈 10초로 Devotion 10을 확보한 뒤 교체하면 팀 ATK +3%. 연꽃 마노와 함께 장착하면 출혈이 회복으로 전환된다. 힐러·생존 슬롯의 1코스트 단독 촉매로 주로 쓴다.",
+        "status": "published",
+        "external_key": "cat:wolframite"
+      },
+      {
+        "id": "1c6cfef1-8636-48f0-969e-cc4300ae8b3d",
+        "slug": "tigers-eye",
+        "name_ko": "호안석 (Tiger's Eye)",
+        "aliases": [
+          "Tiger's Eye",
+          "연소 촉매",
+          "Scorch"
+        ],
+        "icon_url": null,
+        "cost": 2,
+        "element": "ignis",
+        "synergy_tags": [
+          "연소",
+          "Scorch",
+          "차지 공격",
+          "패링/회피"
+        ],
+        "effect_desc": "연소 Scorch 세팅 딜러 슬롯 촉매(화염 염·갈메이와 세트). 패리/회피 4회로 Flame Burst와 연소(Ignis) 피해 +12%를 발동하고 차지 공격 치명타 피해를 강화한다.",
+        "status": "published",
+        "external_key": "cat:tigers-eye"
+      },
+      {
+        "id": "aded2c2f-6d53-474c-b3e5-2103710d0b90",
+        "slug": "refined-tourmaline",
+        "name_ko": "정제 투르말린 (Refined Tourmaline)",
+        "aliases": [
+          "Refined Tourmaline",
+          "전격 촉매",
+          "Thundercall"
+        ],
+        "icon_url": null,
+        "cost": 2,
+        "element": "fulmen",
+        "synergy_tags": [
+          "전격",
+          "Thundercall",
+          "공명 딜러"
+        ],
+        "effect_desc": "번개 Thundercall 세팅 딜러 슬롯 촉매(투르말린·야명주와 세트). 8 Conductivity로 Lightning Strike 발동 조건을 절반으로 단축하고 번개(Fulmen) 피해 +12%를 유지한다.",
+        "status": "published",
+        "external_key": "cat:refined-tourmaline"
+      },
+      {
+        "id": "69efb8ce-278a-4af8-ba47-3bbb67a90ecd",
+        "slug": "aurum-sand",
+        "name_ko": "황금 모래 (Aurum Sand)",
+        "aliases": [
+          "Aurum Sand",
+          "전격 촉매",
+          "Thundercall"
+        ],
+        "icon_url": null,
+        "cost": 1,
+        "element": "fulmen",
+        "synergy_tags": [
+          "전격",
+          "Thundercall",
+          "팀 버프"
+        ],
+        "effect_desc": "번개 Thundercall 세팅 격파 슬롯 촉매. Lightning Strike 발동 시 팀 피해 +3%. 아스팔트늄과 함께 장착한다.",
+        "status": "published",
+        "external_key": "cat:aurum-sand"
+      },
+      {
+        "id": "d8343f80-a5e5-407e-b29d-259311e1addd",
+        "slug": "galena",
+        "name_ko": "방연석 (Galena)",
+        "aliases": [
+          "Galena",
+          "공용 촉매"
+        ],
+        "icon_url": null,
+        "cost": 1,
+        "element": null,
+        "synergy_tags": [
+          "공명 치명타",
+          "완벽 회피",
+          "공용"
+        ],
+        "effect_desc": "완벽 회피 시 공명 치명타 배율이 증가하는 공용 촉매. 중흑연과 함께 서포터 슬롯에 장착한다.",
+        "status": "published",
+        "external_key": "cat:galena"
+      },
+      {
+        "id": "f17246eb-6a9b-4c95-8f68-ec3c4955cc0a",
+        "slug": "concentrated-nitric-acid",
+        "name_ko": "진한 질산 (Concentrated Nitric Acid)",
+        "aliases": [
+          "Concentrated Nitric Acid",
+          "공용 촉매"
+        ],
+        "icon_url": null,
+        "cost": 2,
+        "element": null,
+        "synergy_tags": [
+          "치명타",
+          "고위험",
+          "공용"
+        ],
+        "effect_desc": "알바·빙결·방사 등 전용 14코스트 세팅이 없는 속성의 12코스트 세팅에서 야명주와 함께 딜러 슬롯에 장착한다. HP 80% 이상 유지가 필수이며, 이하로 떨어지면 방어력 페널티가 생긴다.",
+        "status": "published",
+        "external_key": "cat:concentrated-nitric-acid"
       }
     ],
     "characters": [
@@ -20849,32 +21059,34 @@
           }
         ],
         "catalyst_plan": {
-          "total_cost": 11,
+          "total_cost": 14,
           "slots": [
             {
               "slot": 1,
               "catalyst_ids": [
-                "1b082c42-601c-405b-af48-4d4bb6ee03e9",
                 "1d271a86-1078-4d35-a1d9-f5826b429492",
-                "6f07ab79-181d-4cc3-a73a-138bf22eca96"
+                "6f07ab79-181d-4cc3-a73a-138bf22eca96",
+                "1c6cfef1-8636-48f0-969e-cc4300ae8b3d"
               ]
             },
             {
               "slot": 2,
               "catalyst_ids": [
-                "1da82dbe-d03c-4417-a18e-ee91786e5561"
+                "1b082c42-601c-405b-af48-4d4bb6ee03e9",
+                "e21ae168-ebc9-48d1-a760-afa8563a3320"
               ]
             },
             {
               "slot": 3,
               "catalyst_ids": [
-                "95a7fa74-90d3-46d7-ac18-04a54886479e"
+                "bda9bac5-3638-482b-90a7-3d226b36020b",
+                "e290789f-246a-4a94-a4d6-d2eae4c567c5"
               ]
             },
             {
               "slot": 4,
               "catalyst_ids": [
-                "e3c3632e-2c5e-4d84-a656-d6bcc2005d8b"
+                "6db00bb9-4af2-470f-a0df-4c632d401b0c"
               ]
             }
           ]
@@ -20882,31 +21094,45 @@
         "rotation_timeline": [
           {
             "step": 1,
-            "character_id": "908572d5-ba98-4841-ad8a-8fb22ddb1824",
-            "action": "스킬 + 필살기 (은수저 4세트 공+12% 점화)",
-            "trigger_note": "짧은 온필드 후 즉시 교체",
-            "duration_sec": 3
+            "character_id": "81655ef5-ef24-4703-addd-a8dc6869e828",
+            "action": "Vengeful Flame 80에서 Re-Smelt 발동(20발 사격, Overheat +60) 직후 서포터로 교체",
+            "trigger_note": "동기화 전투 — 교체해도 필드에 남아 사격을 끝까지 수행",
+            "duration_sec": null
           },
           {
             "step": 2,
-            "character_id": "8a493de0-7df2-4de8-a2c6-f0c3aaa46f2f",
-            "action": "차지 강공격 + 제압 스킬로 그로기 누적",
-            "trigger_note": "차지 후딜 시 퀵스왑 캔슬",
-            "duration_sec": 5
+            "character_id": "908572d5-ba98-4841-ad8a-8fb22ddb1824",
+            "action": "전술 습격(Golden Bough's Present)으로 Fluffiness 완충 → 스킬(Boosted Leaping Strike, 팀 DMG +12% 50초) → 필살기(5초 몹몰이)",
+            "trigger_note": "5초 몹몰이 안에 딜러 폭딜을 몰아넣음",
+            "duration_sec": null
           },
           {
             "step": 3,
-            "character_id": "81655ef5-ef24-4703-addd-a8dc6869e828",
-            "action": "전술 습격 진입 → 필살기 → 처형기/평타·차지 폭딜",
-            "trigger_note": "전무 10중첩 + 잉걸불 치피 +48% 구간 집중",
-            "duration_sec": 10
+            "character_id": "908572d5-ba98-4841-ad8a-8fb22ddb1824",
+            "action": "Sweetness 완충 시 기본 공격 홀드로 Sweetie Bomb 투척 (Sweetness Overload: 적 받는 피해 +15%, 40초)",
+            "trigger_note": "40초 디버프 만료가 사이클 교체 기준",
+            "duration_sec": null
           },
           {
             "step": 4,
-            "character_id": "eb3234bf-3f8e-4ecd-adab-2c8a3b96fba3",
-            "action": "보호막 갱신 및 에너지 수급",
-            "trigger_note": "필요 시 짧게 위빙",
-            "duration_sec": 2
+            "character_id": "8a493de0-7df2-4de8-a2c6-f0c3aaa46f2f",
+            "action": "전술 습격(Ultra-Efficient Design)으로 진입해 차지·스킬로 그로기 누적",
+            "trigger_note": "스턴 직전 전술 습격으로 격파 — 스턴 시 24초마다 리액터 에너지 +20 회수, 처형 후 취약(받는 피해 +20%)",
+            "duration_sec": null
+          },
+          {
+            "step": 5,
+            "character_id": "81655ef5-ef24-4703-addd-a8dc6869e828",
+            "action": "전술 습격(Thermal Contact)으로 복귀해 촉매 발동 → 필살기(Carriage of Conflagration)로 Quenched 12초 진입 → Skill: Quenched·4타 기본 공격·강화 차지 공격(2회 이상) 연타",
+            "trigger_note": "Quenched 12초 동안 매초 연소 피해 + ATK +12%",
+            "duration_sec": null
+          },
+          {
+            "step": 6,
+            "character_id": "81655ef5-ef24-4703-addd-a8dc6869e828",
+            "action": "12초 종료 전 All to Ashes로 막타 → Re-Smelt 재발동 후 교체해 2사이클 진입",
+            "trigger_note": "차지 공격 후 기본 공격은 3타로 직결되어 콤보 손실 없음",
+            "duration_sec": null
           }
         ],
         "pros": [
@@ -20916,7 +21142,7 @@
         "cons": [
           "신데렐라·틴슬리·그라티아 5성 3인 구성으로 초기 편성 비용이 높음"
         ],
-        "summary": "출시 버전 최강 딜러 신데렐라와 SS급 스턴러 틴슬리를 중심으로, 신시아 2세의 범용 증폭과 그라티아의 보호막을 결합한 대표 고점 파티입니다.",
+        "summary": "신데렐라의 Re-Smelt 동기화 사격과 Quenched 12초 폭딜을 축으로, 틴슬리의 격파(스턴 시 24초마다 리액터 에너지 +20)와 신시아 2세의 5초 몹몰이·Sweetness Overload(40초)를 겹친 고점 파티입니다. 그라티아가 보호막으로 사이클을 받칩니다. 연소 Scorch 촉매 세팅을 사용합니다.",
         "status": "published",
         "patch_version": "1.0",
         "external_key": "party:cinderella-premium-ignis"
@@ -20969,31 +21195,34 @@
           }
         ],
         "catalyst_plan": {
-          "total_cost": 9,
+          "total_cost": 13,
           "slots": [
             {
               "slot": 1,
               "catalyst_ids": [
                 "47c9b050-5d5b-484a-a80a-8c226741c90e",
-                "95a7fa74-90d3-46d7-ac18-04a54886479e"
+                "ca08354f-49ac-4180-85aa-ee29988ebcf5",
+                "c8c4a1b4-264f-4b87-8433-8ae1517881af"
               ]
             },
             {
               "slot": 2,
               "catalyst_ids": [
-                "1da82dbe-d03c-4417-a18e-ee91786e5561"
+                "bda9bac5-3638-482b-90a7-3d226b36020b",
+                "e290789f-246a-4a94-a4d6-d2eae4c567c5"
               ]
             },
             {
               "slot": 3,
               "catalyst_ids": [
-                "1da82dbe-d03c-4417-a18e-ee91786e5561"
+                "5344a1de-7e61-4fd4-9a26-f06b2a07ca6b",
+                "e21ae168-ebc9-48d1-a760-afa8563a3320"
               ]
             },
             {
               "slot": 4,
               "catalyst_ids": [
-                "e3c3632e-2c5e-4d84-a656-d6bcc2005d8b"
+                "6db00bb9-4af2-470f-a0df-4c632d401b0c"
               ]
             }
           ]
@@ -21002,30 +21231,44 @@
           {
             "step": 1,
             "character_id": "eb3234bf-3f8e-4ecd-adab-2c8a3b96fba3",
-            "action": "보호막 전개 (무피격 스택 보험)",
-            "trigger_note": "전투 개시 보호막",
-            "duration_sec": 2
+            "action": "보호막 전개 (황금 토파즈 무피격 스택 보험)",
+            "trigger_note": "전투 개시",
+            "duration_sec": null
           },
           {
             "step": 2,
             "character_id": "908572d5-ba98-4841-ad8a-8fb22ddb1824",
-            "action": "증폭 버프 & 필살기",
-            "trigger_note": "은수저 4세트 발동",
-            "duration_sec": 3
+            "action": "전술 습격(Golden Bough's Present)으로 Fluffiness 완충 → 스킬(Boosted Leaping Strike, 팀 DMG +12% 50초) → 필살기(5초 몹몰이)",
+            "trigger_note": "5초 몹몰이 안에 딜러 폭딜을 몰아넣음",
+            "duration_sec": null
           },
           {
             "step": 3,
-            "character_id": "8a493de0-7df2-4de8-a2c6-f0c3aaa46f2f",
-            "action": "차지 강공격으로 적 그로기 유발",
-            "trigger_note": "퀵스왑 연계",
-            "duration_sec": 5
+            "character_id": "908572d5-ba98-4841-ad8a-8fb22ddb1824",
+            "action": "Sweetness 완충 시 기본 공격 홀드로 Sweetie Bomb 투척 (Sweetness Overload: 적 받는 피해 +15%, 40초)",
+            "trigger_note": "40초 디버프 만료가 사이클 교체 기준",
+            "duration_sec": null
           },
           {
             "step": 4,
+            "character_id": "8a493de0-7df2-4de8-a2c6-f0c3aaa46f2f",
+            "action": "전술 습격(Ultra-Efficient Design) → 스킬(Parameter Adjustment)로 Artillery Form 돌입해 그로기 누적",
+            "trigger_note": "스턴 직전 전술 습격으로 격파 — 스턴 시 24초마다 리액터 에너지 +20 회수, 처형 후 취약(받는 피해 +20%)",
+            "duration_sec": null
+          },
+          {
+            "step": 5,
             "character_id": "19df6604-d5b1-447b-aea5-f3fe04d18819",
-            "action": "전술 습격(황금 토파즈 발동) → 스킬/필살기 폭딜",
-            "trigger_note": "실버니아의 검 치피 극대화",
-            "duration_sec": 9
+            "action": "전술 습격(Thus Spake the Raven) → Gravity Field → 검·총 교대 기본 공격 → Raven Slayer → 스킬 홀드 Charged Shot",
+            "trigger_note": "취약(받는 피해 +20%) 구간에 Charged Shot 집중",
+            "duration_sec": null
+          },
+          {
+            "step": 6,
+            "character_id": "eb3234bf-3f8e-4ecd-adab-2c8a3b96fba3",
+            "action": "보호막 갱신 후 Sweetness Overload(40초) 만료에 맞춰 다음 사이클",
+            "trigger_note": "40초 사이클 순환",
+            "duration_sec": null
           }
         ],
         "pros": [
@@ -21035,7 +21278,7 @@
         "cons": [
           "치명타 확률 50% 이상 장비/계시 세팅 난이도가 다소 높음"
         ],
-        "summary": "주인공 탐정의 높은 스킬 배율과 실버니아의 검·황금 토파즈 시너지를 보호막으로 안정적으로 끌어올리는 중력 고점 파티입니다.",
+        "summary": "무과금 탐정 파티의 격파 부재를 틴슬리로 보완한 고점형입니다. 틴슬리가 스턴 시 24초마다 리액터 에너지 +20을 회수하고, 처형 후 취약 상태에서 탐정의 Charged Shot을 몰아넣습니다. 그라비타스 Jovian 촉매 세팅(격파 슬롯 포함)을 사용합니다. 참고로 탐정·틴슬리·신시아 2세·수잔 구성이 클리어 속도 79%로 집계되었습니다.",
         "status": "published",
         "patch_version": "1.0",
         "external_key": "party:detective-gravitas-bis"
@@ -21091,31 +21334,34 @@
           }
         ],
         "catalyst_plan": {
-          "total_cost": 12,
+          "total_cost": 13,
           "slots": [
             {
               "slot": 1,
               "catalyst_ids": [
-                "0ee90e23-e2bd-4c6a-a748-8775a0cf86a1",
-                "95a7fa74-90d3-46d7-ac18-04a54886479e"
+                "1da82dbe-d03c-4417-a18e-ee91786e5561",
+                "aded2c2f-6d53-474c-b3e5-2103710d0b90",
+                "0ee90e23-e2bd-4c6a-a748-8775a0cf86a1"
               ]
             },
             {
               "slot": 2,
               "catalyst_ids": [
+                "d8343f80-a5e5-407e-b29d-259311e1addd",
                 "e21ae168-ebc9-48d1-a760-afa8563a3320"
               ]
             },
             {
               "slot": 3,
               "catalyst_ids": [
-                "0ee90e23-e2bd-4c6a-a748-8775a0cf86a1"
+                "69efb8ce-278a-4af8-ba47-3bbb67a90ecd",
+                "bda9bac5-3638-482b-90a7-3d226b36020b"
               ]
             },
             {
               "slot": 4,
               "catalyst_ids": [
-                "e290789f-246a-4a94-a4d6-d2eae4c567c5"
+                "6db00bb9-4af2-470f-a0df-4c632d401b0c"
               ]
             }
           ]
@@ -21123,31 +21369,38 @@
         "rotation_timeline": [
           {
             "step": 1,
-            "character_id": "ae7a1081-55b9-4216-ac2c-58730d813a88",
-            "action": "공명 치명타 버프 + 인간의 비극 필살기",
-            "trigger_note": "전격 피해 +10% & 공명 치명타 증폭",
-            "duration_sec": 3
+            "character_id": "5856a03c-139a-4ed6-a67f-49ec385ee308",
+            "action": "기본 공격 6타로 Special Serum 18pt 충전 → 스킬(Second Heart) 홀드·채널링으로 Serum Effect 최대 8스택(팀 ATK 최대 +12%, 50초)",
+            "trigger_note": "종료 후 12초간 매초 힐링",
+            "duration_sec": null
           },
           {
             "step": 2,
-            "character_id": "8e4ea77e-403d-48b9-a7f4-5718946db77f",
-            "action": "전격 격파로 그로기 누적",
-            "trigger_note": "공명 제압 연계",
-            "duration_sec": 4
+            "character_id": "ae7a1081-55b9-4216-ac2c-58730d813a88",
+            "action": "공명 치명타 버프 + 필살기",
+            "trigger_note": "세부 스킬 연계는 미확인",
+            "duration_sec": null
           },
           {
             "step": 3,
-            "character_id": "3466db95-9f89-41dc-adda-45a2f5bfe58e",
-            "action": "전술 습격(야명주 3종 상태) → 평타·스킬·차지 공명 폭딜",
-            "trigger_note": "회피/패링으로 우레의 일격 즉시 5중첩",
-            "duration_sec": 10
+            "character_id": "8e4ea77e-403d-48b9-a7f4-5718946db77f",
+            "action": "전술 습격(Conflict Interception)으로 Street Smarts 완충 → 스킬(어퍼컷·Combat Instinct)로 스턴·번개 공명 게이지 누적",
+            "trigger_note": "스턴 직전 전술 습격으로 격파 — 스턴 시 24초마다 리액터 에너지 +20 회수, 처형 후 취약(받는 피해 +20%)",
+            "duration_sec": null
           },
           {
             "step": 4,
+            "character_id": "3466db95-9f89-41dc-adda-45a2f5bfe58e",
+            "action": "전술 습격(Exemplar Enforcer, Volt Charge 1) → Rage 축적 → 스킬(Nunchucks Law)·다단 콤보로 공명 폭딜",
+            "trigger_note": "스턴·취약(받는 피해 +20%) 구간에 집중",
+            "duration_sec": null
+          },
+          {
+            "step": 5,
             "character_id": "5856a03c-139a-4ed6-a67f-49ec385ee308",
-            "action": "광역 치유 및 버프 갱신",
-            "trigger_note": "에너지 회수",
-            "duration_sec": 2
+            "action": "50초 버프 종료 시점에 Second Heart 재발동으로 버프·힐 갱신",
+            "trigger_note": "적 스턴 직전에는 로른 전술 습격으로 재진입",
+            "duration_sec": null
           }
         ],
         "pros": [
@@ -21157,7 +21410,7 @@
         "cons": [
           "모르간 부재 시 공명 화력 하락폭이 큼"
         ],
-        "summary": "1파티(신데렐라)와 핵심 서포터가 겹치지 않으면서 최상위 공명 화력을 뽑는 엔드게임 2파티 대표 조합입니다.",
+        "summary": "1파티(신데렐라)와 핵심 서포터가 겹치지 않는 엔드게임 2파티용 렉스 조합입니다. 로른이 스턴 시 24초마다 리액터 에너지 +20을 회수하고, 스턴·취약 구간에 렉스 공명 폭딜을 집중합니다. 번개 3인 Superconductor 공명 고점은 '렉스 3전격 단일 보스 고점 파티'를 참고하세요. 번개 Thundercall 촉매 세팅을 사용합니다.",
         "status": "published",
         "patch_version": "1.0",
         "external_key": "party:rex-morgane-resonance"
@@ -21210,32 +21463,34 @@
           }
         ],
         "catalyst_plan": {
-          "total_cost": 11,
+          "total_cost": 14,
           "slots": [
             {
               "slot": 1,
               "catalyst_ids": [
-                "1b082c42-601c-405b-af48-4d4bb6ee03e9",
                 "1d271a86-1078-4d35-a1d9-f5826b429492",
-                "6f07ab79-181d-4cc3-a73a-138bf22eca96"
+                "6f07ab79-181d-4cc3-a73a-138bf22eca96",
+                "1c6cfef1-8636-48f0-969e-cc4300ae8b3d"
               ]
             },
             {
               "slot": 2,
               "catalyst_ids": [
-                "1d271a86-1078-4d35-a1d9-f5826b429492"
+                "bda9bac5-3638-482b-90a7-3d226b36020b",
+                "e290789f-246a-4a94-a4d6-d2eae4c567c5"
               ]
             },
             {
               "slot": 3,
               "catalyst_ids": [
-                "6f07ab79-181d-4cc3-a73a-138bf22eca96"
+                "1b082c42-601c-405b-af48-4d4bb6ee03e9",
+                "e21ae168-ebc9-48d1-a760-afa8563a3320"
               ]
             },
             {
               "slot": 4,
               "catalyst_ids": [
-                "e290789f-246a-4a94-a4d6-d2eae4c567c5"
+                "6db00bb9-4af2-470f-a0df-4c632d401b0c"
               ]
             }
           ]
@@ -21243,31 +21498,45 @@
         "rotation_timeline": [
           {
             "step": 1,
-            "character_id": "e77daa02-78cc-4f30-ac56-6734b1808302",
-            "action": "스킬 2회 연계 (파티 연소 +14% 40초 유지)",
-            "trigger_note": "지속시간이 길어 사이클 여유로움",
-            "duration_sec": 3
+            "character_id": "5856a03c-139a-4ed6-a67f-49ec385ee308",
+            "action": "기본 공격 6타로 Special Serum 18pt 충전 → 스킬(Second Heart) 홀드·채널링으로 Serum Effect 최대 8스택(팀 ATK 최대 +12%, 50초)",
+            "trigger_note": "종료 후 12초간 매초 힐링",
+            "duration_sec": null
           },
           {
             "step": 2,
-            "character_id": "5fe3e32f-7bc3-4241-a867-f862439a2870",
-            "action": "연소 그로기 축적",
-            "trigger_note": "브레이크 직전 교체",
-            "duration_sec": 4
+            "character_id": "e77daa02-78cc-4f30-ac56-6734b1808302",
+            "action": "진입해 연소 서포트 버프 전개",
+            "trigger_note": "신시아 2세로 대체 시 Sweetie Bomb(적 받는 피해 +15%, 40초) 사용",
+            "duration_sec": null
           },
           {
             "step": 3,
             "character_id": "81655ef5-ef24-4703-addd-a8dc6869e828",
-            "action": "전술 습격 → 필살기 → 연소 폭딜",
-            "trigger_note": "쌍연소 버프 극대화",
-            "duration_sec": 10
+            "action": "Vengeful Flame 80에서 Re-Smelt 발동(20발 사격, Overheat +60) 직후 서포터로 교체",
+            "trigger_note": "동기화 전투 — 교체해도 필드에 남아 사격을 끝까지 수행",
+            "duration_sec": null
           },
           {
             "step": 4,
-            "character_id": "5856a03c-139a-4ed6-a67f-49ec385ee308",
-            "action": "광역 치유",
-            "trigger_note": "생존 유지",
-            "duration_sec": 2
+            "character_id": "5fe3e32f-7bc3-4241-a867-f862439a2870",
+            "action": "연소 스턴으로 그로기 누적 · 연소 공명 게이지 공유",
+            "trigger_note": "스턴 직전 전술 습격으로 격파 — 스턴 시 24초마다 리액터 에너지 +20 회수, 처형 후 취약(받는 피해 +20%)",
+            "duration_sec": null
+          },
+          {
+            "step": 5,
+            "character_id": "81655ef5-ef24-4703-addd-a8dc6869e828",
+            "action": "전술 습격(Thermal Contact)으로 복귀해 촉매 발동 → 필살기(Carriage of Conflagration)로 Quenched 12초 진입 → Skill: Quenched·4타 기본 공격·강화 차지 공격(2회 이상) 연타",
+            "trigger_note": "Quenched 12초 동안 매초 연소 피해 + ATK +12%",
+            "duration_sec": null
+          },
+          {
+            "step": 6,
+            "character_id": "81655ef5-ef24-4703-addd-a8dc6869e828",
+            "action": "12초 종료 전 All to Ashes로 막타 → Re-Smelt 재발동 후 교체해 2사이클 진입",
+            "trigger_note": "차지 공격 후 기본 공격은 3타로 직결되어 콤보 손실 없음",
+            "duration_sec": null
           }
         ],
         "pros": [
@@ -21277,7 +21546,7 @@
         "cons": [
           "틴슬리 조합 대비 그로기 유발 속도는 약간 느림"
         ],
-        "summary": "1.0 픽업 붉은 장미와 4성 파츠(코델리아·퍼스오)로 틴슬리 없이도 탄탄하게 굴리는 쌍연소 대체 파티입니다.",
+        "summary": "1/4 합류하는 연소 서포터 붉은 장미와 배포 4성 코델리아(연소 스턴·공명 공유), 퍼소의 Second Heart 힐·팀 ATK 버프로 틴슬리 없이 굴리는 쌍연소 파티입니다. 신데렐라 Re-Smelt → 코델리아 격파 → Quenched 12초 → All to Ashes 순으로 순환하며 연소 Scorch 촉매 세팅을 사용합니다.",
         "status": "published",
         "patch_version": "1.0",
         "external_key": "party:cinderella-redrose-alt"
@@ -21285,76 +21554,82 @@
       {
         "id": "b90048a7-ff1b-4f52-a59d-bc115ac7bd88",
         "slug": "starter-budget-detective",
-        "title": "초반 무과금 탐정 추천 파티 (가성비)",
+        "title": "탐정 그라비타스 무과금 스타터 파티 (5성 뽑기 0명)",
         "tier_type": "budget",
         "main_element": "gravitas",
         "tags": [
           "무과금",
-          "초반 추천",
-          "스토리 돌파",
-          "심플모드 추천"
+          "배포 스타터",
+          "5성 뽑기 0명",
+          "다수전",
+          "Dark Star 공명"
         ],
         "members": [
           {
             "slot": 1,
             "character_id": "19df6604-d5b1-447b-aea5-f3fe04d18819",
-            "role_label": "메인 딜러",
+            "role_label": "그라비타스 스킬 딜러",
             "alt_character_ids": [],
-            "alt_note": "기본 지급 주인공"
+            "alt_note": "무료 지급 5성 주인공"
           },
           {
             "slot": 2,
-            "character_id": "16cbf511-3e23-4540-ab6c-06b6d4bc6896",
-            "role_label": "제압 (스턴)",
+            "character_id": "2c07554d-ef56-49aa-a126-4be310a116e3",
+            "role_label": "서포터 · 몹몰이",
             "alt_character_ids": [
-              "5fe3e32f-7bc3-4241-a867-f862439a2870"
+              "8a493de0-7df2-4de8-a2c6-f0c3aaa46f2f"
             ],
-            "alt_note": "단순한 4성 스턴러"
+            "alt_note": "엔드게임 격파형: 틴슬리 채용 (탐정·틴슬리·신시아 2세·수잔)"
           },
           {
             "slot": 3,
-            "character_id": "2c07554d-ef56-49aa-a126-4be310a116e3",
-            "role_label": "전투 서포터",
+            "character_id": "908572d5-ba98-4841-ad8a-8fb22ddb1824",
+            "role_label": "서포터 · 몹몰이·디버프",
             "alt_character_ids": [
-              "908572d5-ba98-4841-ad8a-8fb22ddb1824"
+              "5fe3e32f-7bc3-4241-a867-f862439a2870"
             ],
-            "alt_note": "배포 신시아 2세 획득 시 교체 추천"
+            "alt_note": "출석 무료 5성. 초반 배포형 변형은 코델리아+그라티아 조합"
           },
           {
             "slot": 4,
             "character_id": "926a67ad-c254-42ff-ad78-e33f35064c30",
-            "role_label": "힐러",
+            "role_label": "실드 · 생존",
             "alt_character_ids": [
-              "5856a03c-139a-4ed6-a67f-49ec385ee308"
+              "e77daa02-78cc-4f30-ac56-6734b1808302",
+              "eb3234bf-3f8e-4ecd-adab-2c8a3b96fba3"
             ],
-            "alt_note": "퍼스오 획득 시 교체 추천"
+            "alt_note": "1/4 이후 붉은 장미(50초간 팀 DMG +20%·CRIT DMG +40%) 또는 그라티아로 교체"
           }
         ],
         "catalyst_plan": {
-          "total_cost": 8,
+          "total_cost": 13,
           "slots": [
             {
               "slot": 1,
               "catalyst_ids": [
-                "47c9b050-5d5b-484a-a80a-8c226741c90e"
+                "47c9b050-5d5b-484a-a80a-8c226741c90e",
+                "ca08354f-49ac-4180-85aa-ee29988ebcf5",
+                "c8c4a1b4-264f-4b87-8433-8ae1517881af"
               ]
             },
             {
               "slot": 2,
               "catalyst_ids": [
+                "bda9bac5-3638-482b-90a7-3d226b36020b",
                 "e290789f-246a-4a94-a4d6-d2eae4c567c5"
               ]
             },
             {
               "slot": 3,
               "catalyst_ids": [
-                "47c9b050-5d5b-484a-a80a-8c226741c90e"
+                "5344a1de-7e61-4fd4-9a26-f06b2a07ca6b",
+                "e21ae168-ebc9-48d1-a760-afa8563a3320"
               ]
             },
             {
               "slot": 4,
               "catalyst_ids": [
-                "95a7fa74-90d3-46d7-ac18-04a54886479e"
+                "6db00bb9-4af2-470f-a0df-4c632d401b0c"
               ]
             }
           ]
@@ -21362,44 +21637,827 @@
         "rotation_timeline": [
           {
             "step": 1,
-            "character_id": "2c07554d-ef56-49aa-a126-4be310a116e3",
-            "action": "전투 버프 발동",
-            "trigger_note": "초반 딜 증폭",
-            "duration_sec": 2
+            "character_id": "926a67ad-c254-42ff-ad78-e33f35064c30",
+            "action": "기본 공격으로 Languor 축적 → 스킬 → 사격 상태 기본 공격 홀드로 Snooze 충전 후 Stress Relief 발동 (50초 팀 실드 + 팀 ATK 8%)",
+            "trigger_note": "선발 — 실드와 리액터 에너지 확보",
+            "duration_sec": null
           },
           {
             "step": 2,
-            "character_id": "16cbf511-3e23-4540-ab6c-06b6d4bc6896",
-            "action": "빠른 스킬 콤보로 그로기 유발",
-            "trigger_note": "심플 모드에서도 쾌적",
-            "duration_sec": 4
+            "character_id": "2c07554d-ef56-49aa-a126-4be310a116e3",
+            "action": "전술 습격(Urgent Delivery)으로 1차 몹몰이 + 팀 DMG +8%(50초) → 필살기 충전 시 발동(팀 그라비타스 DMG +15% + 2차 몹몰이)",
+            "trigger_note": "발동 후 즉시 교체",
+            "duration_sec": null
           },
           {
             "step": 3,
-            "character_id": "19df6604-d5b1-447b-aea5-f3fe04d18819",
-            "action": "처형기 + 스킬 연계 폭딜",
-            "trigger_note": "주력 재화 집중 투자",
-            "duration_sec": 8
+            "character_id": "908572d5-ba98-4841-ad8a-8fb22ddb1824",
+            "action": "전술 습격(Golden Bough's Present)으로 Fluffiness 완충 → 스킬(Boosted Leaping Strike, 팀 DMG +12% 50초) → 필살기(5초 몹몰이)",
+            "trigger_note": "5초 몹몰이 안에 딜러 폭딜을 몰아넣음",
+            "duration_sec": null
           },
           {
             "step": 4,
+            "character_id": "908572d5-ba98-4841-ad8a-8fb22ddb1824",
+            "action": "Sweetness 완충 시 기본 공격 홀드로 Sweetie Bomb 투척 (Sweetness Overload: 적 받는 피해 +15%, 40초)",
+            "trigger_note": "40초 디버프 만료가 사이클 교체 기준",
+            "duration_sec": null
+          },
+          {
+            "step": 5,
+            "character_id": "19df6604-d5b1-447b-aea5-f3fe04d18819",
+            "action": "전술 습격(Thus Spake the Raven, 탄약 1) → 필살기 Gravity Field 전개 → 검·총 교대 기본 공격으로 탄약 축적 → Raven Slayer로 Gravity Overdrive 충전 → 스킬 홀드 Charged Shot",
+            "trigger_note": "Charged Shot 적중 시 10초간 ATK +6% (최대 2스택)",
+            "duration_sec": null
+          },
+          {
+            "step": 6,
             "character_id": "926a67ad-c254-42ff-ad78-e33f35064c30",
-            "action": "체력 회복",
-            "trigger_note": "안전 운영",
-            "duration_sec": 2
+            "action": "약 40초 시점 Sweetness Overload 만료 시 전술 습격(Temporary Effort, Languor 120 즉시 획득)으로 복귀해 다음 사이클 시작",
+            "trigger_note": "40초 사이클 순환",
+            "duration_sec": null
           }
         ],
         "pros": [
-          "가챠 운과 무관하게 오픈 당일 바로 구성 가능",
-          "육성 재화를 주인공에 집중해 스토리 돌파 속도가 빠름"
+          "5성 뽑기 없이 무료·배포·4성만으로 3중 몹몰이·실드·그라비타스 공명을 모두 갖춤",
+          "탐정·수잔·페시 3인이 그라비타스 게이지를 공동 충전 — Dark Star 공명이 주변 적 게이지를 흡수해 다수전에서 위력 배가"
         ],
         "cons": [
-          "엔드게임 고점에서는 5성 서포터/스턴러로 단계적 업그레이드 필요"
+          "기본 구성에 전담 격파(Breaker)가 없어 보스 그로기 속도가 상대적으로 느림",
+          "격파 슬롯 촉매(아스팔트늄·형광 우라늄)는 브레이커 부재로 서포터에 분산 배치"
         ],
-        "summary": "리세마라 없이 오픈 직후 바로 스토리를 밀고 싶은 유저를 위한 4성 중심 가성비 추천 파티입니다.",
+        "summary": "가장 먼저 추천되는 무과금 스타터. 탐정의 Gravity Field와 수잔·신시아 2세의 3중 몹몰이로 적을 묶고, 페시의 50초 실드·팀 ATK 버프 위에서 약 40초 단위로 사이클을 돌립니다. 그라비타스 Jovian 촉매 세팅을 사용합니다.",
         "status": "published",
         "patch_version": "1.0",
         "external_key": "party:starter-budget-detective"
+      },
+      {
+        "id": "1106f95d-5984-4c8b-8a3b-db72f0d25de6",
+        "slug": "cinderella-f2p-aoe-ignis",
+        "title": "신데렐라 광역 섬멸 파티 (1한정 + 무료/4성)",
+        "tier_type": "alternative",
+        "main_element": "ignis",
+        "tags": [
+          "광역 섬멸",
+          "1한정",
+          "무료 파츠",
+          "Extreme Heat 공명"
+        ],
+        "members": [
+          {
+            "slot": 1,
+            "character_id": "81655ef5-ef24-4703-addd-a8dc6869e828",
+            "role_label": "연소 스킬 딜러",
+            "alt_character_ids": [],
+            "alt_note": "한정 5성 메인 캐리"
+          },
+          {
+            "slot": 2,
+            "character_id": "908572d5-ba98-4841-ad8a-8fb22ddb1824",
+            "role_label": "서포터 · 몹몰이·디버프",
+            "alt_character_ids": [],
+            "alt_note": "출석 무료 5성"
+          },
+          {
+            "slot": 3,
+            "character_id": "4cdacc83-4025-42e5-a8e2-1d5bf8140cf2",
+            "role_label": "유니버설 버퍼",
+            "alt_character_ids": [
+              "e77daa02-78cc-4f30-ac56-6734b1808302",
+              "5fe3e32f-7bc3-4241-a867-f862439a2870"
+            ],
+            "alt_note": "1/4 이후 붉은 장미가 핵심 연소 서포터. 초반·격파 변형은 코델리아+그라티아"
+          },
+          {
+            "slot": 4,
+            "character_id": "5856a03c-139a-4ed6-a67f-49ec385ee308",
+            "role_label": "서스테인 힐러",
+            "alt_character_ids": [
+              "926a67ad-c254-42ff-ad78-e33f35064c30"
+            ],
+            "alt_note": "페시로 교체 시 실드 + 팀 ATK 8%"
+          }
+        ],
+        "catalyst_plan": {
+          "total_cost": 14,
+          "slots": [
+            {
+              "slot": 1,
+              "catalyst_ids": [
+                "1d271a86-1078-4d35-a1d9-f5826b429492",
+                "6f07ab79-181d-4cc3-a73a-138bf22eca96",
+                "1c6cfef1-8636-48f0-969e-cc4300ae8b3d"
+              ]
+            },
+            {
+              "slot": 2,
+              "catalyst_ids": [
+                "bda9bac5-3638-482b-90a7-3d226b36020b",
+                "e290789f-246a-4a94-a4d6-d2eae4c567c5"
+              ]
+            },
+            {
+              "slot": 3,
+              "catalyst_ids": [
+                "1b082c42-601c-405b-af48-4d4bb6ee03e9",
+                "e21ae168-ebc9-48d1-a760-afa8563a3320"
+              ]
+            },
+            {
+              "slot": 4,
+              "catalyst_ids": [
+                "6db00bb9-4af2-470f-a0df-4c632d401b0c"
+              ]
+            }
+          ]
+        },
+        "rotation_timeline": [
+          {
+            "step": 1,
+            "character_id": "5856a03c-139a-4ed6-a67f-49ec385ee308",
+            "action": "기본 공격 6타로 Special Serum 18pt 충전 → 스킬(Second Heart) 홀드·채널링으로 Serum Effect 최대 8스택(팀 ATK 최대 +12%, 50초)",
+            "trigger_note": "종료 후 12초간 매초 힐링",
+            "duration_sec": null
+          },
+          {
+            "step": 2,
+            "character_id": "4cdacc83-4025-42e5-a8e2-1d5bf8140cf2",
+            "action": "일반 교체로 진입해 필살기(팀 DMG +8%, 50초)만 사용 후 즉시 퇴장",
+            "trigger_note": "연소 파티에선 빙결 피해 증가 스킬은 생략",
+            "duration_sec": null
+          },
+          {
+            "step": 3,
+            "character_id": "908572d5-ba98-4841-ad8a-8fb22ddb1824",
+            "action": "전술 습격(Golden Bough's Present) → 스킬(팀 DMG +12% 50초) → 필살기(5초 몹몰이) → Sweetness 완충 시 Sweetie Bomb(적 받는 피해 +15% 40초)",
+            "trigger_note": "몹몰이·디버프 후 딜러로 교체",
+            "duration_sec": null
+          },
+          {
+            "step": 4,
+            "character_id": "81655ef5-ef24-4703-addd-a8dc6869e828",
+            "action": "Vengeful Flame 80에서 Re-Smelt → 서포터 퀵스왑 동안 자동 사격으로 Overheat 60+ 확보 → 전술 습격(Thermal Contact)으로 복귀 → 필살기로 Quenched 12초 진입",
+            "trigger_note": "동기화 전투 차지 캔슬 교체",
+            "duration_sec": null
+          },
+          {
+            "step": 5,
+            "character_id": "81655ef5-ef24-4703-addd-a8dc6869e828",
+            "action": "Skill: Quenched(후방 도약 사격, 착지 전 피격 무효)와 Quenched 4타 기본 공격 연타, Blazing Ash가 찰 때마다 강화 차지 공격(2회 이상)",
+            "trigger_note": "Quenched 12초 동안 매초 연소 피해 + ATK +12%",
+            "duration_sec": null
+          },
+          {
+            "step": 6,
+            "character_id": "81655ef5-ef24-4703-addd-a8dc6869e828",
+            "action": "12초 종료 전 All to Ashes로 막타 → Re-Smelt 재발동 후 퍼소로 교체해 2사이클",
+            "trigger_note": "정밀 처형 타이밍은 미확인",
+            "duration_sec": null
+          }
+        ],
+        "pros": [
+          "1.0 첫날부터 무료 파츠만으로 최고 수준의 광역 클리어 속도",
+          "연소 공명 Extreme Heat가 대상 폭발 + 반경 2m 주변 적 광역 피해"
+        ],
+        "cons": [
+          "기본 4인 구성에 브레이커가 없어 격파 슬롯 촉매는 아르고스에 배치",
+          "핵심 연소 서포터 붉은 장미가 1/4에 합류하는 과도기 구성"
+        ],
+        "summary": "1.0 전반부 한정 5성 신데렐라 한 명과 무료·4성 파츠(신시아 2세·아르고스·퍼소)로 압도적인 광역 연소 피해를 내는 인기 메타 파티입니다. 퍼소 Second Heart → 아르고스 필살기 → 신시아 2세 몹몰이·Sweetie Bomb → 신데렐라 Re-Smelt·Quenched·All to Ashes 순으로 순환하며 연소 Scorch 촉매 세팅을 사용합니다.",
+        "status": "published",
+        "patch_version": "1.0",
+        "external_key": "party:cinderella-f2p-aoe-ignis"
+      },
+      {
+        "id": "cc5b9f99-b0c9-4d49-805f-e3b93824eeb5",
+        "slug": "rex-fulmen-boss-meta",
+        "title": "렉스 3전격 단일 보스 고점 파티",
+        "tier_type": "biS",
+        "main_element": "fulmen",
+        "tags": [
+          "단일 보스",
+          "Superconductor 공명",
+          "전격",
+          "고점"
+        ],
+        "members": [
+          {
+            "slot": 1,
+            "character_id": "3466db95-9f89-41dc-adda-45a2f5bfe58e",
+            "role_label": "번개 레조넌스 스트라이커",
+            "alt_character_ids": [],
+            "alt_note": "5성 메인 캐리"
+          },
+          {
+            "slot": 2,
+            "character_id": "1fbcd212-6b56-4686-aa2c-9511ad8e4c20",
+            "role_label": "번개 유니버설 서포터",
+            "alt_character_ids": [
+              "ae7a1081-55b9-4216-ac2c-58730d813a88"
+            ],
+            "alt_note": "고점 변형: 렉스+틴슬리+신시아 2세+모르가네 (상세 로테이션 미확인)"
+          },
+          {
+            "slot": 3,
+            "character_id": "8e4ea77e-403d-48b9-a7f4-5718946db77f",
+            "role_label": "번개 레조넌스 브레이커",
+            "alt_character_ids": [
+              "8a493de0-7df2-4de8-a2c6-f0c3aaa46f2f"
+            ],
+            "alt_note": "고점 변형에서 틴슬리가 격파 담당"
+          },
+          {
+            "slot": 4,
+            "character_id": "144b7d35-19e5-49c7-a2f3-4bf0d4b52945",
+            "role_label": "알바 레조넌스 서포터",
+            "alt_character_ids": [
+              "908572d5-ba98-4841-ad8a-8fb22ddb1824"
+            ],
+            "alt_note": "고점 변형에서 신시아 2세 채용"
+          }
+        ],
+        "catalyst_plan": {
+          "total_cost": 13,
+          "slots": [
+            {
+              "slot": 1,
+              "catalyst_ids": [
+                "1da82dbe-d03c-4417-a18e-ee91786e5561",
+                "aded2c2f-6d53-474c-b3e5-2103710d0b90",
+                "0ee90e23-e2bd-4c6a-a748-8775a0cf86a1"
+              ]
+            },
+            {
+              "slot": 2,
+              "catalyst_ids": [
+                "d8343f80-a5e5-407e-b29d-259311e1addd",
+                "e21ae168-ebc9-48d1-a760-afa8563a3320"
+              ]
+            },
+            {
+              "slot": 3,
+              "catalyst_ids": [
+                "69efb8ce-278a-4af8-ba47-3bbb67a90ecd",
+                "bda9bac5-3638-482b-90a7-3d226b36020b"
+              ]
+            },
+            {
+              "slot": 4,
+              "catalyst_ids": [
+                "6db00bb9-4af2-470f-a0df-4c632d401b0c"
+              ]
+            }
+          ]
+        },
+        "rotation_timeline": [
+          {
+            "step": 1,
+            "character_id": "1fbcd212-6b56-4686-aa2c-9511ad8e4c20",
+            "action": "리액터 에너지 확보 후 전술 습격(Undercover Inquiry)으로 Intel 60 완충 → 스킬 2회 연속(Signature Move·Relentless Tail: 50초간 적 받는 번개 피해 +10%)",
+            "trigger_note": "셋업",
+            "duration_sec": null
+          },
+          {
+            "step": 2,
+            "character_id": "1fbcd212-6b56-4686-aa2c-9511ad8e4c20",
+            "action": "필살기(팀 DMG +8%) 사용 후 로른 전술 습격(Conflict Interception)으로 교체",
+            "trigger_note": "Street Smarts 완충",
+            "duration_sec": null
+          },
+          {
+            "step": 3,
+            "character_id": "8e4ea77e-403d-48b9-a7f4-5718946db77f",
+            "action": "스킬(어퍼컷·Combat Instinct)로 적 스턴 게이지와 번개 공명 게이지 누적",
+            "trigger_note": "스턴 직전 전술 습격으로 격파 — 스턴 시 24초마다 리액터 에너지 +20 회수, 처형 후 취약(받는 피해 +20%)",
+            "duration_sec": null
+          },
+          {
+            "step": 4,
+            "character_id": "144b7d35-19e5-49c7-a2f3-4bf0d4b52945",
+            "action": "전술 습격(Interdisciplinary)으로 Research Findings 완충 → 기본 공격 홀드(Intellectual Zeal 충전) → 스킬 홀드(Metaphysical Inquiry) → 필살기(Unknown Species Detected, 팀 DMG +8% 50초)",
+            "trigger_note": "스킬 홀드 시 알바 피해 증가 디버프",
+            "duration_sec": null
+          },
+          {
+            "step": 5,
+            "character_id": "3466db95-9f89-41dc-adda-45a2f5bfe58e",
+            "action": "전술 습격(Exemplar Enforcer, Volt Charge 1) → Rage 축적 → 스킬(Nunchucks Law)·다단 콤보로 Superconductor 5타 기폭",
+            "trigger_note": "스턴·취약 구간에 집중",
+            "duration_sec": null
+          },
+          {
+            "step": 6,
+            "character_id": "1fbcd212-6b56-4686-aa2c-9511ad8e4c20",
+            "action": "50초 버프 종료 시점 또는 적 스턴 직전에 그림/로른 전술 습격으로 재진입",
+            "trigger_note": "통합 순서는 일반 원칙 기반 재구성 — 세부 교체 프레임 미확인",
+            "duration_sec": null
+          }
+        ],
+        "pros": [
+          "렉스·그림·로른 3인이 번개 게이지를 공유해 Superconductor(Overloaded 후 5타마다 총 468.15% ATK 추가 번개 피해)를 자주 발동",
+          "다단 히트 위주의 렉스와 Superconductor 5타 조건이 완벽히 맞물려 단일 보스 화력 극대화"
+        ],
+        "cons": [
+          "힐러·실더가 없어 피격 관리와 조작 숙련도가 필요",
+          "다수전 효율은 떨어짐"
+        ],
+        "summary": "초보자 확정 배너 대상인 렉스를 중심으로 번개 캐릭터 3명이 공명 게이지를 공유해 단일 강적을 녹이는 보스 특화 파티입니다. 로른이 스턴 시 24초마다 리액터 에너지 +20을 회수하고 구시아가 팀 피해를 올립니다. 번개 Thundercall 촉매 세팅을 쓰며, 힐러 슬롯이 없어 4번 슬롯에는 철망간중석만 단독 장착합니다.",
+        "status": "published",
+        "patch_version": "1.0",
+        "external_key": "party:rex-fulmen-boss-meta"
+      },
+      {
+        "id": "ddd95d41-b489-469c-936d-b4c2cb510937",
+        "slug": "tinsley-alba-break-burst",
+        "title": "틴슬리 정화(알바) 격파·폭딜 파티",
+        "tier_type": "biS",
+        "main_element": "alba",
+        "tags": [
+          "격파 폭딜",
+          "Purification 공명",
+          "알바",
+          "12스택 기폭"
+        ],
+        "members": [
+          {
+            "slot": 1,
+            "character_id": "8a493de0-7df2-4de8-a2c6-f0c3aaa46f2f",
+            "role_label": "알바 브레이커 · 겸임 캐리",
+            "alt_character_ids": [],
+            "alt_note": "5성 격파 특화 (Break Exploit 300~550)"
+          },
+          {
+            "slot": 2,
+            "character_id": "144b7d35-19e5-49c7-a2f3-4bf0d4b52945",
+            "role_label": "알바 레조넌스 서포터",
+            "alt_character_ids": [],
+            "alt_note": null
+          },
+          {
+            "slot": 3,
+            "character_id": "908572d5-ba98-4841-ad8a-8fb22ddb1824",
+            "role_label": "알바 유니버설 서포터",
+            "alt_character_ids": [],
+            "alt_note": "출석 무료 5성"
+          },
+          {
+            "slot": 4,
+            "character_id": "926a67ad-c254-42ff-ad78-e33f35064c30",
+            "role_label": "실드 · 팀 필살기 충전 30%",
+            "alt_character_ids": [
+              "ae7a1081-55b9-4216-ac2c-58730d813a88",
+              "4cdacc83-4025-42e5-a8e2-1d5bf8140cf2",
+              "eb3234bf-3f8e-4ecd-adab-2c8a3b96fba3"
+            ],
+            "alt_note": "속성 무관 범용 버프·생존 서포터로 대체 가능"
+          }
+        ],
+        "catalyst_plan": {
+          "total_cost": 13,
+          "slots": [
+            {
+              "slot": 1,
+              "catalyst_ids": [
+                "0ee90e23-e2bd-4c6a-a748-8775a0cf86a1",
+                "f17246eb-6a9b-4c95-8f68-ec3c4955cc0a"
+              ]
+            },
+            {
+              "slot": 2,
+              "catalyst_ids": [
+                "bda9bac5-3638-482b-90a7-3d226b36020b",
+                "e290789f-246a-4a94-a4d6-d2eae4c567c5"
+              ]
+            },
+            {
+              "slot": 3,
+              "catalyst_ids": [
+                "d8343f80-a5e5-407e-b29d-259311e1addd",
+                "e21ae168-ebc9-48d1-a760-afa8563a3320"
+              ]
+            },
+            {
+              "slot": 4,
+              "catalyst_ids": [
+                "6db00bb9-4af2-470f-a0df-4c632d401b0c",
+                "e3c3632e-2c5e-4d84-a656-d6bcc2005d8b"
+              ]
+            }
+          ]
+        },
+        "rotation_timeline": [
+          {
+            "step": 1,
+            "character_id": "926a67ad-c254-42ff-ad78-e33f35064c30",
+            "action": "기본 공격으로 Languor 축적 → 스킬 → 사격 상태 기본 공격 홀드 후 공격 (50초 팀 실드·팀 ATK 8%·필살기 충전 효율 30%)",
+            "trigger_note": "선발",
+            "duration_sec": null
+          },
+          {
+            "step": 2,
+            "character_id": "144b7d35-19e5-49c7-a2f3-4bf0d4b52945",
+            "action": "전술 습격(Interdisciplinary) → 기본 공격 홀드 → 스킬 홀드(Metaphysical Inquiry, 50초간 적 받는 알바 DMG +10%) → 필살기(팀 DMG +8%)",
+            "trigger_note": "알바 디버프",
+            "duration_sec": null
+          },
+          {
+            "step": 3,
+            "character_id": "908572d5-ba98-4841-ad8a-8fb22ddb1824",
+            "action": "전술 습격(Golden Bough's Present) → 스킬(팀 DMG +12% 50초) → 필살기(5초 몹몰이) → Sweetness 완충 시 Sweetie Bomb(적 받는 피해 +15% 40초)",
+            "trigger_note": "몹몰이·디버프 후 딜러로 교체",
+            "duration_sec": null
+          },
+          {
+            "step": 4,
+            "character_id": "8a493de0-7df2-4de8-a2c6-f0c3aaa46f2f",
+            "action": "전술 습격(Ultra-Efficient Design, Triple Steel Shot 1발) → 기본 공격으로 2번째 Shot 확보 → 스킬(Parameter Adjustment)로 Artillery Form 돌입",
+            "trigger_note": "사격 중 받는 피해 60% 감소, Break DMG +12%",
+            "duration_sec": null
+          },
+          {
+            "step": 5,
+            "character_id": "8a493de0-7df2-4de8-a2c6-f0c3aaa46f2f",
+            "action": "포격으로 Piercing Gaze 최대 12스택 → 스턴·처형(취약 +20%) 후 필살기 Recalibration으로 전 스택 기폭",
+            "trigger_note": "스턴 시 24초마다 리액터 에너지 +20 회수",
+            "duration_sec": null
+          },
+          {
+            "step": 6,
+            "character_id": "926a67ad-c254-42ff-ad78-e33f35064c30",
+            "action": "약 40초 시점 Sweetness Overload 종료와 함께 전술 습격으로 복귀해 실드·버프 갱신",
+            "trigger_note": "정확한 랩 교체 초수는 미확인",
+            "duration_sec": null
+          }
+        ],
+        "pros": [
+          "틴슬리 혼자 격파와 폭딜을 겸해 스턴 → 12스택 기폭 루프가 강력",
+          "틴슬리·구시아·신시아 2세 3인이 알바 공명 게이지를 채워 Purification이 주변 적 게이지를 흡수"
+        ],
+        "cons": [
+          "순수 메인 딜러를 따로 둔 파티보다 지속 딜 비중이 낮음 (틴슬리 단독 DPS 의존 시 클리어 속도 하락)",
+          "알바 전용 14코스트 세팅이 없어 12코스트 CRIT·공명 세팅 사용 — 진한 질산은 HP 80% 이상 유지 필수"
+        ],
+        "summary": "브레이커 틴슬리가 메인 딜러까지 겸하는 폭발형 파티입니다. 페시 실드 → 구시아 알바 디버프 → 신시아 2세 몹몰이·Sweetie Bomb → 틴슬리 Artillery Form으로 Piercing Gaze 12스택을 쌓고, 스턴·처형 후 Recalibration으로 한 번에 기폭합니다. 페시의 팀 필살기 충전 30%가 Recalibration 회전율을 받칩니다.",
+        "status": "published",
+        "patch_version": "1.0",
+        "external_key": "party:tinsley-alba-break-burst"
+      },
+      {
+        "id": "1a141113-783d-4ed1-933d-966456aea7a1",
+        "slug": "alf-f2p-ignis",
+        "title": "알프 4성 무과금 연소 다수전 파티",
+        "tier_type": "budget",
+        "main_element": "ignis",
+        "tags": [
+          "무과금",
+          "4성",
+          "다수전",
+          "연소 공명"
+        ],
+        "members": [
+          {
+            "slot": 1,
+            "character_id": "9a11d937-c80f-49f2-a43b-73fd046532db",
+            "role_label": "연소 딜러",
+            "alt_character_ids": [],
+            "alt_note": "4성"
+          },
+          {
+            "slot": 2,
+            "character_id": "5fe3e32f-7bc3-4241-a867-f862439a2870",
+            "role_label": "연소 스턴 · 공명 공유",
+            "alt_character_ids": [],
+            "alt_note": "사전예약 배포 4성"
+          },
+          {
+            "slot": 3,
+            "character_id": "4cdacc83-4025-42e5-a8e2-1d5bf8140cf2",
+            "role_label": "유니버설 버퍼",
+            "alt_character_ids": [],
+            "alt_note": null
+          },
+          {
+            "slot": 4,
+            "character_id": "926a67ad-c254-42ff-ad78-e33f35064c30",
+            "role_label": "실드 · 생존",
+            "alt_character_ids": [],
+            "alt_note": null
+          }
+        ],
+        "catalyst_plan": {
+          "total_cost": 14,
+          "slots": [
+            {
+              "slot": 1,
+              "catalyst_ids": [
+                "1d271a86-1078-4d35-a1d9-f5826b429492",
+                "6f07ab79-181d-4cc3-a73a-138bf22eca96",
+                "1c6cfef1-8636-48f0-969e-cc4300ae8b3d"
+              ]
+            },
+            {
+              "slot": 2,
+              "catalyst_ids": [
+                "1b082c42-601c-405b-af48-4d4bb6ee03e9",
+                "e21ae168-ebc9-48d1-a760-afa8563a3320"
+              ]
+            },
+            {
+              "slot": 3,
+              "catalyst_ids": [
+                "bda9bac5-3638-482b-90a7-3d226b36020b",
+                "e290789f-246a-4a94-a4d6-d2eae4c567c5"
+              ]
+            },
+            {
+              "slot": 4,
+              "catalyst_ids": [
+                "6db00bb9-4af2-470f-a0df-4c632d401b0c"
+              ]
+            }
+          ]
+        },
+        "rotation_timeline": [
+          {
+            "step": 1,
+            "character_id": "926a67ad-c254-42ff-ad78-e33f35064c30",
+            "action": "기본 공격으로 Languor 축적 → 스킬 → 사격 상태 기본 공격 홀드로 Snooze 충전 후 Stress Relief 발동 (50초 팀 실드 + 팀 ATK 8%)",
+            "trigger_note": "선발 — 실드와 리액터 에너지 확보",
+            "duration_sec": null
+          },
+          {
+            "step": 2,
+            "character_id": "4cdacc83-4025-42e5-a8e2-1d5bf8140cf2",
+            "action": "일반 교체로 진입해 필살기(팀 DMG +8%, 50초)만 사용 후 즉시 퇴장",
+            "trigger_note": "연소 파티에선 빙결 피해 증가 스킬은 생략",
+            "duration_sec": null
+          },
+          {
+            "step": 3,
+            "character_id": "5fe3e32f-7bc3-4241-a867-f862439a2870",
+            "action": "연소 스턴으로 그로기 누적 · 연소 공명 게이지 공유",
+            "trigger_note": "스턴 직전 전술 습격으로 격파 — 스턴 시 24초마다 리액터 에너지 +20 회수, 처형 후 취약(받는 피해 +20%)",
+            "duration_sec": null
+          },
+          {
+            "step": 4,
+            "character_id": "9a11d937-c80f-49f2-a43b-73fd046532db",
+            "action": "Zeroth Shell 특수탄 전환 후 Artless Strike로 연소 피해",
+            "trigger_note": "통합 로테이션 표는 미확인 — 기본 운영 흐름",
+            "duration_sec": null
+          }
+        ],
+        "pros": [
+          "5성 없이 4성만으로 구성 가능",
+          "알프·코델리아가 연소 공명을 공유해 다수전 처리 속도 확보"
+        ],
+        "cons": [
+          "통합 로테이션 세부 순서는 원문에 없어 기본 운영 흐름만 수록"
+        ],
+        "summary": "알프의 Zeroth Shell 특수탄과 코델리아의 연소 스턴·공명 공유를 축으로 한 4성 무과금 다수전 파티입니다. 신데렐라 파티와 같은 연소 Scorch 촉매 세팅을 사용합니다.",
+        "status": "published",
+        "patch_version": "1.0",
+        "external_key": "party:alf-f2p-ignis"
+      },
+      {
+        "id": "87cf0e9a-4b39-48b6-b261-833fe86be4b6",
+        "slug": "bentham-f2p-glacies",
+        "title": "벤담 4성 무과금 빙결 단일 보스 파티",
+        "tier_type": "budget",
+        "main_element": "glacies",
+        "tags": [
+          "무과금",
+          "4성",
+          "단일 보스",
+          "Zero Degrees 공명",
+          "인게임 12코스트"
+        ],
+        "members": [
+          {
+            "slot": 1,
+            "character_id": "f9e1f538-9af4-442f-a343-2912da13f765",
+            "role_label": "빙결 딜러",
+            "alt_character_ids": [],
+            "alt_note": "4성"
+          },
+          {
+            "slot": 2,
+            "character_id": "4cdacc83-4025-42e5-a8e2-1d5bf8140cf2",
+            "role_label": "유니버설 버퍼",
+            "alt_character_ids": [
+              "eb3234bf-3f8e-4ecd-adab-2c8a3b96fba3",
+              "ae7a1081-55b9-4216-ac2c-58730d813a88"
+            ],
+            "alt_note": "그라티아·모르가네로 대체 가능"
+          },
+          {
+            "slot": 3,
+            "character_id": "144b7d35-19e5-49c7-a2f3-4bf0d4b52945",
+            "role_label": "레조넌스 서포터",
+            "alt_character_ids": [],
+            "alt_note": null
+          },
+          {
+            "slot": 4,
+            "character_id": "5856a03c-139a-4ed6-a67f-49ec385ee308",
+            "role_label": "서스테인 힐러",
+            "alt_character_ids": [],
+            "alt_note": null
+          }
+        ],
+        "catalyst_plan": {
+          "total_cost": 13,
+          "slots": [
+            {
+              "slot": 1,
+              "catalyst_ids": [
+                "0ee90e23-e2bd-4c6a-a748-8775a0cf86a1",
+                "f17246eb-6a9b-4c95-8f68-ec3c4955cc0a"
+              ]
+            },
+            {
+              "slot": 2,
+              "catalyst_ids": [
+                "d8343f80-a5e5-407e-b29d-259311e1addd",
+                "e21ae168-ebc9-48d1-a760-afa8563a3320"
+              ]
+            },
+            {
+              "slot": 3,
+              "catalyst_ids": [
+                "bda9bac5-3638-482b-90a7-3d226b36020b",
+                "e290789f-246a-4a94-a4d6-d2eae4c567c5"
+              ]
+            },
+            {
+              "slot": 4,
+              "catalyst_ids": [
+                "6db00bb9-4af2-470f-a0df-4c632d401b0c",
+                "e3c3632e-2c5e-4d84-a656-d6bcc2005d8b"
+              ]
+            }
+          ]
+        },
+        "rotation_timeline": [
+          {
+            "step": 1,
+            "character_id": "5856a03c-139a-4ed6-a67f-49ec385ee308",
+            "action": "기본 공격 6타로 Special Serum 18pt 충전 → 스킬(Second Heart) 홀드·채널링으로 Serum Effect 최대 8스택(팀 ATK 최대 +12%, 50초)",
+            "trigger_note": "종료 후 12초간 매초 힐링",
+            "duration_sec": null
+          },
+          {
+            "step": 2,
+            "character_id": "4cdacc83-4025-42e5-a8e2-1d5bf8140cf2",
+            "action": "진입해 스킬(빙결 피해 증가) + 필살기(팀 DMG +8%, 50초)",
+            "trigger_note": "빙결 파티에서는 스킬까지 사용",
+            "duration_sec": null
+          },
+          {
+            "step": 3,
+            "character_id": "144b7d35-19e5-49c7-a2f3-4bf0d4b52945",
+            "action": "전술 습격(Interdisciplinary)으로 Research Findings 완충 → 기본 공격 홀드(Intellectual Zeal 충전) → 스킬 홀드(Metaphysical Inquiry) → 필살기(Unknown Species Detected, 팀 DMG +8% 50초)",
+            "trigger_note": "스킬 홀드 시 알바 피해 증가 디버프",
+            "duration_sec": null
+          },
+          {
+            "step": 4,
+            "character_id": "f9e1f538-9af4-442f-a343-2912da13f765",
+            "action": "빙결 공명 Zero Degrees 발동 — 벤담 패시브로 5타에 추가 피해 2타 가산",
+            "trigger_note": "통합 로테이션 표는 미확인 — 기본 운영 흐름",
+            "duration_sec": null
+          }
+        ],
+        "pros": [
+          "벤담 패시브가 빙결 공명 Zero Degrees에 추가 피해 2타를 더해 단일 보스 화력 확보",
+          "5성 없이 4성만으로 구성 가능"
+        ],
+        "cons": [
+          "피르토 외 장비 4세트와 통합 로테이션은 미확인",
+          "빙결 전용 14코스트 세팅이 없어 12코스트 CRIT·공명 세팅 사용"
+        ],
+        "summary": "벤담의 Zero Degrees 추가 타격 패시브를 살리는 4성 무과금 단일 보스 파티입니다. 피르토 Second Heart로 버프·힐을 깔고 아르고스·구시아 팀 버프 위에서 벤담이 빙결 공명을 터뜨립니다. 촉매는 전용 14코스트 세팅 대신 12코스트 CRIT·공명 세팅을 권장합니다.",
+        "status": "published",
+        "patch_version": "1.0",
+        "external_key": "party:bentham-f2p-glacies"
+      },
+      {
+        "id": "0a3daef1-027c-477c-807c-1d0fa11a7596",
+        "slug": "kaboom-f2p-radiatio",
+        "title": "덜커덩 팀장 방사 무과금 다수 격파 파티",
+        "tier_type": "budget",
+        "main_element": "radiatio",
+        "tags": [
+          "무과금",
+          "다수 격파",
+          "Decay 공명",
+          "인게임 12코스트"
+        ],
+        "members": [
+          {
+            "slot": 1,
+            "character_id": "16cbf511-3e23-4540-ab6c-06b6d4bc6896",
+            "role_label": "방사 딜러 · 격파",
+            "alt_character_ids": [],
+            "alt_note": "4성"
+          },
+          {
+            "slot": 2,
+            "character_id": "41bf0ce1-6ecb-43c2-a285-5584d02ad10a",
+            "role_label": "방사 서포터",
+            "alt_character_ids": [],
+            "alt_note": "4성"
+          },
+          {
+            "slot": 3,
+            "character_id": "5856a03c-139a-4ed6-a67f-49ec385ee308",
+            "role_label": "서스테인 힐러",
+            "alt_character_ids": [],
+            "alt_note": null
+          },
+          {
+            "slot": 4,
+            "character_id": "908572d5-ba98-4841-ad8a-8fb22ddb1824",
+            "role_label": "서포터 · 몹몰이·디버프",
+            "alt_character_ids": [],
+            "alt_note": "출석 무료 5성"
+          }
+        ],
+        "catalyst_plan": {
+          "total_cost": 13,
+          "slots": [
+            {
+              "slot": 1,
+              "catalyst_ids": [
+                "0ee90e23-e2bd-4c6a-a748-8775a0cf86a1",
+                "f17246eb-6a9b-4c95-8f68-ec3c4955cc0a"
+              ]
+            },
+            {
+              "slot": 2,
+              "catalyst_ids": [
+                "bda9bac5-3638-482b-90a7-3d226b36020b",
+                "e290789f-246a-4a94-a4d6-d2eae4c567c5"
+              ]
+            },
+            {
+              "slot": 3,
+              "catalyst_ids": [
+                "6db00bb9-4af2-470f-a0df-4c632d401b0c",
+                "e3c3632e-2c5e-4d84-a656-d6bcc2005d8b"
+              ]
+            },
+            {
+              "slot": 4,
+              "catalyst_ids": [
+                "d8343f80-a5e5-407e-b29d-259311e1addd",
+                "e21ae168-ebc9-48d1-a760-afa8563a3320"
+              ]
+            }
+          ]
+        },
+        "rotation_timeline": [
+          {
+            "step": 1,
+            "character_id": "5856a03c-139a-4ed6-a67f-49ec385ee308",
+            "action": "기본 공격 6타로 Special Serum 18pt 충전 → 스킬(Second Heart) 홀드·채널링으로 Serum Effect 최대 8스택(팀 ATK 최대 +12%, 50초)",
+            "trigger_note": "종료 후 12초간 매초 힐링",
+            "duration_sec": null
+          },
+          {
+            "step": 2,
+            "character_id": "908572d5-ba98-4841-ad8a-8fb22ddb1824",
+            "action": "전술 습격(Golden Bough's Present) → 스킬(팀 DMG +12% 50초) → 필살기(5초 몹몰이) → Sweetness 완충 시 Sweetie Bomb(적 받는 피해 +15% 40초)",
+            "trigger_note": "몹몰이·디버프 후 딜러로 교체",
+            "duration_sec": null
+          },
+          {
+            "step": 3,
+            "character_id": "16cbf511-3e23-4540-ab6c-06b6d4bc6896",
+            "action": "신시아 2세의 5초 몹몰이 안에서 회전 차지 공격",
+            "trigger_note": "모인 적에게 방사 공명 Decay 광역 피해",
+            "duration_sec": null
+          },
+          {
+            "step": 4,
+            "character_id": "41bf0ce1-6ecb-43c2-a285-5584d02ad10a",
+            "action": "방사 공명 게이지 공동 충전",
+            "trigger_note": "블루텅 세부 스킬 순서·장비는 미확인",
+            "duration_sec": null
+          }
+        ],
+        "pros": [
+          "신시아 2세 5초 몹몰이 + 덜커덩 팀장 회전 차지 공격 + 방사 공명 Decay로 다수 적을 한 번에 처리",
+          "5성 뽑기 없이 구성 가능 (신시아 2세는 출석 무료)"
+        ],
+        "cons": [
+          "덜커덩 팀장·블루텅 장비 4세트와 통합 로테이션은 미확인",
+          "방사 전용 14코스트 세팅이 없어 12코스트 CRIT·공명 세팅 사용"
+        ],
+        "summary": "신시아 2세의 5초 몹몰이 안에서 덜커덩 팀장의 회전 차지 공격과 방사 공명 Decay를 겹쳐 다수의 적을 격파하는 무과금 파티입니다. 촉매는 12코스트 CRIT·공명 세팅을 권장합니다.",
+        "status": "published",
+        "patch_version": "1.0",
+        "external_key": "party:kaboom-f2p-radiatio"
       }
     ],
     "story_cases": [
