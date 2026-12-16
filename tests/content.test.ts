@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { COMBAT_GUIDES, GACHA_CAUTION, GACHA_RULES, PLATFORM_FAQ } from "../src/lib/content/beginner-guide"
+import { COMBAT_GUIDES, GACHA_CAUTION, GACHA_RULES, PLATFORM_FAQ, ROTATION_RULES } from "../src/lib/content/beginner-guide"
 import {
   BRAINSTORM_PHASES,
   HOTFIX_NOTES,
@@ -25,6 +25,7 @@ const COLLECTIONS: Record<string, { id: string }[]> = {
   HOTFIX_NOTES,
   OFFICIAL_LINKS,
   COMBAT_GUIDES,
+  ROTATION_RULES,
   GACHA_RULES,
   PLATFORM_FAQ,
 }
@@ -129,4 +130,8 @@ test("헬퍼: eventPhase · daysUntil · currentRoadmapPhaseId · 포맷", () =>
   assert.equal(formatKstDate("2026-12-14T15:30:00Z"), "2026.12.15")
   assert.equal(formatKstDate("2027-01-11"), "2027.01.11")
   assert.equal(formatEventPeriod({ startsAt: "2026-12-15T10:00:00+09:00", endsAt: null, endsLabel: "점검 전" }), "2026.12.15 10:00 ~ 점검 전")
+})
+
+test("콘텐츠: 로테이션 공통 규칙은 커뮤니티 정리 출처로 표기 (ADR-006)", () => {
+  for (const r of ROTATION_RULES) assert.equal(r.source, "커뮤니티 정리", `${r.id}: 출처 배지가 커뮤니티 정리가 아닙니다.`)
 })

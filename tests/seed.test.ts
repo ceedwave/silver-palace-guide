@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs"
 import { test } from "node:test"
 
 import { backupSchema, MASTER_TABLES, ROW_SCHEMAS, type MasterTable } from "../src/lib/validators/backup"
+import { evaluateCatalystPlan } from "../src/lib/validators/catalyst"
 
 // 관리자 /admin/import-export에서 그대로 임포트하는 론칭 시드 — 임포트 전 단계에서 깨지지 않도록 회귀 검증
 const SEED_PATH = new URL("../data/launch-seed-v1.0.json", import.meta.url)
@@ -37,6 +38,8 @@ test("시드: 자연 키(slug · term_ko) 중복 없음", () => {
     ["characters", "slug"],
     ["motives", "slug"],
     ["materials", "slug"],
+    ["catalysts", "slug"],
+    ["party_presets", "slug"],
     ["glossary_terms", "term_ko"],
   ] as const) {
     const values = rows(t).map((r) => r[key])
@@ -87,4 +90,42 @@ test("시드: FK 참조 무결성 (추천 · 재화 매핑 · 배너 픽업)", (
     const pool = b.banner_type === "motive" ? motives : characters
     for (const id of b.featured_ids as string[]) expectIn(pool, id, `banners[${i}].featured_ids`)
   })
+})
+
+type PartyRow = Row & {
+  slug: string
+  members: { slot: number; character_id: string; alt_character_ids: string[] }[]
+  catalyst_plan: { total_cost?: number; slots: { slot: number; catalyst_ids: string[] }[] }
+  rotation_timeline: { step: number; character_id: string }[]
+}
+
+test("시드: 파티 촉매 플랜이 14코스트·슬롯당 3개 규칙을 통과하고 total_cost가 실제 합계와 일치", () => {
+  const costById = new Map(rows("catalysts").map((c) => [c.id, c.cost as number]))
+  for (const p of rows("party_presets") as PartyRow[]) {
+    const ev = evaluateCatalystPlan(p.catalyst_plan, costById)
+    assert.ok(ev.ok, `${p.slug}: ${ev.errors.join(" / ")}`)
+    assert.equal(p.catalyst_plan.total_cost, ev.totalCost, `${p.slug}: total_cost(${p.catalyst_plan.total_cost}) ≠ 실제 합계(${ev.totalCost})`)
+    // 촉매 슬롯은 파티 멤버 슬롯에 대응
+    const memberSlots = new Set(p.members.map((m) => m.slot))
+    for (const s of p.catalyst_plan.slots) assert.ok(memberSlots.has(s.slot), `${p.slug}: 멤버 없는 ${s.slot}번 슬롯에 촉매 배치`)
+  }
+})
+
+test("시드: 파티 멤버·대체·로테이션 캐릭터 FK 및 로테이션은 파티 멤버만 사용", () => {
+  const characters = ids("characters")
+  for (const p of rows("party_presets") as PartyRow[]) {
+    const memberIds = new Set(p.members.map((m) => m.character_id))
+    for (const m of p.members) {
+      assert.ok(characters.has(m.character_id), `${p.slug}: 멤버 ${m.slot}번 캐릭터 참조 없음 (${m.character_id})`)
+      for (const alt of m.alt_character_ids) {
+        assert.ok(characters.has(alt), `${p.slug}: ${m.slot}번 대체 캐릭터 참조 없음 (${alt})`)
+        assert.ok(!memberIds.has(alt), `${p.slug}: ${m.slot}번 대체 캐릭터가 이미 파티 멤버입니다.`)
+      }
+    }
+    assert.ok(p.rotation_timeline.length > 0, `${p.slug}: 로테이션이 비어 있습니다.`)
+    p.rotation_timeline.forEach((r, i) => {
+      assert.equal(r.step, i + 1, `${p.slug}: 로테이션 step 번호가 연속되지 않습니다.`)
+      assert.ok(memberIds.has(r.character_id), `${p.slug}: ${r.step}단계 캐릭터가 파티 멤버가 아닙니다.`)
+    })
+  }
 })

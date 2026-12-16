@@ -70,6 +70,57 @@ export const COMBAT_GUIDES: CombatGuide[] = [
   },
 ]
 
+/** 1.0 파티 로테이션·촉매 공통 규칙 — 출처: research/2026-12-16-Research-Report.md (해외 가이드 정리) */
+export type RotationRule = SourceRef & {
+  id: string
+  title: string
+  summary: string
+}
+
+const META_GUIDES = "https://www.silverpalacemeta.com/guides/"
+
+export const ROTATION_RULES: RotationRule[] = [
+  {
+    id: "buff-cycle",
+    title: "40~50초 버프·디버프 사이클",
+    summary: "대부분의 팀 버프와 실드는 50초, 신시아 2세의 Sweetness Overload(적 받는 피해 +15%)는 40초 지속됩니다. 그래서 40~50초 단위로 한 사이클을 돌리고, 디버프가 만료되면 선발 서포터로 복귀해 다음 사이클을 시작합니다.",
+    source: "커뮤니티 정리",
+    url: `${META_GUIDES}team-building`,
+  },
+  {
+    id: "tactical-assault",
+    title: "전술 습격 교체와 촉매 발동",
+    summary: "모든 촉매는 전술 습격(Tactical Assault)을 사용할 때 발동합니다. 서포터 상당수는 전술 습격으로 진입하면 고유 게이지를 즉시 채웁니다(예: 신시아 2세 Fluffiness, 페시 Languor).",
+    source: "커뮤니티 정리",
+    url: `${META_GUIDES}team-rotation`,
+  },
+  {
+    id: "catalyst-budget",
+    title: "촉매 14코스트 7-3-3-1 배분",
+    summary: "캐릭터마다 촉매를 최대 3개 장착하고, 파티 전체가 위기 레벨에 따라 최대 14코스트를 공유합니다. 기본 배분은 딜러 7 · 격파 3 · 서포터 3 · 힐러 1입니다. 알바·빙결·방사·부식처럼 전용 14코스트 세팅이 없는 속성은 12코스트 세팅이 권장됩니다.",
+    source: "커뮤니티 정리",
+    url: "https://www.silverpalacemeta.com/catalysts",
+  },
+  {
+    id: "stun-energy",
+    title: "스턴으로 리액터 에너지 회수",
+    summary: "스턴 직전에 브레이커의 전술 습격으로 격파하면 스턴 시 24초마다 리액터 에너지 +20을 회수합니다. 처형 후 취약 상태(받는 피해 +20%)에 딜러의 폭딜을 몰아넣습니다.",
+    source: "커뮤니티 정리",
+    url: `${META_GUIDES}team-rotation`,
+  },
+  {
+    id: "sync-charge-swap",
+    title: "동기화 전투 차지 캔슬 교체",
+    summary: "차지 동작 중 교체해도 이전 캐릭터가 필드에 남아 동작을 끝까지 수행합니다. 예를 들어 신데렐라는 Re-Smelt(20발 사격)를 발동한 직후 서포터로 교체해도 사격을 마치므로, 그동안 서포터 버프를 깔 수 있습니다.",
+    source: "커뮤니티 정리",
+    url: "https://www.silverpalacebuild.com/characters/cinderella/build",
+  },
+]
+
+/** 사이트 촉매 빌더는 촉매별 코스트 합산(≤ 14)으로 검증하므로 인게임 장착 비용(1·2·4) 표기와 다를 수 있음 */
+export const ROTATION_COST_NOTE =
+  "이 사이트의 촉매 빌더·추천 파티는 촉매별 코스트 합산으로 14코스트 상한을 검사하므로, 인게임 슬롯별 장착 비용 표기와 숫자가 다를 수 있습니다."
+
 export type GachaRule = SourceRef & {
   id: string
   title: string
