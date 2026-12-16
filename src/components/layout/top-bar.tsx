@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { BrandLogo } from "@/components/layout/brand-logo"
+import { SidebarToggleButton, TopBarBrand } from "@/components/layout/sidebar-toggle"
 import { CommandSearch } from "@/components/search/command-search"
 import { UserMenu } from "@/components/layout/user-menu"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -10,7 +10,8 @@ import type { SearchEntry } from "@/lib/data/queries"
 export function TopBar({ searchIndex }: { searchIndex: SearchEntry[] }) {
   return (
     <header className="glass sticky top-0 z-20 flex h-16 items-center gap-3 border-b px-4 shadow-[inset_0_-1px_0_var(--surface-highlight)] md:px-8">
-      <BrandLogo className="md:hidden" />
+      <SidebarToggleButton />
+      <TopBarBrand />
       <CommandSearch index={searchIndex} />
       <div className="ml-auto flex items-center gap-1">
         <ThemeToggle />
