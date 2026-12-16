@@ -18,7 +18,7 @@ export function isNavActive(pathname: string, href: string) {
 /** 사이드바 보조 메뉴 (모바일은 홈 허브에서 진입) */
 export const SUB_NAV: NavItem[] = [
   { href: "/motives", label: "동기 카드", icon: BookOpenIcon },
-  { href: "/guides", label: "장비·계시·촉매", icon: GemIcon },
+  { href: "/guides", label: "가이드 · 장비", icon: GemIcon },
   { href: "/parties/builder", label: "촉매 빌더", icon: PuzzleIcon },
   { href: "/calculator", label: "육성 계산기", icon: CalculatorIcon },
   { href: "/cases/notebook", label: "자유 사건 수첩", icon: NotebookPenIcon },

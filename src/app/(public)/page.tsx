@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ChecklistPanel } from "@/components/my/checklist-panel"
 import { BannerCountdown } from "@/components/home/banner-countdown"
 import { CodesCard } from "@/components/home/codes-card"
+import { EventsRoadmapSection } from "@/components/home/events-roadmap-section"
 import { SectionTitle } from "@/components/section-title"
 import { REACTOR_ELEMENTS } from "@/lib/constants/game"
 import { getHomeData } from "@/lib/data/queries"
@@ -16,7 +17,7 @@ const HUBS = [
   { href: "/cases", title: "추리 수첩", desc: "사건 분기·단서 트래커", icon: SearchCheckIcon },
   { href: "/parties/builder", title: "촉매 빌더", desc: "14코스트 시뮬레이터", icon: PuzzleIcon },
   { href: "/calculator", title: "육성 계산기", desc: "부족 재화·활력", icon: CalculatorIcon },
-  { href: "/guides", title: "장비·계시·촉매", desc: "4세트·코어·용어사전", icon: GemIcon },
+  { href: "/guides", title: "가이드 · 장비", desc: "입문·이벤트·4세트·용어", icon: GemIcon },
 ]
 
 /** 홈 대시보드 — 12컬럼 시네마틱 벤토 그리드 (모바일·태블릿 1열 스택 · xl 이상 8/4 분할 — 사이드바 256px 감안) */
@@ -99,6 +100,9 @@ export default async function HomePage() {
       <section aria-labelledby="codes-heading" className="min-w-0 xl:col-span-4">
         <CodesCard codes={codes} compact className="h-full rounded-2xl" />
       </section>
+
+      {/* ── 중단: 진행 중 이벤트·감사 보상 + 버전 로드맵·공식 채널 ── */}
+      <EventsRoadmapSection />
 
       {/* ── 하단: 빠른 탐색 허브 + 7대 리액터 속성 ── */}
       <nav aria-label="바로가기" className="min-w-0 xl:col-span-8">
